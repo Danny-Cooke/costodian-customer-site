@@ -1,0 +1,70 @@
+name: Sources of the rules
+
+# Once a day, looks at each published source the rules in rules/ were written
+# from: the Legal Aid Agency's contract and guidance, the Remuneration
+# Regulations and the SRA's Standards and Regulations. If one has changed or
+# been replaced, the run fails and an issue is opened saying which, with what
+# it was and what it is now.
+#
+# It changes nothing. A changed source is read by a person, the rules are
+# changed by a pull request, and the baseline is recorded again with
+# `python tools/sources.py --record` in that same pull request.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sources
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  ISSUE_TITLE: "A source of the rules has changed"
+  REPORT: sources-report.txt
+
+jobs:
+  look:
+    name: Look at each source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Look
+        id: look
+        run: python tools/sources.py | tee "$REPORT"
+
+      # One open issue at a time: a change that is still unread tomorrow adds
+      # a comment to it, not a second issue.
+      - name: Say what changed
+        if: failure() && steps.look.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The daily look at the sources of the rules found a change, or could not read a source."
+            echo
+            echo '```'
+            cat "$REPORT"
+            echo '```'
+            echo
+            echo "Read the changed source, change \`rules/\` by a pull request if the rules are affected, and record the new baseline with \`python tools/sources.py --record\` in the same pull request."
+            echo
+            echo "Run: $RUN_URL"
+          } > body.md
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body-file body.md
+          fi

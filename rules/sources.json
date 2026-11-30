@@ -1,0 +1,121 @@
+{
+  "user_agent": "Mozilla/5.0 (rules-source-check)",
+  "timeout_seconds": 60,
+  "checks": [
+    {
+      "source": "2024 Standard Civil Contract: Standard Terms, General Specification, Family rules",
+      "kind": "govuk-links",
+      "url": "https://www.gov.uk/api/content/government/publications/standard-civil-contract-2024",
+      "was": {
+        "linked": [
+          "https://assets.publishing.service.gov.uk/media/66a9fe7eab418ab055593048/1_1_2024_Standard_Civil_Contract_Standard_Terms.pdf",
+          "https://assets.publishing.service.gov.uk/media/66a9fef2ce1fd0da7b593038/3_7_2024_Family_Category_Specific_Rules.pdf",
+          "https://assets.publishing.service.gov.uk/media/682c7ba9a4a41a5b3eb00c95/2_2024_Standard_Civil_Contract_General_Specification.pdf"
+        ]
+      }
+    },
+    {
+      "source": "2024 Standard Civil Contract: tables of amendments and extension letters",
+      "kind": "govuk-set",
+      "url": "https://www.gov.uk/api/content/government/publications/standard-civil-contract-2024",
+      "pattern": "Amendments|Extension",
+      "was": {
+        "files": [
+          "https://assets.publishing.service.gov.uk/media/67d996114ba412c67701edab/Contract_Extension_Civil_2024_FINAL.pdf",
+          "https://assets.publishing.service.gov.uk/media/6824b23f7293a87b6c75ec55/FINAL_-_Contract_Extension_Letter_June_2027.pdf",
+          "https://assets.publishing.service.gov.uk/media/682c7d815ba51be7c0f45316/Annex_A_Amendments_to_tables_A-G_of_the_2024_Standard_Civil_Contract_DAPOs_Pilot_Scheme_Specification__21_May_2025.pdf",
+          "https://assets.publishing.service.gov.uk/media/6937f1df7a605b2d61cd8f39/Contract_Extension_Letter_June_2028.pdf",
+          "https://assets.publishing.service.gov.uk/media/6adf3e28c818345ad8aca415/2024_Standard_Civil_Contract_Summary_of_Amendments_261026.pdf"
+        ]
+      }
+    },
+    {
+      "source": "Costs Assessment Guidance 2024 and Civil Finance Electronic Handbook",
+      "kind": "govuk-links",
+      "url": "https://www.gov.uk/api/content/guidance/funding-and-costs-assessment-for-civil-and-crime-matters",
+      "was": {
+        "linked": [
+          "https://assets.publishing.service.gov.uk/media/66f13cfa76558d051527abb9/Costs_Assessment_Guidance_2024_SCC_-_Version_1a-_23_September_2024.pdf",
+          "https://assets.publishing.service.gov.uk/media/69b7eaedba47c264e6c8cfb7/Civil_Finance_Electronic_Handbook_V4.1.pdf"
+        ]
+      }
+    },
+    {
+      "source": "Legal aid guidance page: costs assessment guidance and finance handbooks published",
+      "kind": "govuk-set",
+      "url": "https://www.gov.uk/api/content/guidance/funding-and-costs-assessment-for-civil-and-crime-matters",
+      "pattern": "Costs_Assessment_Guidance_2024|Civil_Finance_Electronic_Handbook",
+      "was": {
+        "files": [
+          "https://assets.publishing.service.gov.uk/media/66f13cfa76558d051527abb9/Costs_Assessment_Guidance_2024_SCC_-_Version_1a-_23_September_2024.pdf",
+          "https://assets.publishing.service.gov.uk/media/69b7eaedba47c264e6c8cfb7/Civil_Finance_Electronic_Handbook_V4.1.pdf"
+        ]
+      }
+    },
+    {
+      "source": "Civil Legal Aid (Remuneration) Regulations 2013 (SI 2013/422)",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/uksi/2013/422/data.htm",
+      "path": "uksi/2013/422",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-10-01",
+        "nothing_outstanding": true
+      }
+    },
+    {
+      "source": "SRA Principles",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/principles/",
+      "was": {
+        "in_effect_from": "11 April 2025",
+        "sha256": "d66b0e8fe6885ef048b6fb5b9a43729c1d7f3fa8fbd6ce6b3c0c0fbfa4d79fe3"
+      }
+    },
+    {
+      "source": "SRA Code of Conduct for Solicitors, RELs, RFLs and RSLs",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/",
+      "was": {
+        "in_effect_from": "11 April 2025",
+        "sha256": "55b11bb7ad6ef846226b6f72708347f9098b2ecf32f4779a9669058f61bbf5c8"
+      }
+    },
+    {
+      "source": "SRA Code of Conduct for Firms",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/",
+      "was": {
+        "in_effect_from": "11 April 2025",
+        "sha256": "4bf89923ed39b56cc1b854e2b2381e10daf97f22f15d730f8443dbc91ea4f5c0"
+      }
+    },
+    {
+      "source": "SRA Accounts Rules",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/accounts-rules/",
+      "was": {
+        "in_effect_from": "25 November 2019",
+        "sha256": "8a253051a55a0e4a9cd313e7c26690cb93bd775f76d0086d1d1a3cd4be5a4c6c"
+      }
+    },
+    {
+      "source": "SRA Transparency Rules",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/transparency-rules/",
+      "was": {
+        "in_effect_from": "11 April 2025",
+        "sha256": "edbc232f9a0c3f263252def3b1ebbd4d5648d5ac65e7bb229c01d551ca70dd4a"
+      }
+    },
+    {
+      "source": "SRA Authorisation of Firms Rules",
+      "kind": "sra-page",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/authorisation-firms-rules/",
+      "was": {
+        "in_effect_from": "1 December 2023",
+        "sha256": "68b368e70ca1d0ce66a2c85cb7b854c3c074f7e0c34fa9ef0767a8a34371b152"
+      }
+    }
+  ]
+}
