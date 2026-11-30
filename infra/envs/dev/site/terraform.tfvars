@@ -432,8 +432,12 @@ integration_timeout_ms = 25000
 rules_reader_org_paths = ["o-2ksuax6uuj/*/ou-qf08-f56xyh2u/*"]
 
 # One object at a time, by its name. No listing: a portal is told the name of
-# the pointer and finds everything else from it.
-rules_reader_actions = ["s3:GetObject"]
+# the pointer and finds everything else from it. A version of an object may be
+# asked for by its id: the bucket keeps versions, and Terraform, which reads
+# the pointer when a customer's portal is built, asks for the version it has
+# just been told of. With s3:GetObject alone that read was refused (30
+# November 2026) although the same object could be looked up.
+rules_reader_actions = ["s3:GetObject", "s3:GetObjectVersion"]
 
 # S3's own keys. The content is public and is read from other accounts.
 rules_encryption_algorithm = "AES256"
