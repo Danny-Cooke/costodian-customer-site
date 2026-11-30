@@ -72,7 +72,9 @@ def checked(source: pathlib.Path = SOURCES) -> dict:
             continue
         body = read(library / document["file"])
         if body.get("id") != document["id"] or not body.get("source_sha256") or not body.get("passages"):
-            faults.append(f"The text {document['file']} does not say it is {document['id']}, or has no fingerprint of its source, or no passages.")
+            faults.append(
+                f"The text {document['file']} does not say it is {document['id']}, or has no fingerprint of its source, or no passages."
+            )
         texts[document["id"]] = plain(" ".join(passage["text"] for passage in body.get("passages") or []))
 
     least = release["quotation_least_characters"]
@@ -110,7 +112,11 @@ def checked(source: pathlib.Path = SOURCES) -> dict:
         quoted(where, one.get("cited"))
         try:
             start = datetime.date.fromisoformat(one["applications_from"])
-            end = datetime.date.fromisoformat(one["applications_before"]) if one["applications_before"] else datetime.date.max
+            end = (
+                datetime.date.fromisoformat(one["applications_before"])
+                if one["applications_before"]
+                else datetime.date.max
+            )
         except (KeyError, ValueError):
             faults.append(f"{where} does not say the day it starts, or says a day that is not one.")
             continue
@@ -123,14 +129,21 @@ def checked(source: pathlib.Path = SOURCES) -> dict:
             if key in seen:
                 faults.append(f"{where} gives {key} twice.")
             seen.add(key)
-            if row["table"] not in tables or row["court"] not in courts or row["item"] not in units or row["region"] not in [*rates["regions"], "All"]:
+            if (
+                row["table"] not in tables
+                or row["court"] not in courts
+                or row["item"] not in units
+                or row["region"] not in [*rates["regions"], "All"]
+            ):
                 faults.append(f"{where} has a rate for something the release does not list: {key}.")
                 continue
             figure = plain(release["rate_words"][units[row["item"]]].replace("{amount}", row["amount"]))
             if figure not in regulations:
-                faults.append(f"{where} gives £{row['amount']} for {key}, a figure the Regulations' text does not give.")
+                faults.append(
+                    f"{where} gives £{row['amount']} for {key}, a figure the Regulations' text does not give."
+                )
     covered.sort()
-    for (_, end, first), (start, _, second) in zip(covered, covered[1:]):
+    for (_, end, first), (start, _, second) in zip(covered, covered[1:], strict=False):
         if start < end:
             faults.append(f"The sets of rates {first} and {second} cover the same day.")
 
@@ -151,7 +164,12 @@ def laid_out(out: pathlib.Path, source: pathlib.Path = SOURCES, layout: dict = N
     digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
     name = digest[:16]
     manifest = json.dumps(
-        {"format": release["format"], "release": name, "platform_versions": release["platform_versions"], "files": files},
+        {
+            "format": release["format"],
+            "release": name,
+            "platform_versions": release["platform_versions"],
+            "files": files,
+        },
         indent=1,
         sort_keys=True,
     ).encode()
@@ -163,12 +181,19 @@ def laid_out(out: pathlib.Path, source: pathlib.Path = SOURCES, layout: dict = N
         target.write_bytes((source / one["path"]).read_bytes())
     (folder / layout["manifest"]).write_bytes(manifest)
 
-    pointer = json.dumps({"release": name, "manifest_sha256": hashlib.sha256(manifest).hexdigest()}, sort_keys=True).encode()
+    pointer = json.dumps(
+        {"release": name, "manifest_sha256": hashlib.sha256(manifest).hexdigest()}, sort_keys=True
+    ).encode()
     pointers = out / layout["pointers_prefix"]
     pointers.mkdir(parents=True, exist_ok=True)
     for version in release["platform_versions"]:
         (pointers / f"{version}.json").write_bytes(pointer)
-    return {"release": name, "files": len(files), "releases": layout["releases_prefix"], "pointers": layout["pointers_prefix"]}
+    return {
+        "release": name,
+        "files": len(files),
+        "releases": layout["releases_prefix"],
+        "pointers": layout["pointers_prefix"],
+    }
 
 
 def main(arguments=None) -> int:
@@ -185,7 +210,9 @@ def main(arguments=None) -> int:
             print(f"pointers_prefix={made['pointers']}")
         else:
             found = checked()
-            print(f"The rules can be published: {len(found['documents'])} documents, {len(found['rules'])} rules, {len(found['rates']['sets'])} set(s) of rates.")
+            print(
+                f"The rules can be published: {len(found['documents'])} documents, {len(found['rules'])} rules, {len(found['rates']['sets'])} set(s) of rates."
+            )
     except RulesError as fault:
         print(fault, file=sys.stderr)
         return 1

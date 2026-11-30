@@ -29,7 +29,10 @@ def test_the_rules_as_written_can_be_published():
 
 
 def test_a_rule_that_quotes_words_its_source_does_not_have_is_refused(source):
-    rewrite(source / "legal-aid" / "rules.json", lambda body: body["rules"][0]["cited"][0].update(words="a firm may round every unit of time up as it sees fit"))
+    rewrite(
+        source / "legal-aid" / "rules.json",
+        lambda body: body["rules"][0]["cited"][0].update(words="a firm may round every unit of time up as it sees fit"),
+    )
     with pytest.raises(rules.RulesError, match="words that are not in"):
         rules.checked(source)
 
@@ -41,7 +44,10 @@ def test_a_rule_with_no_source_is_refused(source):
 
 
 def test_a_rule_that_cites_a_document_not_held_is_refused(source):
-    rewrite(source / "legal-aid" / "rules.json", lambda body: body["rules"][0]["cited"][0].update(document="somebody's blog"))
+    rewrite(
+        source / "legal-aid" / "rules.json",
+        lambda body: body["rules"][0]["cited"][0].update(document="somebody's blog"),
+    )
     with pytest.raises(rules.RulesError, match="not a document held"):
         rules.checked(source)
 
@@ -83,7 +89,9 @@ def test_a_release_lists_every_file_with_its_fingerprint_and_the_pointer_names_i
     assert manifest["release"] == made["release"]
     for one in manifest["files"]:
         assert hashlib.sha256((folder / one["path"]).read_bytes()).hexdigest() == one["sha256"]
-    assert {one["path"] for one in manifest["files"]} == {path.relative_to(rules.SOURCES).as_posix() for path in rules.SOURCES.rglob("*.json")}
+    assert {one["path"] for one in manifest["files"]} == {
+        path.relative_to(rules.SOURCES).as_posix() for path in rules.SOURCES.rglob("*.json")
+    }
 
     for version in manifest["platform_versions"]:
         pointer = json.loads((tmp_path / "current" / f"{version}.json").read_text())
@@ -92,7 +100,10 @@ def test_a_release_lists_every_file_with_its_fingerprint_and_the_pointer_names_i
 
 def test_the_same_rules_always_make_the_same_release(tmp_path):
     layout = {"releases_prefix": "releases/", "pointers_prefix": "current/", "manifest": "manifest.json"}
-    assert rules.laid_out(tmp_path / "one", layout=layout)["release"] == rules.laid_out(tmp_path / "two", layout=layout)["release"]
+    assert (
+        rules.laid_out(tmp_path / "one", layout=layout)["release"]
+        == rules.laid_out(tmp_path / "two", layout=layout)["release"]
+    )
 
 
 def test_the_layout_the_tool_uses_is_the_one_terraform_is_given():
