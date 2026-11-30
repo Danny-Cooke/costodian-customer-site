@@ -147,9 +147,23 @@ def checked(source: pathlib.Path = SOURCES) -> dict:
         if start < end:
             faults.append(f"The sets of rates {first} and {second} cover the same day.")
 
+    notices = read(source / files["notices"])["notices"]
+    told = [one.get("notice") for one in notices]
+    faults += [f"Two notices are called {one}." for one in sorted({one for one in told if told.count(one) > 1})]
+    for one in notices:
+        where = f"The notice {one.get('notice')}"
+        if one.get("kind") not in release["notice_kinds"] or one.get("for") not in release["notice_for"]:
+            faults.append(f"{where} is of a kind, or for readers, that the release does not list.")
+        if not one.get("title") or not one.get("words"):
+            faults.append(f"{where} says nothing.")
+        try:
+            datetime.date.fromisoformat(one.get("date", ""))
+        except ValueError:
+            faults.append(f"{where} has no day, or a day that is not one.")
+
     if faults:
         raise RulesError("\n".join(faults))
-    return {"release": release, "documents": documents, "rules": rules, "rates": rates}
+    return {"release": release, "documents": documents, "rules": rules, "rates": rates, "notices": notices}
 
 
 def laid_out(out: pathlib.Path, source: pathlib.Path = SOURCES, layout: dict = None) -> dict:

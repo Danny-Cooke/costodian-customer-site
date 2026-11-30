@@ -110,3 +110,15 @@ def test_the_layout_the_tool_uses_is_the_one_terraform_is_given():
     layout = json.loads(rules.PLATFORM.read_text())["rules_layout"]
     assert set(layout) == {"releases_prefix", "pointers_prefix", "manifest"}
     assert layout["releases_prefix"].endswith("/") and layout["pointers_prefix"].endswith("/")
+
+
+def test_a_notice_for_readers_nobody_listed_is_refused(source):
+    rewrite(source / "notices.json", lambda body: body["notices"][0].update({"for": "somebody"}))
+    with pytest.raises(rules.RulesError, match="for readers, that the release does not list"):
+        rules.checked(source)
+
+
+def test_a_notice_without_a_day_is_refused(source):
+    rewrite(source / "notices.json", lambda body: body["notices"][0].update(date="soon"))
+    with pytest.raises(rules.RulesError, match="a day that is not one"):
+        rules.checked(source)

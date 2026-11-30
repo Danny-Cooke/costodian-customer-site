@@ -1,0 +1,28 @@
+{
+  "notices": [
+    {
+      "notice": "2026-11-30-rules-kept-centrally",
+      "date": "2026-11-30",
+      "kind": "rules",
+      "for": "everyone",
+      "title": "Legal aid rates and rules are kept up to date for you",
+      "words": "The Legal Aid Agency's rates, its contract and guidance, and the SRA's rules are now published to every firm's portal from one place. They are checked against the official sources every day, and a change reaches your portal without anything for you to do. Each bill and each answer says which release of the rules it used."
+    },
+    {
+      "notice": "2026-11-30-made-with-ai",
+      "date": "2026-11-30",
+      "kind": "update",
+      "for": "everyone",
+      "title": "A check before you download",
+      "words": "Anything the portal makes from a case, such as a draft bill or an evidence pack, was made with the help of AI. Before it is downloaded you are asked to accept that a qualified person at your firm must check it and answers for its accuracy."
+    },
+    {
+      "notice": "2026-11-30-application-date",
+      "date": "2026-11-30",
+      "kind": "rules",
+      "for": "everyone",
+      "title": "Legal aid rates follow the date legal aid was applied for",
+      "words": "Which rates a legal aid case is paid depends on the day legal aid was applied for. The portal now reads that date from the case's papers, and it can be entered on the case, under this case's bill."
+    }
+  ]
+}
