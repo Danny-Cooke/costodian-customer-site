@@ -226,15 +226,16 @@ test("the account is ready only when both steps are done for the current agreeme
 
 // ------------------------------------------------------ company information
 
-const BILLING = { laa_account_number: "0A123B", office_region: "London", vat_number: "123456789" };
-
-test("company information asks for billing set-up and the version, and nothing about how the firm charges", async () => {
+test("company information asks for the version and nothing about how the firm charges or is funded", async () => {
   const page = await open("company", storageWith(SIGNED_UP));
-  assert.equal(page.all("[data-row], [data-add-row]").length, 0, "fee earners are managed in the product");
-  assert.equal(page.all('[data-input^="position_"], [data-input^="private_"]').length, 0, "charging is set up in the product");
+  assert.equal(page.all("[data-row], [data-add-row]").length, 0, "fee earners are managed in the portal");
+  assert.equal(page.all('[data-input^="position_"], [data-input^="private_"], [data-input^="funding_"]').length, 0, "charging and funding are set up in the portal");
+  for (const moved of ["laa_account_number", "office_region", "vat_registered", "vat_number"]) {
+    assert.equal(page.all(`[data-input="${moved}"]`).length, 0, `${moved} is asked in the portal`);
+  }
   assert.deepEqual(
     page.all("[data-section]").map((section) => section.dataset.section),
-    ["funding", "billing", "version"],
+    ["version"],
   );
 });
 
@@ -245,72 +246,25 @@ test("the newest version is offered first to a firm that has chosen none", async
   assert.equal(select.value, select.options[select.options.length - 1].value);
 });
 
-test("company information is not saved while anything on show is missing", async () => {
+test("company information is saved with the version chosen", async () => {
   const page = await open("company", storageWith(SIGNED_UP));
-  page.submit();
-  assert.equal(page.one("[data-summary]").hidden, false);
-  assert.equal(page.error("laa_account_number"), "Enter LAA account number");
-  assert.equal(page.error("office_region"), "Choose office region");
-  assert.equal(page.error("vat_number"), "Enter VAT number");
-  assert.equal(page.one("[data-saved]").hidden, true);
-  assert.equal("company" in page.state(), false);
-});
-
-test("a complete company information page is saved with the version chosen", async () => {
-  const page = await open("company", storageWith(SIGNED_UP));
-  fill(page, BILLING);
   page.submit();
 
   assert.equal(page.one("[data-summary]").hidden, true);
   assert.equal(page.one("[data-saved]").hidden, false);
   const { company } = page.state();
   assert.ok(company.savedAt);
-  assert.equal(company.values.office_region, "London");
+  assert.deepEqual(Object.keys(company.values), ["product_version"]);
   assert.equal(company.values.product_version, page.one('[data-input="product_version"]').value);
   assert.equal("feeEarners" in company, false);
 });
 
-test("without VAT registration the VAT number is neither shown nor required", async () => {
-  const page = await open("company", storageWith(SIGNED_UP));
-  page.set("vat_registered", false);
-  assert.equal(page.field("vat_number").hidden, true);
-  fill(page, { laa_account_number: "0A123B", office_region: "Non-London" });
-  page.submit();
-  assert.equal(page.one("[data-saved]").hidden, false);
-  assert.equal("vat_number" in page.state().company.values, false);
-});
-
-test("a private-only firm is not asked for a legal aid account number", async () => {
-  const page = await open("company", storageWith(SIGNED_UP));
-  page.set("funding_legal_aid", false);
-  page.set("funding_private", true);
-  assert.equal(page.field("laa_account_number").hidden, true);
-
-  fill(page, { office_region: "London", vat_number: "123456789" });
-  page.submit();
-  assert.equal(page.error("laa_account_number"), "");
-  assert.equal(page.one("[data-saved]").hidden, false);
-  const { values } = page.state().company;
-  assert.equal(values.funding_private, true);
-  assert.equal("laa_account_number" in values, false);
-});
-
-test("at least one type of funding is needed", async () => {
-  const page = await open("company", storageWith(SIGNED_UP));
-  page.set("funding_legal_aid", false);
-  page.submit();
-  assert.equal(page.one("[data-funding-error]").hidden, false);
-  assert.equal("company" in page.state(), false);
-});
-
 test("saved company information is shown again when the page is reopened", async () => {
   const page = await open("company", storageWith(SIGNED_UP));
-  fill(page, BILLING);
   page.submit();
 
   const again = await open("company", page.storage);
-  assert.equal(again.one('[data-input="laa_account_number"]').value, BILLING.laa_account_number);
-  assert.equal(again.one('[data-input="office_region"]:checked').value, "London");
+  assert.equal(again.one('[data-input="product_version"]').value, page.state().company.values.product_version);
 });
 
 // --------------------------------------------------------------- agreements

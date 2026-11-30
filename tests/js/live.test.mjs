@@ -446,7 +446,7 @@ test("an invited person signs in with the temporary password and chooses their o
 });
 
 test("the versions on offer come from the API, and a firm's own choice is shown", async () => {
-  const saved = { values: { funding_legal_aid: true, product_version: "v1.0" }, savedAt: "2026-11-18T11:00:00.000Z" };
+  const saved = { values: { product_version: "v1.0" }, savedAt: "2026-11-18T11:00:00.000Z" };
   const net = network({
     [`GET ${data.api.account}`]: () => accountOf(OWNER, { company: saved }),
     [`PUT ${data.api.account}/company`]: (request) => ({ body: { company: { ...request.body, savedAt: saved.savedAt } } }),
@@ -457,7 +457,6 @@ test("the versions on offer come from the API, and a firm's own choice is shown"
   assert.equal(select.value, "v1.0", "the firm stays on its version until it chooses to move");
 
   page.set("product_version", "v1.1");
-  fill(page, { laa_account_number: "0A123B", office_region: "London", vat_number: "123456789" });
   page.submit();
   await settle();
   assert.equal(net.requests.at(-1).body.values.product_version, "v1.1");

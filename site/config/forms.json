@@ -9,7 +9,6 @@
     "too_small": "{label} must be {min} or more",
     "too_large": "{label} must be {max} or less",
     "summary_title": "There is a problem",
-    "funding_required": "Choose at least one type of funding",
     "too_short": "Use at least {min_length} characters",
     "mismatch": "The two entries do not match",
     "option": "Choose {label} from the list",
@@ -57,10 +56,6 @@
     "postcode": {
       "pattern": "^[A-Za-z]{1,2}[0-9][0-9A-Za-z]? ?[0-9][A-Za-z]{2}$",
       "message": "Enter a full UK postcode"
-    },
-    "vat_number": {
-      "pattern": "^(GB)?[0-9]{9}$",
-      "message": "Enter the 9 digit VAT number"
     },
     "url": {
       "pattern": "^(https?://)?[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(/\\S*)?$",
@@ -937,84 +932,6 @@
   "company": {
     "sections": [
       {
-        "id": "billing",
-        "title": "Billing set-up",
-        "intro": "These appear on every bill the product drafts.",
-        "fields": [
-          {
-            "id": "laa_account_number",
-            "label": "LAA account number",
-            "type": "text",
-            "required": true,
-            "max_length": 20,
-            "show_if": {
-              "field": "funding_legal_aid",
-              "equals": true
-            }
-          },
-          {
-            "id": "office_region",
-            "label": "office region",
-            "type": "radio",
-            "required": true,
-            "help": "This sets which legal aid hourly rates apply.",
-            "options": [
-              {
-                "value": "London",
-                "label": "London"
-              },
-              {
-                "value": "Non-London",
-                "label": "Outside London"
-              }
-            ]
-          },
-          {
-            "id": "vat_registered",
-            "label": "The firm is registered for VAT",
-            "type": "checkbox",
-            "required": false,
-            "default": true
-          },
-          {
-            "id": "vat_number",
-            "label": "VAT number",
-            "type": "text",
-            "required": true,
-            "format": "vat_number",
-            "show_if": {
-              "field": "vat_registered",
-              "equals": true
-            }
-          },
-          {
-            "id": "bills_per_month",
-            "label": "rough number of bills a month",
-            "type": "number",
-            "required": false,
-            "min": 0,
-            "max": 5000,
-            "help": "Optional. A guess is fine."
-          },
-          {
-            "id": "invoice_contact_name",
-            "label": "invoice contact name",
-            "type": "text",
-            "required": false,
-            "max_length": 120,
-            "help": "Optional. Leave blank to send invoices to you."
-          },
-          {
-            "id": "invoice_contact_email",
-            "label": "invoice contact email",
-            "type": "email",
-            "required": false,
-            "format": "email",
-            "max_length": 254
-          }
-        ]
-      },
-      {
         "id": "version",
         "title": "Version",
         "intro": "The version of the product your firm's account runs. You can move to a newer one when it is available.",
@@ -1028,27 +945,7 @@
           }
         ]
       }
-    ],
-    "funding": {
-      "title": "Types of funding",
-      "intro": "Choose the kinds of case your firm will use the product for. You only fill in the sections for the ones you choose.",
-      "fields": [
-        {
-          "id": "funding_legal_aid",
-          "label": "Legal aid cases",
-          "type": "checkbox",
-          "required": false,
-          "default": true
-        },
-        {
-          "id": "funding_private",
-          "label": "Privately funded cases",
-          "type": "checkbox",
-          "required": false,
-          "default": false
-        }
-      ]
-    }
+    ]
   },
   "agreement": {
     "fields": [

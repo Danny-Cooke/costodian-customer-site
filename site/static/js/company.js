@@ -1,7 +1,8 @@
-// Company information: the firm's billing set-up and its positions.
+// Company information: the version of the product the firm runs.
+// How a firm charges its own clients is set up in its portal, not here.
 // Saved only when everything on show is valid.
 
-import { applyVisibility, fillValues, readValues, showErrors, showMessage, showSummary } from "./form.js";
+import { applyVisibility, fillValues, readValues, showErrors, showSummary } from "./form.js";
 import { loadAccount } from "./account.js";
 import { focusOn, pageData } from "./page.js";
 import { validateFields, visibleValues } from "./validate.js";
@@ -10,7 +11,6 @@ const data = pageData();
 const form = document.querySelector("[data-form]");
 const summary = form.querySelector("[data-summary]");
 const savedPanel = document.querySelector("[data-saved]");
-const fundingError = form.querySelector("[data-funding-error]");
 
 const sections = data.sections;
 const fields = sections.flatMap((section) => section.fields);
@@ -33,10 +33,6 @@ form.addEventListener("submit", (event) => {
   savedPanel.hidden = true;
   const entered = values();
   const problems = showErrors(form, fields, validateFields(fields, entered, data.messages));
-
-  const hasFunding = data.fundingIds.some((id) => entered[id] === true);
-  showMessage(fundingError, hasFunding ? "" : data.messages.funding_required);
-  if (!hasFunding) problems.unshift({ message: data.messages.funding_required });
 
   showSummary(summary, problems);
   if (problems.length > 0 || !account) return;

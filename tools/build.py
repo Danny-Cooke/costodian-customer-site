@@ -255,7 +255,6 @@ def build_forms(forms: dict[str, Any], site: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
-    add_section({**company["funding"], "id": "funding"}, company["funding"]["fields"])
     for section in company["sections"]:
         add_section(section, section["fields"])
 
@@ -270,10 +269,7 @@ def build_forms(forms: dict[str, Any], site: dict[str, Any]) -> dict[str, Any]:
         "new_password": simple(forms["new_password"]["fields"]),
         "people": {"invite": simple(forms["people"]["invite"])},
         "agreement": {"fields": agreement_tree, "flat": agreement_flat},
-        "company": {
-            "sections": sections,
-            "funding_ids": [field["id"] for field in company["funding"]["fields"]],
-        },
+        "company": {"sections": sections},
     }
 
 
@@ -339,7 +335,6 @@ def page_data(page: dict[str, Any], site: dict[str, Any], forms: dict[str, Any])
             {key: section[key] for key in ("id", "title", "show_if", "groups")} | {"fields": section["flat"]}
             for section in company["sections"]
         ]
-        data["fundingIds"] = company["funding_ids"]
         data["versions"] = site["versions"]
         data["versionField"] = site["version_field"]
     return data

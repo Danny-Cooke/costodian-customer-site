@@ -40,7 +40,7 @@ def test_an_unknown_format_is_refused(forms: dict) -> None:
 
 
 def test_a_section_condition_reaches_every_field_in_it(forms: dict) -> None:
-    condition = {"field": "funding_private", "equals": True}
+    condition = {"field": "product_version", "equals": "v1.0"}
     changed = copy.deepcopy(forms)
     changed["company"]["sections"].append(
         {"id": "extra", "title": "Extra", "show_if": condition, "fields": [{"id": "x", "label": "x", "type": "text"}]}

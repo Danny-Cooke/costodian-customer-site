@@ -113,9 +113,6 @@ test("the configured formats accept real values and refuse wrong ones", () => {
   assert.ok(matches("postcode", "SE8 3NU"));
   assert.ok(matches("postcode", "LL11 1AA"));
   assert.ok(!matches("postcode", "12345"));
-  assert.ok(matches("vat_number", "GB123456789"));
-  assert.ok(matches("vat_number", "123456789"));
-  assert.ok(!matches("vat_number", "12345"));
   assert.ok(matches("url", "www.example.co.uk"));
   assert.ok(matches("url", "https://example.co.uk/contact"));
   assert.ok(!matches("url", "not a site"));

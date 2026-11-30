@@ -533,9 +533,6 @@ def save_company(person: dict[str, str], membership: Membership, body: dict[str,
     ]
     values = object_of(body, "values")
     errors = check(fields, values)
-    problems = []
-    if not any(values.get(field_id) is True for field_id in company["fundingIds"]):
-        problems.append(config()["messages"]["funding_required"])
 
     before = one(membership.table, names()["firm_partition"], names()["company"]) or {}
     current = before.get("values", {}).get(version_field)
@@ -543,8 +540,8 @@ def save_company(person: dict[str, str], membership: Membership, body: dict[str,
     if current and version_field not in errors and version_order(str(chosen)) < version_order(current):
         # A firm moves forward to a newer version; it is not moved back.
         errors[version_field] = config()["messages"]["version_older"]
-    if errors or problems:
-        raise Refused(422, {"error": "invalid", "errors": errors, "problems": problems})
+    if errors:
+        raise Refused(422, {"error": "invalid", "errors": errors, "problems": []})
 
     data = {"values": validation.visible_values(fields, values), "savedAt": now()}
     put(membership.table, names()["firm_partition"], names()["company"], data)
