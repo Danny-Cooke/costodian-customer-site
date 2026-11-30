@@ -262,4 +262,3 @@ def test_release_notes_say_what_a_version_does_and_never_what_it_is_built_on() -
         site["release_notes"]["versions"] = [{"version": "v9.9", "notes": [f"Now faster, thanks to {word}."]}]
         with pytest.raises(build_tool.BuildError):
             build_tool.release_notes(site)
-
