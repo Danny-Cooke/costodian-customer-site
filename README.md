@@ -399,7 +399,7 @@ set of rates quotes words that are not in the text it cites, if a rate is not a 
 the Regulations' text gives, or if two sets of rates cover the same day.
 
 A merge to `main` publishes a release to the rules bucket (`infra/modules/rules`) and
-moves the pointer to it. Accounts under the Workloads organisational unit may read the
+moves the pointer to it. Accounts under the customers’ organisational unit may read the
 releases and the pointers, one object at a time, and nothing can write but the
 pipeline's publish role. Each customer's portal fetches the release at run time and
 checks every file's SHA-256 before using it. Earlier releases are kept.

@@ -20,12 +20,12 @@ variable "component" {
 }
 
 variable "reader_org_paths" {
-  description = "The organisation paths whose accounts may read the rules: the customers' organisational unit, written as AWS writes a path (o-…/r-…/ou-…/*)."
+  description = "The organisation paths whose accounts may read the rules: the customers' organisational unit, written as AWS writes a path (o-…/r-…/ou-…/*), or with the units above it left open (o-…/*/ou-…/*)."
   type        = list(string)
 
   validation {
-    condition     = length(var.reader_org_paths) > 0 && alltrue([for path in var.reader_org_paths : can(regex("^o-[a-z0-9]+/r-[a-z0-9]+/ou-[a-z0-9-]+/", path))])
-    error_message = "Each reader path must name an organisational unit: o-…/r-…/ou-…/. A whole organisation or no path at all is not accepted."
+    condition     = length(var.reader_org_paths) > 0 && alltrue([for path in var.reader_org_paths : can(regex("^o-[a-z0-9]+/(r-[a-z0-9]+|\\*)/(.*/)?ou-[a-z0-9-]+/\\*$", path))])
+    error_message = "Each reader path must name an organisation and end at an organisational unit: o-…/r-…/ou-…/* or o-…/*/ou-…/*. A whole organisation or no path at all is not accepted."
   }
 }
 

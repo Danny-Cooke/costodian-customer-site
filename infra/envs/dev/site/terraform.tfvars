@@ -423,12 +423,13 @@ integration_timeout_ms = 25000
 
 # ------------------------------------------------------------------ rules
 
-# The Workloads organisational unit and every account under it; the customers'
-# own unit is inside it. An account is a reader by being
-# there, not by being listed. The Workloads path was read from the organisation
-# on 29 November 2026; the customers' unit's own path has not been, so the
-# wider one is used until it has. What is read is public documents.
-rules_reader_org_paths = ["o-2ksuax6uuj/r-qf08/ou-qf08-xncfpg07/*"]
+# The customers' organisational unit and every account under it. An account is
+# a reader by being there, not by being listed. The unit is named by its own id
+# wherever it sits in the organisation: the path above it is not written here,
+# so moving the unit does not lock the customers out. Reading from the wider
+# Workloads unit was tried first and refused (30 November 2026): the customers'
+# unit is not under the path recorded for it.
+rules_reader_org_paths = ["o-2ksuax6uuj/*/ou-qf08-f56xyh2u/*"]
 
 # One object at a time, by its name. No listing: a portal is told the name of
 # the pointer and finds everything else from it.
