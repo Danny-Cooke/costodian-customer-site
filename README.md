@@ -410,3 +410,13 @@ it can be traced to its source, and the merge publishes it to every customer.
 Before the first deploy with this in it, run the **Bootstrap** workflow from this
 branch: the storage and publish roles are scoped to bucket names, and the rules bucket
 is a new one.
+
+### Keeping the rules up to date
+
+`.github/workflows/sources.yml` runs once a day. `tools/sources.py` looks at each
+published source the rules were written from (`rules/sources.json`) and fails, opening
+an issue, if a document has been replaced, a new table of amendments or extension has
+appeared, the Regulations have a later version or a change waiting, or an SRA page's
+words or "in effect from" date differ. It changes nothing: a person reads the change,
+the rules are changed by a pull request, and `python tools/sources.py --record` records
+the new baseline in that pull request.
