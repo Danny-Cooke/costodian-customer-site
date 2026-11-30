@@ -1,0 +1,442 @@
+{
+  "source": "Civil Legal Aid (Remuneration) Regulations 2013 (SI 2013/422), Schedule 1, Part 3",
+  "source_url": "https://www.legislation.gov.uk/uksi/2013/422/schedule/1",
+  "unit_minutes": 6,
+  "regions": [
+    "London",
+    "Non-London"
+  ],
+  "tables": [
+    {
+      "table": "Table 9(a)",
+      "words": "Children Act Parts IV or V, other than section 31"
+    },
+    {
+      "table": "Table 9(aa)",
+      "words": "Care or supervision, section 31"
+    },
+    {
+      "table": "Table 9(b)",
+      "words": "Other family proceedings"
+    }
+  ],
+  "courts": [
+    {
+      "court": "below_high_court_judge_level",
+      "words": "Below High Court judge level"
+    },
+    {
+      "court": "high_court_judge_level",
+      "words": "High Court judge level, or the higher courts"
+    }
+  ],
+  "items": [
+    {
+      "item": "preparation",
+      "words": "Preparation and attendance",
+      "unit": "an hour"
+    },
+    {
+      "item": "advocacy",
+      "words": "Advocacy",
+      "unit": "an hour"
+    },
+    {
+      "item": "with_counsel",
+      "words": "Attending court or conference with counsel",
+      "unit": "an hour"
+    },
+    {
+      "item": "travel",
+      "words": "Travelling and waiting",
+      "unit": "an hour"
+    },
+    {
+      "item": "letter_out",
+      "words": "Routine letters out",
+      "unit": "each"
+    },
+    {
+      "item": "letter_in",
+      "words": "Routine letters received",
+      "unit": "each"
+    },
+    {
+      "item": "call",
+      "words": "Routine telephone calls",
+      "unit": "each"
+    }
+  ],
+  "sets": [
+    {
+      "set": "2014-04-22",
+      "words": "Schedule 1, Part 3, Tables 9(a), 9(aa) and 9(b) as they stand in the revised text; latest revision of the Regulations 1 October 2026.",
+      "applications_from": "2014-04-22",
+      "applications_before": "",
+      "cited": [
+        {
+          "document": "remuneration-regs",
+          "words": "Table 9(aa) inserted (22.4.2014)",
+          "says": "The last change to these three tables took effect on 22 April 2014."
+        },
+        {
+          "document": "remuneration-2014-586",
+          "words": "do not apply to a pre-commencement application for civil legal services",
+          "says": "That change does not reach a case whose application for legal aid was made before 22 April 2014, so this set is not used for one."
+        }
+      ],
+      "rates": [
+        {
+          "table": "Table 9(a)",
+          "item": "letter_out",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "4.23"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "letter_out",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "3.69"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "letter_in",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "2.12"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "letter_in",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "1.85"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "call",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "4.23"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "call",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "3.69"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "London",
+          "amount": "70.07"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "Non-London",
+          "amount": "65.84"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "London",
+          "amount": "61.38"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "Non-London",
+          "amount": "58.41"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "with_counsel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "37.13"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "with_counsel",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "32.67"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "advocacy",
+          "court": "high_court_judge_level",
+          "region": "London",
+          "amount": "70.07"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "advocacy",
+          "court": "high_court_judge_level",
+          "region": "Non-London",
+          "amount": "65.84"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "advocacy",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "64.35"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "travel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "32.18"
+        },
+        {
+          "table": "Table 9(a)",
+          "item": "travel",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "29.21"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "letter_out",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "4.23"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "letter_out",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "3.69"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "letter_in",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "2.12"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "letter_in",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "1.85"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "call",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "4.23"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "call",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "3.69"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "London",
+          "amount": "63.06"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "Non-London",
+          "amount": "59.26"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "London",
+          "amount": "55.24"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "Non-London",
+          "amount": "52.57"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "with_counsel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "33.42"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "with_counsel",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "29.40"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "travel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "28.96"
+        },
+        {
+          "table": "Table 9(aa)",
+          "item": "travel",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "26.29"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "letter_out",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "6.35"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "letter_out",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "5.40"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "letter_in",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "3.15"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "letter_in",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "2.70"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "call",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "6.35"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "call",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "5.40"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "London",
+          "amount": "70.56"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "preparation",
+          "court": "high_court_judge_level",
+          "region": "Non-London",
+          "amount": "65.75"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "London",
+          "amount": "59.40"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "preparation",
+          "court": "below_high_court_judge_level",
+          "region": "Non-London",
+          "amount": "54.90"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "with_counsel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "37.13"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "with_counsel",
+          "court": "below_high_court_judge_level",
+          "region": "All",
+          "amount": "32.40"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "advocacy",
+          "court": "high_court_judge_level",
+          "region": "London",
+          "amount": "70.56"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "advocacy",
+          "court": "high_court_judge_level",
+          "region": "Non-London",
+          "amount": "65.75"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "advocacy",
+          "court": "below_high_court_judge_level",
+          "region": "London",
+          "amount": "59.40"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "advocacy",
+          "court": "below_high_court_judge_level",
+          "region": "Non-London",
+          "amount": "56.70"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "travel",
+          "court": "high_court_judge_level",
+          "region": "All",
+          "amount": "32.18"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "travel",
+          "court": "below_high_court_judge_level",
+          "region": "London",
+          "amount": "28.80"
+        },
+        {
+          "table": "Table 9(b)",
+          "item": "travel",
+          "court": "below_high_court_judge_level",
+          "region": "Non-London",
+          "amount": "27.90"
+        }
+      ]
+    }
+  ]
+}

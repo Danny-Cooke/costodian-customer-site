@@ -90,6 +90,14 @@ module "mail_naming" {
   types     = {}
 }
 
+module "rules_naming" {
+  source = "../../../modules/naming"
+
+  platform  = local.platform
+  component = var.components.rules
+  types     = {}
+}
+
 locals {
   tags = { Component = var.components.ci }
 
@@ -126,6 +134,7 @@ locals {
   account_prefix  = module.account_naming.base
   customer_prefix = module.customer_naming.base
   mail_prefix     = module.mail_naming.base
+  rules_prefix    = module.rules_naming.base
 
   arn         = "arn:${local.platform.partition}"
   account_id  = local.platform.account_id
@@ -148,6 +157,11 @@ locals {
 
     web_bucket         = ["${local.arn}:s3:::${local.web_prefix}-*"]
     web_bucket_objects = ["${local.arn}:s3:::${local.web_prefix}-*/*"]
+
+    # Where the rules every customer's portal works to are published. The
+    # bucket's name is the rules component's prefix and the account id.
+    rules_bucket         = ["${local.arn}:s3:::${local.rules_prefix}-*"]
+    rules_bucket_objects = ["${local.arn}:s3:::${local.rules_prefix}-*/*"]
 
     # A KMS key id is generated, so the key cannot be named before it exists.
     # One pattern therefore covers every key in this account and Region, the

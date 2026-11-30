@@ -440,3 +440,20 @@ variable "integration_timeout_ms" {
   description = "Longest the API waits for a function."
   type        = number
 }
+
+# ------------------------------------------------------------------ rules
+
+variable "rules_reader_org_paths" {
+  description = "The organisation paths whose accounts may read the published rules: the customers' organisational unit and everything under it."
+  type        = list(string)
+}
+
+variable "rules_reader_actions" {
+  description = "What a customer's account may do with a release of the rules or the pointer to the current one."
+  type        = list(string)
+}
+
+variable "rules_encryption_algorithm" {
+  description = "How S3 encrypts the rules bucket."
+  type        = string
+}

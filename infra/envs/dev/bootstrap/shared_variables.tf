@@ -33,6 +33,7 @@ variable "components" {
     account  = string
     customer = string
     mail     = string
+    rules    = string
   })
 }
 
@@ -77,4 +78,13 @@ variable "managed_by" {
 variable "owner" {
   description = "Who owns these resources. Used as a tag."
   type        = string
+}
+
+variable "rules_layout" {
+  description = "How the rules bucket is laid out: the folder the releases are in, the folder the pointers are in, and the name of a release's list of its own files. Declared with the shared values because tools/rules.py reads the same declaration to lay a release out, and the site stack lets the customers' accounts read those two folders and nothing else."
+  type = object({
+    releases_prefix = string
+    pointers_prefix = string
+    manifest        = string
+  })
 }

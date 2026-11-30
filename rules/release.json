@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "platform_versions": ["v1.0"],
+  "kinds": ["fixed", "fact-of-the-firm", "the-firm-may-choose", "not-stated"],
+  "quotation_least_characters": 20,
+  "files": {
+    "documents": "documents.json",
+    "library_dir": "library",
+    "rates": "legal-aid/rates.json",
+    "rules": "legal-aid/rules.json"
+  },
+  "rates_document": "remuneration-regs",
+  "rate_words": {"an hour": "£{amount} per hour", "each": "£{amount} per item"}
+}

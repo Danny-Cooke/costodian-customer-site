@@ -70,6 +70,26 @@ module "mail" {
   force_destroy     = var.web_bucket_force_destroy
 }
 
+# The rules every customer's portal works to: the official texts, the legal aid
+# rates and the rules a bill is drafted by, published as releases and read by
+# the customers' accounts.
+module "rules" {
+  source = "../../../modules/rules"
+
+  providers = {
+    aws.storage = aws.storage
+  }
+
+  platform  = local.platform
+  component = var.components.rules
+
+  reader_org_paths     = var.rules_reader_org_paths
+  reader_actions       = var.rules_reader_actions
+  readable_prefixes    = [var.rules_layout.releases_prefix, var.rules_layout.pointers_prefix]
+  encryption_algorithm = var.rules_encryption_algorithm
+  force_destroy        = var.web_bucket_force_destroy
+}
+
 module "account" {
   source = "../../../modules/account"
 

@@ -102,3 +102,8 @@ output "krystal_redirect_line" {
   description = "The line to add to the .htaccess of the main website so the short address forwards here."
   value       = "Redirect 302 ${var.redirect_path} ${module.web.site_url}/"
 }
+
+output "rules_bucket_name" {
+  description = "The bucket the rules are published to. The workflow's publish step and every customer's portal are told this name."
+  value       = module.rules.bucket_name
+}

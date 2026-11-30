@@ -388,3 +388,25 @@ A missing permission shows up as a failed deploy naming the action. Add it to
   account but wider than "no wildcards".
 - The shared variable and local declarations are repeated in the two stacks under
   `infra/envs/dev/`; Terraform has no way to share them between root modules.
+
+## The rules every customer's portal works to
+
+`rules/` holds what is the same for every customer: the official texts the portal's
+assistant may quote (`rules/library/`), the list of those documents, the legal aid
+rates in dated sets, and the rules a bill is drafted by, each with the document and the
+words it comes from. `python tools/rules.py --check` refuses the lot if a rule or a
+set of rates quotes words that are not in the text it cites, if a rate is not a figure
+the Regulations' text gives, or if two sets of rates cover the same day.
+
+A merge to `main` publishes a release to the rules bucket (`infra/modules/rules`) and
+moves the pointer to it. Accounts under the Workloads organisational unit may read the
+releases and the pointers, one object at a time, and nothing can write but the
+pipeline's publish role. Each customer's portal fetches the release at run time and
+checks every file's SHA-256 before using it. Earlier releases are kept.
+
+Changing a rule is therefore a pull request here: edit `rules/`, the tests say whether
+it can be traced to its source, and the merge publishes it to every customer.
+
+Before the first deploy with this in it, run the **Bootstrap** workflow from this
+branch: the storage and publish roles are scoped to bucket names, and the rules bucket
+is a new one.
