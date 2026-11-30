@@ -424,7 +424,7 @@ integration_timeout_ms = 25000
 # ------------------------------------------------------------------ rules
 
 # The Workloads organisational unit and every account under it; the customers'
-# own unit (Workloads/Costodian) is inside it. An account is a reader by being
+# own unit is inside it. An account is a reader by being
 # there, not by being listed. The Workloads path was read from the organisation
 # on 29 November 2026; the customers' unit's own path has not been, so the
 # wider one is used until it has. What is read is public documents.
