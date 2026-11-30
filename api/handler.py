@@ -330,7 +330,7 @@ def describe(number: str, table: Any, items: dict[str, Any] | None = None) -> No
     statuses = config()["customerStatuses"]
     shared = items if items is not None else everything_under(table, names()["firm_partition"])
     account = shared.get(names()["firm"], {}).get("account", {})
-    answers = shared.get(names()["company"], {}).get("values", {})
+    answers = (running(shared.get(names()["company"])) or {}).get("values", {})
     done = all(sort in shared for sort in (names()["firm"], names()["company"], agreement_key()))
     label = {
         **{name: account.get(field) or None for name, field in config()["customerLabel"].items()},
@@ -508,7 +508,28 @@ def save_signup(person: dict[str, str], membership: Membership, body: dict[str, 
         names()["firm"],
         {"values": shared, "account": account_of(kind, shared), "completedAt": completed},
     )
+    start_on_newest(person, membership.table, completed)
     return {"values": kept, "completedAt": completed}
+
+
+def start_on_newest(person: dict[str, str], table: Any, at: str) -> None:
+    """A firm that has just signed up runs the newest version, without being asked. One that already has a version keeps it."""
+    on_offer = versions()
+    if not on_offer or one(table, names()["firm_partition"], names()["company"]):
+        return
+    company = config()["company"]
+    values = {company["versionField"]: on_offer[-1], company["autoUpgradeField"]: False}
+    put(table, names()["firm_partition"], names()["company"], {"values": values, "savedAt": at})
+    record(table, person, "version", subject=on_offer[-1])
+
+
+def running(saved: dict[str, Any] | None) -> dict[str, Any] | None:
+    """A firm's version as it stands now: one that asked to be upgraded automatically runs the newest on offer."""
+    company = config()["company"]
+    on_offer = versions()
+    if not saved or not on_offer or saved.get("values", {}).get(company["autoUpgradeField"]) is not True:
+        return saved
+    return {**saved, "values": {**saved["values"], company["versionField"]: on_offer[-1]}}
 
 
 def version_order(version: str) -> tuple[int, ...]:
@@ -532,9 +553,12 @@ def save_company(person: dict[str, str], membership: Membership, body: dict[str,
         for field in section["fields"]
     ]
     values = object_of(body, "values")
+    # A firm that asks to be upgraded automatically is on the newest version from now.
+    if values.get(company["autoUpgradeField"]) is True and on_offer:
+        values = {**values, version_field: on_offer[-1]["value"]}
     errors = check(fields, values)
 
-    before = one(membership.table, names()["firm_partition"], names()["company"]) or {}
+    before = running(one(membership.table, names()["firm_partition"], names()["company"])) or {}
     current = before.get("values", {}).get(version_field)
     chosen = values.get(version_field)
     if current and version_field not in errors and version_order(str(chosen)) < version_order(current):
@@ -770,7 +794,7 @@ def account_view(person: dict[str, str]) -> dict[str, Any]:
     return {
         "member": {"role": member["role"], "sub": person["sub"]},
         "signup": {**details, "values": {**details["values"], **own.get("values", {})}} if details else None,
-        "company": shared.get(names()["company"]),
+        "company": running(shared.get(names()["company"])),
         "agreement": shared.get(agreement_key()),
         "people": people_in(shared),
         "changes": changes_in(shared),

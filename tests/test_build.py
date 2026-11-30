@@ -251,3 +251,15 @@ def test_the_product_name_is_declared_in_one_file_only(site: dict) -> None:
         if name in text.lower():
             found.append(relative)
     assert found == [], f"the product name is spelled out in {found}"
+
+
+def test_release_notes_say_what_a_version_does_and_never_what_it_is_built_on() -> None:
+    site = build_tool.load_site()
+    notes = build_tool.release_notes(site)
+    assert notes["versions"]["v1.0"] == ["Platform version 1."]
+    assert set(site["versions"]) <= set(notes["versions"]), "every version the platform starts with has its notes"
+    for word in site["release_notes"]["never_named"]:
+        site["release_notes"]["versions"] = [{"version": "v9.9", "notes": [f"Now faster, thanks to {word}."]}]
+        with pytest.raises(build_tool.BuildError):
+            build_tool.release_notes(site)
+

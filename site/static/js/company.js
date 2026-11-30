@@ -1,4 +1,5 @@
-// Company information: the version of the product the firm runs.
+// Portal version: the version of the product the firm runs, whether it is
+// upgraded automatically, and what each version brought.
 // How a firm charges its own clients is set up in its portal, not here.
 // Saved only when everything on show is valid.
 
@@ -67,3 +68,34 @@ versionSelect.value = versions.at(-1) ?? "";
 
 fillValues(form, fields, saved?.values ?? {});
 refreshVisibility();
+
+// A firm that is upgraded automatically runs the newest version: ticking the
+// box shows it, and the choice of an older one is not left standing.
+const autoUpgrade = form.querySelector(`[data-input="${CSS.escape(data.autoUpgradeField)}"]`);
+const keepNewest = () => {
+  if (autoUpgrade.checked) versionSelect.value = versions.at(-1) ?? "";
+};
+autoUpgrade.addEventListener("change", keepNewest);
+keepNewest();
+
+// What each version on offer brought, newest first. A version tagged since
+// the site was built has no notes here yet, and says so.
+const notes = document.querySelector("[data-release-notes]");
+notes.replaceChildren(
+  ...[...versions].reverse().map((version) => {
+    const release = document.createElement("article");
+    release.dataset.release = version;
+    const heading = document.createElement("h3");
+    heading.textContent = version;
+    const list = document.createElement("ul");
+    list.replaceChildren(
+      ...(data.releaseNotes.versions[version] ?? [data.releaseNotes.toFollow]).map((note) => {
+        const item = document.createElement("li");
+        item.textContent = note;
+        return item;
+      }),
+    );
+    release.replaceChildren(heading, list);
+    return release;
+  }),
+);

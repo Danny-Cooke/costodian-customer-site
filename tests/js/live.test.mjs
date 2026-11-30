@@ -455,6 +455,8 @@ test("the versions on offer come from the API, and a firm's own choice is shown"
   const select = page.one('[data-input="product_version"]');
   assert.deepEqual([...select.options].map((option) => option.value), ["v1.0", "v1.1"], "a version tagged since the build is offered");
   assert.equal(select.value, "v1.0", "the firm stays on its version until it chooses to move");
+  assert.match(page.one('[data-release="v1.0"]').textContent, /Platform version 1\./);
+  assert.match(page.one('[data-release="v1.1"]').textContent, /Release notes to follow/, "a version tagged since the build has no notes yet");
 
   page.set("product_version", "v1.1");
   page.submit();

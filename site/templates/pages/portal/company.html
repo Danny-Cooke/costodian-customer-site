@@ -4,14 +4,14 @@
 <section class="page-head">
   <div class="wrap narrow">
     <h1>{{ page.title }}</h1>
-    <p class="lead">What we need to bill your firm, and the version your account runs. How you charge your own clients is set up in the product itself.</p>
+    <p class="lead">The version of {{ site.product.name }} your firm runs, and what each version brought.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap narrow">
     <div class="panel success" data-saved role="status" tabindex="-1" hidden>
-      <h2>Company information saved</h2>
+      <h2>Portal version saved</h2>
       <p><a href="{{ routes.portal }}">Back to set-up</a></p>
     </div>
 
@@ -29,8 +29,13 @@
 
       {% endfor %}
 
-      <p class="actions"><button type="submit" class="button large">Save company information</button></p>
+      <p class="actions"><button type="submit" class="button large">Save portal version</button></p>
     </form>
+
+    <section class="form-section" aria-labelledby="release-notes">
+      <h2 id="release-notes">{{ site.release_notes.title }}</h2>
+      <div data-release-notes></div>
+    </section>
   </div>
 </section>
 {% endblock %}

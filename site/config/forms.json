@@ -933,8 +933,8 @@
     "sections": [
       {
         "id": "version",
-        "title": "Version",
-        "intro": "The version of the product your firm's account runs. You can move to a newer one when it is available.",
+        "title": "Portal version",
+        "intro": "Your firm starts on the newest version. You can move to a newer one when it is available, or have us move you each time one is released.",
         "fields": [
           {
             "id": "product_version",
@@ -942,6 +942,13 @@
             "type": "select",
             "required": true,
             "options_from": "versions"
+          },
+          {
+            "id": "auto_upgrade",
+            "label": "Upgrade my firm automatically when a new version is released",
+            "type": "checkbox",
+            "required": false,
+            "default": false
           }
         ]
       }

@@ -15,6 +15,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -273,6 +274,27 @@ def build_forms(forms: dict[str, Any], site: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def release_notes(site: dict[str, Any]) -> dict[str, Any]:
+    """What changed in each version, as a firm is told it.
+
+    The notes say what a version does for a firm. They never say what the
+    product is built on: a note that names any of it stops the build.
+    """
+    held = site["release_notes"]
+    for release in held["versions"]:
+        for note in release["notes"]:
+            named = [word for word in held["never_named"] if re.search(rf"\b{re.escape(word)}\b", note, re.IGNORECASE)]
+            if named:
+                raise BuildError(
+                    f"the release notes for {release['version']} name what the product is built on: {', '.join(named)}"
+                )
+    return {
+        "title": held["title"],
+        "toFollow": held["to_follow"],
+        "versions": {release["version"]: release["notes"] for release in held["versions"]},
+    }
+
+
 def page_data(page: dict[str, Any], site: dict[str, Any], forms: dict[str, Any]) -> dict[str, Any]:
     """What the page's scripts need, written into the page as JSON."""
     data: dict[str, Any] = {
@@ -337,6 +359,8 @@ def page_data(page: dict[str, Any], site: dict[str, Any], forms: dict[str, Any])
         ]
         data["versions"] = site["versions"]
         data["versionField"] = site["version_field"]
+        data["autoUpgradeField"] = site["auto_upgrade_field"]
+        data["releaseNotes"] = release_notes(site)
     return data
 
 
