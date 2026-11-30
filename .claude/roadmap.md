@@ -21,7 +21,7 @@ Deployed by the GitHub workflows into the Account Factory management account, Lo
 | Public site | Home, Features, How it works, Security, SRA compliance, Pricing. The product name is one value. |
 | Sign-up | An account type, then that type's own questions. Seven types: sole practice, partnership, LLP, limited company, freelance solicitor, Costs Lawyer, costs draftsman. Email confirmed by code. No payment. |
 | Sign-in | Email and password; password reset; an invited person chooses their own password. No second factor. |
-| My account | Your details, Company information (version), People, Agreements. Funding types and billing set-up were removed on 30 November 2026: they are set in the firm's portal. |
+| My account | Your details, Product version (newest at sign-up, automatic upgrade if asked, release notes), People, Agreements. Funding types and billing set-up were removed on 30 November 2026: they are set in the firm's portal. |
 | People | Owners and administrators; invitations by email; role changes; removal; the change record. |
 | Customer record | A DynamoDB table and KMS key per customer number, pre-created as a pool with spares; a label per customer in Parameter Store; one `account` record in the same shape for every type. |
 | UID | Six random digits per customer, unique through a registry, shown on My account. Statuses on the label include `dormant` and `left`. |

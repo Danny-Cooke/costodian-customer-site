@@ -194,3 +194,17 @@ Not carried anywhere yet: the LAA account number and the VAT number. The portal 
 ask for them; they will be wanted when a bill or claim has to show them. Answers already
 saved by a firm stay in its record and are no longer shown or checked.
 
+## 30 November 2026: the page is Product version; newest by default; automatic upgrade; release notes (Dan)
+
+Dan: Company information holds only the version now, so its title becomes Product
+version. A firm that signs up is always on the latest version. A tick box lets a firm be
+upgraded automatically. Each version has release notes saying what changed or was added
+"without giving away the underlying platform"; version 1's note is "Platform version 1."
+
+Built as: the version is set to the newest at sign-up; automatic upgrade is worked out
+when the account is read, so no job has to visit every firm when a tag is made; notes
+live in `site.json` and the build refuses one that names what the product is built on.
+Claude's choices: the tick box starts unticked; the page's address and its internal name
+(`company`) are unchanged; automatic upgrade is listed in the README under "Stated on
+the site, not yet built", because nothing yet moves a firm's own portal to a version.
+

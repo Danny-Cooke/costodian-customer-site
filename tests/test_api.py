@@ -666,7 +666,7 @@ def test_every_change_is_recorded_with_who_made_it_newest_first(firm: Any) -> No
     invite(firm)
     firm.accept(event({"values": ACCEPT}))
     changes = view(firm)["changes"]
-    assert [change["what"] for change in changes] == ["agreement", "invited", "company", "version", "signup", "created"]
+    assert [change["what"] for change in changes] == ["agreement", "invited", "company", "signup", "version", "created"]
     assert all(change["by"] == OWNER_EMAIL and change["at"].endswith("Z") for change in changes)
     assert changes[1]["subject"] == "alex@example.test"
 
@@ -750,6 +750,33 @@ def test_a_firm_is_not_moved_back_to_an_older_version(firm: Any) -> None:
     assert status == 422
     assert body["errors"]["product_version"] == firm.config()["messages"]["version_older"]
     assert view(firm)["company"]["values"]["product_version"] == "v1.1"
+
+
+def test_a_firm_that_signs_up_runs_the_newest_version_without_being_asked(api: Any) -> None:
+    api.catalogue(tag_made("v1.1"))
+    assert answer(api.enrol(event()))[0] == 200
+    assert answer(api.write(event({"values": {**YOU, **FIRM}}, section="signup")))[0] == 200
+    assert view(api)["company"]["values"] == {"product_version": "v1.1", "auto_upgrade": False}
+    assert api.labels.label("0001")["version"] == "v1.1"
+    # Saving the details again does not move it, or start it again.
+    api.catalogue(tag_made("v1.2"))
+    assert answer(api.write(event({"values": {**YOU, **FIRM}}, section="signup")))[0] == 200
+    assert view(api)["company"]["values"]["product_version"] == "v1.1"
+    assert sum(change["what"] == "version" for change in view(api)["changes"]) == 1
+
+
+def test_a_firm_that_asks_to_be_upgraded_automatically_runs_each_new_version(firm: Any) -> None:
+    firm.catalogue(tag_made("v1.1"))
+    values = {**company_values(firm), "product_version": "v1.0", "auto_upgrade": True}
+    status, body = answer(firm.write(event({"values": values}, section="company")))
+    assert status == 200, body
+    assert body["company"]["values"]["product_version"] == "v1.1", "it is on the newest from the moment it asks"
+    firm.catalogue(tag_made("v1.2"))
+    assert view(firm)["company"]["values"]["product_version"] == "v1.2"
+    # A firm that has not asked stays where it is.
+    assert choose(firm, "v1.2")[0] == 200
+    firm.catalogue(tag_made("v1.3"))
+    assert view(firm)["company"]["values"]["product_version"] == "v1.2"
 
 
 def test_saving_again_on_the_same_version_records_no_move(firm: Any) -> None:

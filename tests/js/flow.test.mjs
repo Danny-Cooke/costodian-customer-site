@@ -226,7 +226,7 @@ test("the account is ready only when both steps are done for the current agreeme
 
 // ------------------------------------------------------ company information
 
-test("company information asks for the version and nothing about how the firm charges or is funded", async () => {
+test("the product version page asks for the version and nothing about how the firm charges or is funded", async () => {
   const page = await open("company", storageWith(SIGNED_UP));
   assert.equal(page.all("[data-row], [data-add-row]").length, 0, "fee earners are managed in the portal");
   assert.equal(page.all('[data-input^="position_"], [data-input^="private_"], [data-input^="funding_"]').length, 0, "charging and funding are set up in the portal");
@@ -254,9 +254,27 @@ test("company information is saved with the version chosen", async () => {
   assert.equal(page.one("[data-saved]").hidden, false);
   const { company } = page.state();
   assert.ok(company.savedAt);
-  assert.deepEqual(Object.keys(company.values), ["product_version"]);
+  assert.notEqual(company.values.auto_upgrade, true, "a firm is upgraded automatically only if it asks");
   assert.equal(company.values.product_version, page.one('[data-input="product_version"]').value);
   assert.equal("feeEarners" in company, false);
+});
+
+test("each version on offer is shown with what it brought", async () => {
+  const page = await open("company", storageWith(SIGNED_UP));
+  const release = page.one('[data-release="v1.0"]');
+  assert.match(release.textContent, /Platform version 1\./);
+  assert.equal(page.all("[data-release]").length, page.one('[data-input="product_version"]').options.length);
+});
+
+test("a firm can ask to be upgraded automatically, and the choice is kept", async () => {
+  const page = await open("company", storageWith(SIGNED_UP));
+  page.set("auto_upgrade", true);
+  page.submit();
+  assert.equal(page.one("[data-saved]").hidden, false);
+  assert.equal(page.state().company.values.auto_upgrade, true);
+
+  const again = await open("company", page.storage);
+  assert.equal(again.one('[data-input="auto_upgrade"]').checked, true);
 });
 
 test("saved company information is shown again when the page is reopened", async () => {

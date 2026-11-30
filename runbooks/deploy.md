@@ -27,7 +27,7 @@ gh workflow run site.yml --ref main
 
 The sign-up API is six Lambda functions sharing one package, one per job:
 `read` reads the account record, `enrol` joins a person to a firm, `write`
-saves a section of company information, `accept` records the agreement,
+saves the firm's details or its product version, `accept` records the agreement,
 `people` invites, changes and removes the firm's members, and `catalogue`
 answers no request at all — it keeps the product's version catalogue, and a
 version tag is its only caller. Each has its own role

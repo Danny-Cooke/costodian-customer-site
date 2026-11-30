@@ -17,11 +17,11 @@ be clicked through. There is no API, no database, no sign-in and no payment yet.
 | Sign up | Account type, about you, the questions for that type, your sign-in, and confirm. No payment yet. |
 | Portal: My account | The checklist a firm sees after signing up |
 | Portal: Your details | The person's and the firm's details |
-| Portal: Company information | The version the firm runs. How a firm is funded and how it charges its own clients (legal aid choices, private cost profiles, VAT, each person's SRA number) is set up in the firm's portal, not here. |
+| Portal: Portal version | The version the firm runs, whether it is upgraded automatically, and release notes for each version. How a firm is funded and how it charges its own clients (legal aid choices, private cost profiles, VAT, each person's SRA number) is set up in the firm's portal, not here. |
 | Portal: People | Owners and administrators, invitations and the change record |
 | Portal: Agreements | The data processing agreement (draft text) and its acceptance |
 
-The order is deliberate: sign up and pay first; company information and the
+The order is deliberate: sign up and pay first; the portal version and the
 agreement come afterwards, inside the portal; the firm's account is created once
 both are done.
 
@@ -229,10 +229,18 @@ them yet), and the product writing the last-case date.
 
 ### Versions
 
-A firm chooses the version of the product its account runs, on the Company information
-page. The choice is saved with the firm's answers, written to the customer's label,
-and added to the change record. A firm can move to a newer version and is not moved
-back.
+A firm that signs up starts on the newest version on offer, without being asked. On the
+Portal version page it can move to a newer one, or tick "Upgrade my firm automatically",
+which puts it on the newest from then on: the version it runs is worked out when its
+account is read, so a newly tagged version is taken up with no further step. The choice
+is saved with the firm's answers, written to the customer's label, and added to the
+change record. A firm is not moved back.
+
+Each version is shown with its release notes, newest first. The notes are in
+`site/config/site.json` (`release_notes.versions`), added in the same change that brings
+a version out; a version tagged since the site was built shows "Release notes to
+follow". A note says what a version does for a firm and never what the product is built
+on: the build stops on a note that names any word in `release_notes.never_named`.
 
 The versions on offer are held in one parameter. It starts with `initial_versions`
 from `platform.tfvars.json`, and a version is added when a tag matching the version
@@ -250,8 +258,8 @@ customer's account; that is the Account Factory's job, reading the label.
   that is validated is rendered, overrides work and bad ones are refused.
 - **Browser side (node + jsdom, against the built pages):** validation rules; the
   whole sign-up journey; conditional fields; the portal guard and sign out; the
-  set-up checklist; company information for a legal aid firm, a private-only
-  firm, with and without VAT, with several fee earners; the agreement and its
+  set-up checklist; the product version page, automatic upgrade and release
+  notes; the agreement and its
   version.
 - **The CloudFront function** that maps page paths, run as deployed.
 - **The smoke test**, against a stand-in site.
@@ -263,7 +271,7 @@ customer's account; that is the Account Factory's job, reading the label.
   checked never to reach our API or the browser's storage.
 - **The API (pytest, with a stand-in table):** no person, no access; saving and
   reading back; unknown and hidden fields dropped; bad values, shapes and sizes
-  refused; company information rules; the agreement written once.
+  refused; product version rules; the agreement written once.
 - **One set of validation cases** (`tests/fixtures/validation_cases.json`) is run
   against both the browser's rules and the API's.
 
@@ -294,6 +302,10 @@ stated on it and do not exist yet. The preview banner is the only thing telling 
 visitor so; do not take the banner down while this list has entries.
 
 - **Privately funded bills.** The product drafts legal aid bills only.
+- **Automatic upgrade.** A firm can tick "Upgrade my firm automatically". The site then
+  shows it on the newest version and records that on the customer's label the next time
+  anything about the firm is saved. Nothing moves a firm's own portal to a new version
+  yet, by this or by choosing one: the hand-off that would is not built.
 - **Seven-year retention and deletion.** Nothing in the product keeps or deletes
   files on a schedule. The sources read say six years (LAA Standard Terms 8.6 and
   8.7; SRA Accounts Rules 13.1); seven is Dan's figure and covers it.

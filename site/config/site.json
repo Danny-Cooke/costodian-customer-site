@@ -154,8 +154,8 @@
       "route": "company",
       "template": "pages/portal/company.html",
       "area": "portal",
-      "label": "Company information",
-      "title": "Company information",
+      "label": "Portal version",
+      "title": "Portal version",
       "description": "The version your firm runs.",
       "scripts": [
         "company"
@@ -202,7 +202,7 @@
     {
       "id": "company",
       "route": "company",
-      "title": "Company information",
+      "title": "Portal version",
       "summary": "The version your firm runs."
     },
     {
@@ -293,7 +293,7 @@
   "changes": {
     "created": "set up the firm's account",
     "signup": "changed the details",
-    "company": "changed the company information",
+    "company": "changed the portal version settings",
     "agreement": "accepted the agreement",
     "invited": "invited {subject} as {role}",
     "role": "made {subject} {role}",
@@ -318,6 +318,15 @@
     "company_number": "company_number"
   },
   "version_field": "product_version",
+  "auto_upgrade_field": "auto_upgrade",
+  "release_notes": {
+    "title": "Release notes",
+    "to_follow": "Release notes to follow.",
+    "never_named": ["AWS", "Amazon", "Lambda", "DynamoDB", "S3", "CloudFront", "Cognito", "Bedrock", "Step Functions", "Terraform", "Anthropic", "Claude", "GitHub"],
+    "versions": [
+      { "version": "v1.0", "notes": ["Platform version 1."] }
+    ]
+  },
   "account": {
     "slug_max_length": 24,
     "slug_from": [
