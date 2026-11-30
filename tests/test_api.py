@@ -511,9 +511,6 @@ def test_company_information_is_saved_without_fee_earners_or_charging_answers(fi
     assert body["company"]["values"]["product_version"] == "v1.0"
 
 
-
-
-
 # ----------------------------------------------------------------- separation
 
 
