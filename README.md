@@ -17,7 +17,7 @@ be clicked through. There is no API, no database, no sign-in and no payment yet.
 | Sign up | Account type, about you, the questions for that type, your sign-in, and confirm. No payment yet. |
 | Portal: My account | The checklist a firm sees after signing up |
 | Portal: Your details | The person's and the firm's details |
-| Portal: Company information | Funding types, billing set-up and the version the firm runs. How a firm charges its own clients is set up in the product, not here. |
+| Portal: Company information | The version the firm runs. How a firm is funded and how it charges its own clients (legal aid choices, private cost profiles, VAT, each person's SRA number) is set up in the firm's portal, not here. |
 | Portal: People | Owners and administrators, invitations and the change record |
 | Portal: Agreements | The data processing agreement (draft text) and its acceptance |
 
@@ -158,7 +158,7 @@ request.
 |---|---|---|
 | Accept the agreement; pay (when payment exists) | Yes | No |
 | Invite and remove people, change roles | Yes | No |
-| Edit the firm's details and its billing answers | Yes | Yes |
+| Edit the firm's details and the version it runs | Yes | Yes |
 
 - An invitation creates the person's sign-in; they are emailed a temporary password
   and choose their own the first time they sign in.

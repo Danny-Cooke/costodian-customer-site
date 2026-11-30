@@ -22,7 +22,6 @@
       <section class="form-section" data-section="{{ section.id }}" aria-labelledby="section-{{ section.id }}">
         <h2 id="section-{{ section.id }}">{{ section.title }}</h2>
         {% if section.intro %}<p>{{ section.intro }}</p>{% endif %}
-        {% if section.id == 'funding' %}<p class="error" data-funding-error hidden></p>{% endif %}
         {% for f in section.fields %}
         {{ ui.field(f) }}
         {% endfor %}

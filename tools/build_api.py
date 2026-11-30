@@ -35,7 +35,7 @@ KEYS = {
 REGISTRY_KEYS = {"uid_prefix": "UID#", "entry": "entry"}
 SCRIPTS = ("signup", "company", "agreements", "people")
 CONFIG_KEYS = {"agreements": "agreement"}
-PAGE_KEYS = ("steps", "types", "sections", "fundingIds", "versionField", "fields", "agreement", "inviteFields")
+PAGE_KEYS = ("steps", "types", "sections", "versionField", "fields", "agreement", "inviteFields")
 
 
 def api_config(site: dict[str, Any]) -> dict[str, Any]:

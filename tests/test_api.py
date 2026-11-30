@@ -266,8 +266,8 @@ def member(api: Any, email: str) -> dict[str, Any]:
 
 
 def company_values(api: Any) -> dict[str, Any]:
-    """Legal aid only, with every question that shows for it answered."""
-    values: dict[str, Any] = {"funding_legal_aid": True, "funding_private": False}
+    """Every question that must be answered, answered."""
+    values: dict[str, Any] = {}
     for section in api.config()["company"]["sections"]:
         for field in section["fields"]:
             if field["type"] == "note" or field["id"] in values or not field.get("required"):
@@ -511,11 +511,7 @@ def test_company_information_is_saved_without_fee_earners_or_charging_answers(fi
     assert body["company"]["values"]["product_version"] == "v1.0"
 
 
-def test_company_information_needs_a_funding_type(firm: Any) -> None:
-    values = {**company_values(firm), "funding_legal_aid": False}
-    status, body = answer(firm.write(event({"values": values}, section="company")))
-    assert status == 422
-    assert body["problems"] == [firm.config()["messages"]["funding_required"]]
+
 
 
 # ----------------------------------------------------------------- separation

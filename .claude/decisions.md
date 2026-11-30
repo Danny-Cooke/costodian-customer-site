@@ -172,3 +172,25 @@ the `aft-account-request` module's `variables.tf` and `ddb.tf`; the SES endpoint
 the IAM user guide on centralised root access; the Organizations `CreateAccount`
 reference. Deployed here: Account Factory 1.23.0 on CodeCommit, request repository
 empty.
+
+## 30 November 2026: funding and billing set-up are the portal's, not this site's (Dan)
+
+Dan: "on the sign up site they need to sign up and pay. but the billing questions around
+LAA and private funding needs to be done in the portal ... the only things to manage from
+the customer site is billing and overall admins and company details. all the SRA
+information needs to be done here in the portal."
+
+Removed from Company information: the funding types (legal aid, private) and the whole
+billing set-up section (LAA account number, office region, VAT registration and number,
+bills a month, invoice contact). Company information now asks for the version only.
+The portal holds the firm's legal aid choices (London rates or not, rounding, hearings,
+VAT), its private cost profiles, and each person's own regulator and number.
+
+Kept here, as Claude read "company details": the questions at sign-up that say who the
+firm is, including the firm's own SRA number, company number and ICO number. They
+identify who the agreement is with. Each solicitor's own SRA number is not asked here.
+
+Not carried anywhere yet: the LAA account number and the VAT number. The portal does not
+ask for them; they will be wanted when a bill or claim has to show them. Answers already
+saved by a firm stay in its record and are no longer shown or checked.
+

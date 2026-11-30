@@ -134,7 +134,7 @@
       "area": "portal",
       "label": "My account",
       "title": "My account",
-      "description": "Your details, your firm's billing set-up and the agreement.",
+      "description": "Your details, the version your firm runs and the agreement.",
       "scripts": [
         "portal"
       ]
@@ -156,7 +156,7 @@
       "area": "portal",
       "label": "Company information",
       "title": "Company information",
-      "description": "Billing set-up and the version your firm runs.",
+      "description": "The version your firm runs.",
       "scripts": [
         "company"
       ]
@@ -203,7 +203,7 @@
       "id": "company",
       "route": "company",
       "title": "Company information",
-      "summary": "Billing set-up and the version your firm runs."
+      "summary": "The version your firm runs."
     },
     {
       "id": "agreement",
@@ -273,7 +273,7 @@
     },
     "admin": {
       "label": "Administrator",
-      "summary": "Keeps the firm's details and its billing answers up to date."
+      "summary": "Keeps the firm's details up to date."
     }
   },
   "default_invite_role": "admin",
