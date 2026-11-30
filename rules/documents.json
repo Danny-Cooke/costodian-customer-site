@@ -1,0 +1,148 @@
+{
+  "documents": [
+    {
+      "id": "scc-family",
+      "subject": "legal-aid",
+      "title": "2024 Standard Civil Contract: Category Specific Rules, Family (section 7)",
+      "publisher": "Legal Aid Agency",
+      "url": "https://assets.publishing.service.gov.uk/media/66a9fef2ce1fd0da7b593038/3_7_2024_Family_Category_Specific_Rules.pdf",
+      "kind": "contract",
+      "version": "August 2024",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/scc-family.json"
+    },
+    {
+      "id": "scc-specification",
+      "subject": "legal-aid",
+      "title": "2024 Standard Civil Contract: Specification, General Rules (sections 1 to 6)",
+      "publisher": "Legal Aid Agency",
+      "url": "https://assets.publishing.service.gov.uk/media/682c7ba9a4a41a5b3eb00c95/2_2024_Standard_Civil_Contract_General_Specification.pdf",
+      "kind": "contract",
+      "version": "May 2025",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/scc-specification.json"
+    },
+    {
+      "id": "scc-terms",
+      "subject": "legal-aid",
+      "title": "2024 Standard Civil Contract: Standard Terms",
+      "publisher": "Legal Aid Agency",
+      "url": "https://assets.publishing.service.gov.uk/media/66a9fe7eab418ab055593048/1_1_2024_Standard_Civil_Contract_Standard_Terms.pdf",
+      "kind": "contract",
+      "version": "August 2024",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/scc-terms.json"
+    },
+    {
+      "id": "cag",
+      "subject": "legal-aid",
+      "title": "Costs Assessment Guidance 2024, for use with the 2024 Standard Civil Contracts",
+      "publisher": "Legal Aid Agency",
+      "url": "https://assets.publishing.service.gov.uk/media/66f13cfa76558d051527abb9/Costs_Assessment_Guidance_2024_SCC_-_Version_1a-_23_September_2024.pdf",
+      "kind": "guidance",
+      "version": "Version 1a, 23 September 2024",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/cag.json"
+    },
+    {
+      "id": "handbook",
+      "subject": "legal-aid",
+      "title": "Civil Finance Electronic Handbook",
+      "publisher": "Legal Aid Agency",
+      "url": "https://assets.publishing.service.gov.uk/media/69b7eaedba47c264e6c8cfb7/Civil_Finance_Electronic_Handbook_V4.1.pdf",
+      "kind": "guidance",
+      "version": "Version 4.1, March 2026",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/handbook.json"
+    },
+    {
+      "id": "remuneration-regs",
+      "subject": "legal-aid",
+      "title": "The Civil Legal Aid (Remuneration) Regulations 2013 (SI 2013/422), as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/uksi/2013/422",
+      "kind": "law",
+      "version": "Revised text, latest available on the date of the copy",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/remuneration-regs.json"
+    },
+    {
+      "id": "sra-principles",
+      "subject": "sra",
+      "title": "SRA Principles",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/principles/",
+      "kind": "rules",
+      "version": "In effect from 11 April 2025",
+      "as_at": "2026-11-30",
+      "file": "sra/principles.json"
+    },
+    {
+      "id": "sra-code-solicitors",
+      "subject": "sra",
+      "title": "SRA Code of Conduct for Solicitors, RELs, RFLs and RSLs",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/",
+      "kind": "rules",
+      "version": "In effect from 11 April 2025",
+      "as_at": "2026-11-30",
+      "file": "sra/code-conduct-solicitors.json"
+    },
+    {
+      "id": "sra-code-firms",
+      "subject": "sra",
+      "title": "SRA Code of Conduct for Firms",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/",
+      "kind": "rules",
+      "version": "In effect from 11 April 2025",
+      "as_at": "2026-11-30",
+      "file": "sra/code-conduct-firms.json"
+    },
+    {
+      "id": "sra-accounts-rules",
+      "subject": "sra",
+      "title": "SRA Accounts Rules",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/accounts-rules/",
+      "kind": "rules",
+      "version": "In effect from 25 November 2019",
+      "as_at": "2026-11-30",
+      "file": "sra/accounts-rules.json"
+    },
+    {
+      "id": "sra-transparency-rules",
+      "subject": "sra",
+      "title": "SRA Transparency Rules",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/transparency-rules/",
+      "kind": "rules",
+      "version": "In effect from 11 April 2025",
+      "as_at": "2026-11-30",
+      "file": "sra/transparency-rules.json"
+    },
+    {
+      "id": "sra-authorisation-firms-rules",
+      "subject": "sra",
+      "title": "SRA Authorisation of Firms Rules",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/authorisation-firms-rules/",
+      "kind": "rules",
+      "version": "In effect from 1 December 2023",
+      "as_at": "2026-11-30",
+      "file": "sra/authorisation-firms-rules.json"
+    },
+    {
+      "id": "remuneration-2014-586",
+      "subject": "legal-aid",
+      "title": "The Civil Legal Aid (Remuneration) (Amendment) (No. 2) Regulations 2014 (SI 2014/586), as made",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/uksi/2014/586/made",
+      "kind": "law",
+      "version": "As made",
+      "as_at": "2026-11-14",
+      "file": "legal-aid/remuneration-2014-586.json"
+    }
+  ],
+  "checked_current": "2026-11-30"
+}

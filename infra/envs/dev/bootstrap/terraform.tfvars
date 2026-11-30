@@ -62,10 +62,10 @@ publish_service = "publish"
 service_roles = {
   # ------------------------------------------------------------------ storage
   storage = {
-    description = "Creates and configures the site bucket and the bucket received mail is kept in, and empties them when the site is destroyed. It cannot read a file in either."
+    description = "Creates and configures the site bucket, the bucket received mail is kept in and the bucket the rules are published to, and empties them when the site is destroyed. It cannot read a file in either."
     statements = {
       web_bucket = {
-        resources = ["web_bucket", "mail_bucket"]
+        resources = ["web_bucket", "mail_bucket", "rules_bucket"]
         # The provider reads every one of these on each refresh of
         # aws_s3_bucket and its configuration resources, whether or not this
         # stack sets them.
@@ -108,7 +108,7 @@ service_roles = {
       # Terraform does itself when web_bucket_force_destroy is set. It cannot
       # read or write a site file: that is the publish role's work.
       web_bucket_objects = {
-        resources    = ["web_bucket_objects", "mail_bucket_objects"]
+        resources    = ["web_bucket_objects", "mail_bucket_objects", "rules_bucket_objects"]
         read_actions = []
         write_actions = [
           "s3:DeleteObject",
@@ -767,7 +767,7 @@ service_roles = {
 
   # ------------------------------------------------------------------ publish
   publish = {
-    description = "Puts the built site in the bucket and clears the cache. Assumed by the workflow's publish step, never by Terraform."
+    description = "Puts the built site in the bucket and clears the cache, and publishes a release of the rules. Assumed by the workflow's publish step, never by Terraform."
     statements = {
       web_bucket = {
         resources     = ["web_bucket"]
@@ -778,6 +778,18 @@ service_roles = {
         resources     = ["web_bucket_objects"]
         read_actions  = ["s3:GetObject"]
         write_actions = ["s3:DeleteObject", "s3:PutObject"]
+      }
+      rules_bucket = {
+        resources     = ["rules_bucket"]
+        read_actions  = ["s3:GetBucketLocation", "s3:ListBucket"]
+        write_actions = []
+      }
+      # A release is written once and the pointer moved to it. Nothing is
+      # deleted: the bucket keeps every version.
+      rules_bucket_objects = {
+        resources     = ["rules_bucket_objects"]
+        read_actions  = ["s3:GetObject"]
+        write_actions = ["s3:PutObject"]
       }
       invalidations = {
         resources     = ["cloudfront_distributions"]

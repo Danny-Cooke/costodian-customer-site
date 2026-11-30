@@ -1,0 +1,1230 @@
+{
+"id": "scc-specification",
+"source_sha256": "dce9c8d5927489519113aa113f6af55668a82d4bc1d93a9946944f86bbc00aa6",
+"passages": [
+{
+"n": 1,
+"page": 1,
+"label": "1.1",
+"text": "2024 Standard Civil Contract\nSpecification:\nGeneral Rules\nMay 2025\nNumber Section Heading\n1 General 2 Service Standards 3 Carrying out Controlled Work\n4 Payment for Controlled Work 5 Carrying out Licensed Work 6 Payment for Licensed Work\nMay 2025\nSection 1 General\nScope of the Specification\n1.1 This Specification sets out the General Rules and Category Specific Rules of civil Contract Work (including the Service Standards applicable\nto that work). All the procedures and rates governing payment for Controlled and Licensed Work can be found in Legal Aid Legislation and are referred to in this Specification. The table below sets out the Forms of Civil Legal Services that are covered by this Contract, which you must deliver in accordance with your Schedule.\nNon-Family Family\nControlled Legal Help. Legal Help. Work Help at Court. Family Help (Lower).\nIn so far as it is Help with Family Mediation. available under Part 3 of the Merits Exceptional Case.\nRegulations Controlled Legal Representation.\nExceptional Case. Licensed Legal Representation Family Help (Higher). Work that is not Controlled Work or Special Case Legal Representation. Work. Special Case Work.\nExceptional Case. Exceptional Case."
+},
+{
+"n": 2,
+"page": 3,
+"label": "1.2",
+"text": "1.2 Where there is any conflict between the General Rules and Category Specific Rules, the latter have precedence.\nInterpretation\n1.3 Unless otherwise stated, definitions which are set out in Legal Aid Legislation, the Standard Terms and Category Definitions 2024 apply to this Specification and are not repeated here.\n1.4 Definitions relating to Category specific fee schemes are set out in the relevant Category Specific Rules.\n1.5 In this Specification, the following expressions have the following\nmeanings:\nMay 2025\n“Access Point” means a smaller area within a Procurement Area to which the same obligations under this Specification as apply to Procurement Areas will be attached unless otherwise stated in this Contract;\n“Alternative Dispute Resolution” or “ADR” means forms of dispute resolution other than determination by a court or tribunal or direct negotiation between the parties or their legal advisors and includes all forms of mediation, arbitration or early neutral evaluation but for the\navoidance of doubt ADR is not a reference to our dispute resolution procedures, which are set out at Clauses 27 and 28 of the Standard Terms;\n“Application Form” means a form (the content and format of which is stipulated by us) to be used to apply for Legal Aid;"
+},
+{
+"n": 3,
+"page": 4,
+"label": "",
+"text": "“Authorised Litigator” means an individual who conducts litigation services as an authorised person in accordance with the Legal Services Act 2007;\n“Case Involvement Standard” means the standard for Supervisors set out at Paragraphs 2.14 to 2.17;\n“Caseworker” has the meaning given at Paragraph 2.27;\n“Category”, “Categories”, “Category of Law” or “Category of Work” means the definitions of each category of law that apply to this\nSpecification, which are set out in the Category Definitions 2024;\n“Category Definitions 2024” means the document published on our website that outlines the Categories of Work that apply to this Specification, which is incorporated into this Contract. This document may be amended by us provided that had it been a Contact Document such amendments would not have been prohibited by Clause 13.1 of the Standard Terms;\n“Category Specific Rules” means Sections 7 to 18 of this Specification which apply only to Contract Work carried out within specific Categories of Law, and all other provisions of this Specification which are expressed\nto apply only to a particular Category or Categories;\n“Child” means a Client who is under 18 years of age, unless the context relates to the Immigration Category, in which case “Child” means either:\n(a) a Client who is under 18 years of age; or,"
+},
+{
+"n": 4,
+"page": 4,
+"label": "",
+"text": "(b) a Client whose age is uncertain or in dispute who, in your reasonable opinion, appears to be under 18 years of age;\nMay 2025\n“CCMS” means our online client and cost management system for managing the electronic transmission of information between us and Providers (including any Counsel or other third parties you appoint in accordance with Clause 3 of the Standard Terms) in connection with civil Contract Work that is part of the Online Service;\n“Contract Guide” means a guide issued by us specifically in relation to the Contract and published on our website;\n“Controlled Legal Representation” or “CLR” means legal representation provided as Controlled Work under the Procedure Regulations;\n“Controlled Work” has the meaning given in regulation 21(2) of the Procedure Regulations;\n“Costs Limit” means as described in regulation 35(1)(a) of the Procedure Regulations;\n“CWA” means our online contracted work and administration system for managing the electronic transmission of information between us and\nProviders in connection with Controlled Work;\n“Counsel” means a barrister in independent practice;\n“Delegated Function” means a function of the Director or the Lord Chancellor delegated to you by an Authorisation;\n“Emergency Representation” has the meaning given in regulation 2 of the Procedure Regulations;\n“Escape Fee Cases” means as described at Paragraphs 4.13 to 4.20;"
+},
+{
+"n": 5,
+"page": 5,
+"label": "",
+"text": "“Exceptional Case” means a case in which civil legal services other than those described in Part 1 of Schedule 1 to the Act are provided to an individual in accordance with section 10 of the Act;\n“Exceptional and Complex Cases Unit” means our exceptional and complex cases unit responsible for managing Exceptional Cases and Special Case Work and such other complex Cases as we may inform you\nfrom time to time;\n“Exclusive Schedule Arrangements” mean arrangements under which services can only be undertaken by Providers who have been issued with a Schedule authorising such work in accordance with Paragraph 1.29 and the Category Specific Rules;\n“Family Help”, “Family Help (Higher)” and “Family Help (Lower)” have the meaning given in regulation 6 of the Procedure Regulations and regulation 15 of the Merits Regulations;\nMay 2025\n“Financial Regulations” means regulations made under section 21 of the Act;\n“Findings” include not only findings on particular practices (such as failing to assess financial eligibility or charging for administrative work that is not allowable) but in relation to more general matters, such as:\n(a) claiming excessive time for preparation or attendances;\n(b) or the average percentage reduction on Assessment of a sample of your files;\n(c) claiming for more than one Standard Fee or Graduated Fee where we consider that only one such fee should be payable; or"
+},
+{
+"n": 6,
+"page": 6,
+"label": "",
+"text": "(d) where we consider the wrong level of Standard Fee or Graduated Fee has been claimed;\n“First-tier Tribunal” means the First-tier Tribunal established under the\nTribunals, Courts and Enforcement Act 2007 (as amended);\n“Form of Civil Legal Services” has the meaning given in regulation 3 of the Procedure Regulations and regulation 12(3) of the Merits Regulations;\n“General Rules” means Sections 1 to 6 of this Specification that apply to all Categories of Work;\n“Graduated Fee” means a range of Standard Fees payable under this Specification which are designated as Graduated Fees under Category Specific Rules;\n“Help at Court” has the meaning given in regulation 5 of the Procedure Regulations and regulation 14 of the Merits Regulations;\n“Help with Family Mediation” has the meaning given in regulation 8 of\nthe Procedure Regulations and regulation 17 of the Merits Regulations;\n“Hourly Rates” means payment on the basis of time reasonably spent on a case (as opposed to payment by way of a Standard Fee) where payment is based on the rates set out in the Remuneration Regulations;\n“Immigration Category” means the Immigration Category of Law as detailed in the Category Definitions 2024;\n“Judicial Review” has the meaning given in paragraph 19(10) of Part 1 of Schedule 1 to the Act;\n“Legal Competence Standard” means the standard for Supervisors so designated in Category Specific Rules;"
+},
+{
+"n": 7,
+"page": 6,
+"label": "",
+"text": "May 2025\n“Legal Help” has the meaning given in regulation 4 of the Procedure Regulations and regulation 13 of the Merits Regulations;\n“Licensed Work” has the meaning given in regulation 2 of the Procedure Regulations;\n“Matter” means a Controlled Work matter governed by this Specification;\n“Matter Start Limit” means, subject to any Supplementary Matter Starts that may be granted and in respect of each Office from which you provide Contract Work in relation to a particular Category, the limit set out in your Schedule on the number of Controlled Work Matter Starts\nyou may commence in relation to that Category from the corresponding Office in each year of the Contract Period;\n“Merits Regulations” means The Civil Legal Aid (Merits Criteria) Regulations 2013;\n“Mis-Claiming” means claiming in a manner that is clearly contrary to the Contract and where no discretion arises as to payment. For instance, claiming using the wrong rates, or incorrectly claiming VAT;\n“Miscellaneous Work” means work covered by the Miscellaneous Work section in the Category Definitions 2024 that you are authorised to undertake under this Contract using the Matter Starts granted in\naccordance with Paragraph 2.30 but which does not fall into any of the exclusive Categories of Work as described at Paragraph 2.29;\n“Outcome Codes” means the civil reporting codes published by us on our website;"
+},
+{
+"n": 8,
+"page": 7,
+"label": "",
+"text": "“Outreach Services” means services authorised under Paragraphs 2.38 to 2.40;\n“Over-Claiming” means claiming more than we determine to be reasonable on Assessment, but where discretion arises as to the amount allowable. For instance, claiming one hour for an attendance where on Assessment we consider that only 30 minutes would have been reasonable or claiming a Disbursement where we consider that it was\nnot reasonably incurred;\n“Paragraph” means unless otherwise specified, one of the Paragraphs of this Specification;\n“Part-time Presence” means presence in a Procurement Area as defined at Paragraphs 2.36 and 2.37;\n“Permanent Presence” means presence in a Procurement Area as defined at Paragraphs 2.34 to 2.35;\nMay 2025\n“Premium Rate Number” means a phone number where the cost of the call is greater than 13p per minute from a landline or 41p per minute from a mobile phone;\n“Prescribed Rate” means an Hourly Rate prescribed in the Remuneration Regulations;\n“Procedure Regulations” means The Civil Legal Aid (Procedure) Regulations 2012;\n“Procurement Area” means a geographical area specified by us under Paragraph 1.20 for which we have issued you with Matter Starts;\n“Protected Party” has the meaning given in regulation 2 of the Procedure Regulations;\n“Remuneration Regulations” means regulations made under section\n2(3) of the Act;\n“Sample” has the meaning given to it in Paragraph 4.47;"
+},
+{
+"n": 9,
+"page": 8,
+"label": "",
+"text": "“Schedule Authorisation” means authorisation to carry out Contract Work in a particular Category of Law as set out in your Schedule;\n“Schedule Payment Limit” means the maximum sum we will pay you, while a Schedule is in force, for Controlled Work;\n“Service Standards” means the service standards set out in Section 2 together with any other requirements so designated in the Category Specific Rules;\n“SMP Reconciliation Protocol” means the document of that name published on our website, setting out our approach to reconciliation and to the review and amendment of Standard Monthly Payments due under\nthis Specification; “Special Case Work” has the meaning given in regulation 2 of the Procedure Regulations;\n“Special Children Act 1989 Case” has the meaning given in regulation 2 of the Merits Regulations;\n“Special Controls Review Panel” has the meaning given in regulation 58(3) of the Procedure Regulations;\n“Standard Fee” means a fee payable under this Specification for a case or an item of work which is calculated on a basis other than Hourly Rates;\n“Substantive Benefit” means for the purpose of measuring Key Performance Indicators the Outcome Codes;\nMay 2025\n“Supervision Standard” means the standard for Supervisors set out at Paragraphs 2.18 to 2.23;"
+},
+{
+"n": 10,
+"page": 9,
+"label": "1.6",
+"text": "“Supplementary Matter Starts” means additional Matter Starts which, subject to the provisions of Paragraphs 1.21 to 1.24 below, may be granted in relation to a Category of Law in order to supplement your existing allocation of Matter Starts in relation to that Category; and\n“Upper Tribunal” means the Upper Tribunal established under the Tribunals, Courts and Enforcement Act 2007 (as amended).\nGeneral Powers – Controlled and Licensed Work\n1.6 For Controlled Work, the decisions to provide services are taken by you on behalf of the Director in accordance with an Authorisation. This\nSpecification controls the number of Matters you may start through Matter Start Limits. You have our authority to commence Controlled Work Matter Starts without further permission from us in accordance with and as set out in your Schedule. You must report all Controlled Work Matter outcomes promptly, fairly and accurately in accordance with the Contract Guide."
+},
+{
+"n": 11,
+"page": 9,
+"label": "1.7",
+"text": "1.7 This Contract operates as a license for you to undertake Licensed Work. Any restrictions on the number of Licensed Work cases you may\nundertake will be set out in your Schedule or otherwise in writing. You must report all Licensed Work case outcomes promptly, fairly and accurately in accordance with the Contract Guide.\n1.8 A determination that an individual qualifies for civil legal services provided as Licensed Work will be made by the Director unless you can take this decision in accordance with Legal Aid Legislation and any Authorisation made under it.\nElectronic Working"
+},
+{
+"n": 12,
+"page": 9,
+"label": "1.9",
+"text": "1.9 All communications with the Director or us relating to Contract Work must be made electronically, unless we have notified you that we are\nprepared to receive communications on paper or otherwise.\n1.10 Subject to Paragraph 1.9, CWA is our primary method of communication with you for Controlled Work and CCMS is our primary method of communication with you for Licensed Work.\n1.11 Subject to any alternative or replacement requirements that we may specify from time to time you will submit associated evidence or\nrequested documentation to the Director and/or us using one of the following two methods:\nMay 2025\n(a) Uploading a file to CCMS in .pdf, .tiff or .rtf format, not exceeding 8MB in size for a single document; or\n(b) Submitting information to our central postal hub, in the format we specify and with the system generated cover sheet."
+},
+{
+"n": 13,
+"page": 10,
+"label": "1.12",
+"text": "1.12 Pursuant to Paragraph 1.11:\n(a) we or the Director may reject any evidence you provide to us which is not submitted in the form we or the Director require;\n(b) where we or the Director request copies of original documentation, you must make a copy (scanned or photocopy) of the original evidence;\n(c) where we ask you to obtain a declaration from your Client, we will require you to retain a copy of the original declaration and Client\nsignature on your file. We may request a copy of the original signed declaration at any time during the Contract Period and at any time within six years after the Contract ends;\n(d) you must keep copies of any evidence you could be reasonably expected to retain as evidence of work conducted on the Case. We may request the evidence at any time during the Contract Period and at any time within six years after the Contract ends; and\n(e) We will use the website to notify you of any exceptions to the process, including any alternative methods of submitting\ninformation to us.\nYour Schedules"
+},
+{
+"n": 14,
+"page": 10,
+"label": "1.13",
+"text": "1.13 Schedules will be issued covering the terms and limits which are specific to you and your Contract Work. A Schedule is the mechanism by which we allocate Controlled Work and identify which Categories of Work you may undertake in accordance with the rules set out in the Specification. Further information about the terms of a Schedule is set out in the Specification.\n1.14 Schedules are issued annually unless we specify otherwise.\nMatter Starts\n1.15 Schedules contain Matter Start Limits which may be increased in accordance with the procedures set out under Paragraphs 1.21 to 1.24 or decreased under Paragraph 1.16. Otherwise, Schedules may be amended:\n(a) with your consent (where consistent with the other provisions of this Contract);\nMay 2025\n(b) in accordance with Clause 13 of the Standard Terms; or\n(c) by way of a Sanction."
+},
+{
+"n": 15,
+"page": 11,
+"label": "1.16",
+"text": "1.16 Subject to Paragraph 1.17 below, if we consider it unlikely that you will perform the volume of work specified in your Matter Start Limit in any\nCategory, we may reduce that limit and amend the relevant Schedule accordingly.\n1.17 Before reducing any Matter Start Limit under Paragraph 1.16 we will give you at least 14 days to make representations as to why the amendment to your Schedule should not be made. If we accept your representations, we will cancel or modify the amendment. If we do not accept your representations, we will give reasons for our decision."
+},
+{
+"n": 16,
+"page": 11,
+"label": "1.18",
+"text": "1.18 Matter Starts in a Category can be used for any Contract Work within the scope of that Category.\n1.19 During each year of your Schedule and subject to our prior approval, you may reallocate up to 50% of your Matter Start allocation in a Category to one or more of your other Offices as applicable.\nProcurement Areas\n1.20 We publish Procurement Areas and Access Points for each Category of Law on our website. When you are allocated Matter Starts under a Schedule, the Schedule will specify which Procurement Area or Access Point those Matter Starts relate to.\nSupplementary Matter Starts"
+},
+{
+"n": 17,
+"page": 11,
+"label": "1.21",
+"text": "1.21 Subject to Paragraphs 1.22 to 1.24 below you may self-grant\nSupplementary Matter Starts on any number of occasions in a Category of Law in respect of which you have a Schedule and already hold Matter Starts, save that the total number of Supplementary Matter Starts you may self-grant in any year of the Contract Period may not exceed an amount which is equal to 50% of your allocation of Matter Starts in the applicable Category at the start of that year. For the avoidance of doubt, the right to self-grant Supplementary Matter Starts does not apply to\nMiscellaneous Work."
+},
+{
+"n": 18,
+"page": 11,
+"label": "1.22",
+"text": "1.22 Prior to any Supplementary Matter Starts being granted you must inform your Contract Manager of your intent to self-grant Supplementary Matter Starts and obtain confirmation from them that you meet all applicable requirements in order to permit you to be issued with the Supplementary Matter Starts in question.\nMay 2025\n1.23 In the event that you have self-granted the maximum number of Supplementary Matter Starts available in any year of the Contract Period and require more, you may apply to us in writing for a further exceptional award of additional Supplementary Matter Starts. Subject to the provisions of this Contract, we will consider all the circumstances including whether we are satisfied that there is evidence of unmet need\nfor the civil legal services in question when deciding whether to issue additional Supplementary Matter Starts. We may issue additional Supplementary Matter Starts to you if we are satisfied that either:\n(a) you are unable to meet an urgent demand from Clients for your services from your current Matter Start allocation; or\n(b) an urgent need for services arises as a result of another Provider in your Procurement Area ceasing to provide or reducing the provision of such services for any reason; or\n(c) there is a general increase in demand for services of that type\nwithin your Procurement Area."
+},
+{
+"n": 19,
+"page": 12,
+"label": "1.24",
+"text": "1.24 In the event that Supplementary Matter Starts are appropriately granted in any Contract Year, the total number of Matter Starts specified in your Schedule for the following Contract Year shall reflect the total number of Matter Starts granted to you in the preceding Contract Year (including any Supplementary Matter Starts that were appropriately granted).\nNew Schedule\n1.25 A Schedule will expire on the date specified in your Schedule. When a Schedule expires but this Contract remains in force, we will issue you with a new Schedule unless you have given us notice that you do not wish us to do so in accordance with this Contract."
+},
+{
+"n": 20,
+"page": 12,
+"label": "1.26",
+"text": "1.26 Subject to the other provisions of this Contract, your Controlled Work Matter Start allocation for any new Schedule will be calculated as\nfollows:\n(a) we will calculate for each Category and Procurement Area the number of Matter Starts correctly reported by you as having started under your current Schedule;\n(b) we will estimate the number of Matter Starts you are likely to commence to the end of that Schedule; and\n(c) in the new Schedule we will issue you with at least 80% of this Matter Start total (calculated in accordance with this Paragraph 1.26(a) and (b)) in each Category (adjusted pro rata if the new Schedule covers a different length of time to the existing one).\nMay 2025"
+},
+{
+"n": 21,
+"page": 13,
+"label": "1.27",
+"text": "1.27 A nominal single Matter Start shall be allocated in relation to the Clinical Negligence Category. Providing you have a Schedule Authorisation in this Category there is no upper limit on the number of Matter Starts that you may commence whilst the Schedule remains in force.\n1.28 Matter Starts under a new Schedule, which are not subject to Paragraph 1.26, will be allocated under the same principles as set out at\nParagraphs 1.21 to 1.24 and subject to the other provisions of this Contract.\nExclusive Schedule Arrangements"
+},
+{
+"n": 22,
+"page": 13,
+"label": "1.29",
+"text": "1.29 Services in the:\n(a) Immigration Category provided to Clients detained at any immigration removal centre; and\n(b) Housing and Debt Category provided to Clients as part of the Housing Loss Prevention Advice Service,\nare subject to Exclusive Schedule Arrangements, details of which are contained in the Category Specific Rules.\nProvision of Information\n1.30 If you have provided Contract Work to a Client and that Client chooses\nto instruct another Provider in relation to the same matter or issue, you are required, on request from the new Provider and only with the consent of the Client, to give to the new Provider the Client’s file, or a copy, and reasons for the termination of the retainer, as soon as practicable.\nMisrepresentation"
+},
+{
+"n": 23,
+"page": 13,
+"label": "1.31",
+"text": "1.31 If you know or suspect that the Client:\n(a) has failed without good reason to provide information or documents relevant to either your decision to carry out Controlled Work or the Director’s determination that the Client qualifies for civil legal services provided as Licensed Work; or\n(b) in providing required information or documents in relation to Contract Work has made a statement or representation knowing or believing it to be false,\nthen you must immediately cease work and report the relevant\ncircumstances to your Contract Manager.\nMay 2025"
+},
+{
+"n": 24,
+"page": 14,
+"label": "1.32",
+"text": "1.32 The Application Form signed by the Client will incorporate an agreement by the Client to repay to us any costs we pay out to you in the matter, in the event of the Client having withheld or misrepresented information with the intention of appearing to qualify for Contract Work.\nPayment Other than Through the Contract\n1.33 Except as otherwise provided by us you must not charge a fee to the Client or any person (including any other Provider) for the services\nprovided (which, for the avoidance of doubt, shall include your compliance with any contractual obligation) under this Contract or seek reimbursement from the Client or any other person (including any other Provider) for any disbursements incurred as part of the provision of such services."
+},
+{
+"n": 25,
+"page": 14,
+"label": "1.34",
+"text": "1.34 Where you have been carrying out Contract Work on behalf of a Client,\nyou must not accept instructions to act privately in the same matter from a Client unless you have advised the Client in writing of:\n(a) the consequences of ceasing to be in receipt of Legal Aid; and\n(b) any further Legal Aid services which may be available, whether from you or another Provider.\n1.35 You must not ask your Client to instruct you on a private basis simply because your costs calculated on an Hourly Rate basis have reached the level of any Standard Fee or Graduated Fee payable for the Matter or\ncase on which you are acting."
+},
+{
+"n": 26,
+"page": 14,
+"label": "1.36",
+"text": "1.36 Where a Client elects to instruct you privately in relation to a matter in which you have been providing Contract Work, a copy of the letter dealing with the matters required by Paragraph 1.34 (a) and (b) must be kept on the file.\n1.37 Subject to Paragraph 1.38, you cannot be retained to act for the Client in the same matter under this Contract and on a privately paying basis\nat the same time.\n1.38 You may charge privately for civil legal services which are not described in Part 1 of Schedule 1 to the Act (including for making an application for a determination under section 10 of the Act). If the case later becomes an Exceptional Case, you may not charge privately for any work which becomes payable under Legal Aid pursuant to a determination under section 10 of the Act. For the avoidance of doubt,\nwhere you have already received payment from the Client for work which has become payable under Legal Aid pursuant to a determination under section 10 of the Act, you must refund such payment to the Client.\nMay 2025"
+},
+{
+"n": 27,
+"page": 15,
+"label": "1.39",
+"text": "1.39 Subject to Paragraph 1.38, all payments for Contract Work must come through us, except:\n(a) where the statutory charge in your favour arises; or\n(b) where you are responsible for collecting a contribution that is payable.\n1.40 This Paragraph represents our authority pursuant to section 28(2)(b) of the Act, for you to receive payment from another party under a Client’s costs order or Client’s costs agreement (as defined in Legal Aid Legislation) and to recover those costs at rates in excess of those provided for in this Contract or any other contract with us. This applies in respect of both Licensed and Controlled Work and applies also to costs recovered in respect of Counsel’s fees. It also applies\nnotwithstanding any Costs Limit on a Certificate in Licensed Work cases."
+},
+{
+"n": 28,
+"page": 15,
+"label": "1.41",
+"text": "1.41 Paragraph 1.40 does not entitle you to take any form of enforcement action. This must be specifically authorised under Legal Aid Legislation.\n1.42 Where an order or agreement for a sum of money is payable to the Client, in which the proportion of the sum that represents the damages and the costs are not specified, we do not authorise you to retain any part of the sum, and you must claim the costs of any relevant work from\nus under the relevant provisions of this Section 1.\nTransitional Provisions"
+},
+{
+"n": 29,
+"page": 15,
+"label": "1.43",
+"text": "1.43 In relation to fees and remuneration rates, the terms of this Specification apply to all matters commenced by you on or after the Contract Start Date. For the purposes of this rule you must refer to the transitional provisions set out in secondary legislation made under the Act in relation to when we will treat a matter as having been commenced prior to the Contract Start Date. You may claim for Contract Work on\nany Matter Start properly commenced prior to the Contract Start Date under your Previous Contract specification."
+},
+{
+"n": 30,
+"page": 15,
+"label": "1.44",
+"text": "1.44 Help at Court and Controlled Legal Representation do not constitute a separate Matter Start where Legal Help has already been provided in relation to the same matter. If Legal Help has been commenced prior to the Contract Start Date any subsequent provision of Help at Court or Controlled Legal Representation in relation to the same matter will,\nsubject to Category Specific Rules and subject to the transitional provisions set out in secondary legislation made under the Act, be governed by the remuneration provisions of your Previous Contract specification.\nMay 2025"
+},
+{
+"n": 31,
+"page": 16,
+"label": "1.45",
+"text": "1.45 In relation to fees and remuneration rates for Licensed Work, this Specification applies to any application you or your Client make for Legal Aid on or after the Contract Start Date. Subject to the transitional provisions set out in secondary legislation made under the Act, remuneration for Licensed Work commenced prior to the Contract Start Date will be governed by your Previous Contract specification.\n1.46 In accordance with Clause 1.27 of the Standard Terms, for the purposes of deciding under this Specification whether a new Matter Start is justified, nothing in the transitional provisions of this Specification prevents the existence of any Matter Starts under any Previous Contract Specification being taken into account. Similarly, where Key Performance Indicators are based upon cases concluded under this Contract, this will include cases started under any Previous Contract\nspecification."
+},
+{
+"n": 32,
+"page": 16,
+"label": "1.47",
+"text": "1.47 In relation to all matters other than fees and remuneration rates, and subject to Category Specific Rules and the transitional provisions set out in secondary legislation made under the Act, this Specification (including any procedures for assessing remuneration) applies to all work done on or after the Contract Start Date.\nMay 2025\nSection 2 Service Standards\nGeneral\n2.1 This part of the Specification sets out Service Standards which must be met when carrying out Contract Work, in addition to those set out in Category Specific Rules. Compliance with these Service Standards may\nalso be taken into account in future invitations to tender for contracts for Legal Aid."
+},
+{
+"n": 33,
+"page": 17,
+"label": "2.2",
+"text": "2.2 In addition to the Service Standards required by this Section 2, your Schedule may set out additional services which you are required to provide, based on the Tender Documents, during the Contract Period. Any proposed reduction in the range of services offered to Clients must be notified to us in accordance with Clause 21.10 of the Standard Terms.\n2.3 Service Standards must be complied with by you as a whole organisation and by each of your Offices, unless we agree otherwise.\nThe Right to do Contract Work"
+},
+{
+"n": 34,
+"page": 17,
+"label": "2.4",
+"text": "2.4 Your right to undertake Contract Work under this Contract is dependent upon you:\n(a) holding the Quality Standard set out in your Contract for\nSignature; and\n(b) either having Schedule Authorisation in the Category of Law the Contract Work relates to, or being entitled to carry out the work as Miscellaneous Work; and\n(c) in the case of Controlled Work only, having sufficient Matter Starts under your Schedule allowing you to undertake such work; and\n(d) not being prevented from carrying out such work under any other provision of this Contract.\nUse of Agents, Counsel and Approved Third Parties"
+},
+{
+"n": 35,
+"page": 17,
+"label": "2.5",
+"text": "2.5 You may instruct Agents, Counsel or Approved Third parties from time to time to carry out or assist with your delivery of Contract Work where you are satisfied that it is in the interests of your Client to do so and subject to your compliance with the rules on working with third parties in Clause 3 of the Standard Terms. You may not entrust an entire Matter\nor case to Counsel, or an Approved Third Party and you may only entrust an entire Matter or case to an Agent if the Agent satisfies all of the following conditions:\nMay 2025\n(a) the Agent’s work is subject to your supervision;\n(b) the Agent is integrated into your processes, including Data Protection and equal opportunities, or you can certify that the Agent applies equivalent processes of an equal or higher standard;\n(c) the Agent’s work is covered by your insurance;\n(d) you retain responsibility for each Matter or case undertaken by the Agent; and\n(e) Matters and cases undertaken by the Agent are not referred to a separate organisation."
+},
+{
+"n": 36,
+"page": 18,
+"label": "2.6",
+"text": "2.6 Where you instruct an Agent you may claim payment for the work as if you had carried it out directly. Where you instruct an Agent to carry out services which are covered by a Standard Fee or Graduated Fee, any\nfees or costs related to your use of the Agent will be included in the Standard Fee or Graduated Fee and may not be claimed separately.\n2.7 Unless we have specified otherwise, you may not rely on the use of any Agent or Counsel as evidence of satisfying any of the Service Standards in this part of the Specification.\nAuthorised Litigators"
+},
+{
+"n": 37,
+"page": 18,
+"label": "2.8",
+"text": "2.8 At all times you must comply with the requirements specified in the applicable Category Specific Rules regarding the employment of and/or\naccess to an Authorised Litigator. Unless specified otherwise such person must work on at least a part time equivalent basis and you must be able to demonstrate their experience of undertaking cases within the Category of Work you are authorised to provide. For the purposes of this Paragraph 2.8 “part time equivalent” means the equivalent of one individual working 17.5 hours each week (excluding breaks). Such person (or each such persons) must be either a sole principal, one of\nyour employees or a director of or partner in or member of your organisation (where you are a company, partnership (other than an LLP) or LLP respectively) and must at all times during their working hours (except as required for the proper performance of their role, such as attending court and/or Clients, work from one of or any combination of your Offices.\nMinimum Matter Starts"
+},
+{
+"n": 38,
+"page": 18,
+"label": "2.9",
+"text": "2.9 In any Category and Procurement Area for which you have been\nallocated Matter Starts you may be given a minimum number of Matter Starts. You must use at least this number of Matter Starts during the\nMay 2025\nperiod covered by your Schedule. We will monitor your progress against this requirement during the Schedule period.\nSupervisor Standards\n2.10 In order to receive or maintain a Schedule Authorisation in any Category you must (unless Category Specific Rules specify otherwise):\n(a) have at least one full time (or full time equivalent) Supervisor. For the purpose of this Paragraph 2.10 “full time equivalent” means the equivalent of one individual working 35 hours per week\n(excluding breaks); and\n(b) such person (or each such person) must be either a sole principal, one of your employees or a director of or partner in or member of your organisation (where you are a company, partnership (other than an LLP) or LLP respectively). Supervisors must at all times during their working hours (except as required for the proper\nperformance of their role such as attending court and/or clients) be accessible to those they supervise.\nSubject to Paragraphs 2.24 to 2.25, if you cease to meet the requirements of this Paragraph 2.10 your right to undertake work in the relevant Category will cease. Any breach of this Paragraph 2.10 shall be a Fundamental Breach."
+},
+{
+"n": 39,
+"page": 19,
+"label": "2.11",
+"text": "2.11 To qualify as a Supervisor for the purposes of any Category of Law under this Contract a person must for the duration of this Contract:\n(a) comply with the Case Involvement Standard in that Category as set out at Paragraphs 2.14 to 2.17;\n(b) comply with the Supervision Standards set out at Paragraphs 2.18 to 2.23;\n(c) comply with the Legal Competence Standard for that Category as set out in the Category Specific Rules. The Legal Competence Standard will be measured as at the time a person makes the application as a Supervisor and at any point during the Contract when we request confirmation of compliance with the Supervision Standard. The Supervision Standard is also set out fully in the Supervisor self-declaration forms for each Category; and\n(d) be either a sole principal, one of your employees, or a director of, or partner in or member of your organisation (where you are a company, partnership (other than an LLP) or LLP respectively).\nMay 2025"
+},
+{
+"n": 40,
+"page": 20,
+"label": "2.12",
+"text": "2.12 If any Supervisor ceases to comply with the requirements of Paragraph 2.11, or fails to perform their duties as a Supervisor in a timely manner and with all reasonable skill, care and diligence, you will notify us and such member of your personnel must immediately cease acting as a Supervisor.\n2.13 A Supervisor may delegate some functions to one of your employees\nwho does not meet all the requirements in Paragraph 2.11 (a) to (d) to act as their deputy supervisor. However, the Supervisor must continue to supervise the deputy supervisor who must have a training and development plan to provide the necessary skills and experience to become a Supervisor in future.\nCase Involvement Standard"
+},
+{
+"n": 41,
+"page": 20,
+"label": "2.14",
+"text": "2.14 All Supervisors must meet, in the relevant Category of Law, a minimum\nCase Involvement Standard of 350 hours in each of the last three years. There are minimum and maximum allowances by which Supervisors can meet the 350 hours and they are as follows:\n(a) direct (personal) casework (this may include direct (documented) supervision) – minimum of 235 hours (of which direct (documented) supervision cannot make up more than 120 hours);\n(b) file review (including face-to-face) – maximum 60 hours (i.e. approximately 50% of 115 hours);\n(c) external training delivery (meeting any professional development requirements of your Relevant Professional Body) – maximum 115 hours;\n(d) documented research and the production of publications - maximum 115 hours; and/or\n(e) other supervision - maximum 115 hours."
+},
+{
+"n": 42,
+"page": 20,
+"label": "2.15",
+"text": "2.15 not used.\n2.16 If a Supervisor works part time, then to meet the Case Involvement Standard the Supervisor must have undertaken a total of 1050 hours over the last five years. This requirement is subject to the same minimum and maximum allowances set out in Paragraph 2.14, adjusted pro-rata.\n2.17 The Case Involvement Standard will be measured as at the time a person becomes a Supervisor and at any point during the Contract when\nwe request confirmation of the Case Involvement Standard.\nMay 2025\nSupervision Standards"
+},
+{
+"n": 43,
+"page": 21,
+"label": "2.18",
+"text": "2.18 All Contract Work must be supervised by a Supervisor in the relevant Category of Law.\n2.19 All Supervisors must meet one of the following supervisory skills standards:\n(a) has supervised in the relevant Category of Law at least one full time Caseworker (or equivalent) for at least one year in the previous five-year period; or\n(b) completed training covering key supervisory skills in the previous 24 month period,\nand the Supervision Standard in this Paragraph 2.19 will be measured as at the time a person becomes a Supervisor and at any point during\nthe Contract Period when we request confirmation of the Supervision Standard."
+},
+{
+"n": 44,
+"page": 21,
+"label": "2.20",
+"text": "2.20 A Supervisor must ensure that all persons performing Contract Work have a professional legal qualification or, where a professional legal qualification is not required in respect of Contract Work, such persons must perform a minimum of 12 hours’ work each week in the relevant Category of Law.\n2.21 Arrangements must be in place to ensure that each Supervisor is able\nto conduct their role effectively including but not limited to:\n(a) designating time to conduct supervision of each Caseworker;\n(b) attendance at each Office at which they supervise staff where you determine that this is required; and\n(c) ensuring that the level of supervision provided reflects the skills, knowledge and experience of the individual Caseworker."
+},
+{
+"n": 45,
+"page": 21,
+"label": "2.22",
+"text": "2.22 Each Supervisor must conduct file reviews for each Caseworker they supervise. The number of file reviews must reflect the skills, knowledge and experience of the individual. The Supervisor must record the outcome of files reviews, together with the details of corrective action taken (if any).\n2.23 Where a Caseworker undertakes Contract Work in a location other than\nwhere their Supervisor is based, the Supervisor must conduct face to face supervision with the parties present in the same physical location where you determine that this is required.\nMay 2025\nTemporary Supervisor Absence"
+},
+{
+"n": 46,
+"page": 22,
+"label": "2.24",
+"text": "2.24 If a Supervisor is for any reason temporarily unable to act you may for a period of up to 6 weeks either:\n(a) nominate a Caseworker who does not meet all the Supervisor requirements (as defined in Paragraph 2.11) to supervise; or\n(b) nominate an external Supervisor to supervise.\n2.25 If you estimate that your Supervisor may be unable to supervise for more than 6 weeks, or following completion of the 6-week temporary period described in Paragraph 2.24 the Supervisor is not able to resume\nsupervision, you must immediately inform your Contract Manager who will decide at their reasonable discretion what you must do to comply with the Contract. This may include:\n(a) extending the use of an employed Caseworker as Supervisor for a limited period;\n(b) formalising the external supervision arrangement for a limited period;\n(c) by written notice specifying that you must put in place another employed Supervisor by such period as the notice specifies; or\n(d) applying a Sanction.\nMinimum Supervisor Ratios"
+},
+{
+"n": 47,
+"page": 22,
+"label": "2.26",
+"text": "2.26 Save as provided below, in each Category in which you have Schedule\nAuthorisation you must, without limiting Paragraph 2.10, maintain a ratio of at least one full time equivalent Supervisor for every four full time equivalent Caseworkers. Such Supervisors must actively supervise such Caseworkers. Where the Category Specific Rules vary the requirement to have a full time (or full time equivalent) Supervisor as required by Paragraph 2.10 above and provide instead for the appointment of a single part time Supervisor, then such part time Supervisor may not supervise more than two full time (or full time\nequivalent) Caseworkers. For the purpose of this Paragraph 2.26 “full time equivalent” has the meaning as in Paragraph 2.10(a)."
+},
+{
+"n": 48,
+"page": 22,
+"label": "2.27",
+"text": "2.27 For the purpose of Paragraph 2.25 and subject to Category Specific Rules, a ‘Caseworker’ means a person other than a Supervisor who:\n(a) is either an employee or is an Agent who complies with all the conditions set out at Paragraph 2.5;\nMay 2025\n(b) regularly undertakes civil legal advice work in the relevant Category (unless the Caseworker holds a professional legal qualification, he or she must undertake a minimum of 12 hours advice work each week in the relevant Category); and\n(c) is a fee-earner to whom a specific caseload of Contract Work in the relevant Category is allocated and who is responsible for the\nprogression of those cases (under supervision)."
+},
+{
+"n": 49,
+"page": 23,
+"label": "2.28",
+"text": "2.28 Individuals who only undertake administrative tasks (which you may not claim for under this Contract) or only conduct triage (early diagnosis of an individual’s overall legal problems prior to a matter being opened), are not Caseworkers for the purpose of this definition.\nExclusive Categories of Work\n2.29 All Categories of Work are exclusive under this Contract. You must have Schedule Authorisation in a Category to undertake work in that Category unless it is Miscellaneous Work."
+},
+{
+"n": 50,
+"page": 23,
+"label": "2.30",
+"text": "2.30 Subject to the terms of your Schedule, and in addition to your allocation of Matter Starts and Supplementary Matter Starts (as applicable), you will also be awarded a minimum of 5 Matter Starts to be used exclusively in relation to Miscellaneous Work only.\n2.30A Where we allocate Miscellaneous Work Matter Starts specifically to\nprovide advice and assistance in relation to compensation claims for victims of human trafficking or modern slavery under paragraphs 32(2)/(3) and 32A (2)/(3) of Part 1 of Schedule 1 of LASPO they cannot be used for any other purpose\nOverlapping Categories"
+},
+{
+"n": 51,
+"page": 23,
+"label": "2.31",
+"text": "2.31 Certain cases may fall within more than one Category, in which case you can choose which Category to carry the case out in, in accordance with the Category Definitions 2024.\nPresence in Procurement Area\n2.32 Your Schedule may specify one or more Procurement Areas for each Category. Unless otherwise specified in your Schedule, for the Categories specified in the table below you must as a minimum maintain a presence in each relevant Procurement Area for the duration of this Contract of the type specified in this table:\nCategory of Law Minimum Presence required\nMay 2025\nClaims Against Public Authorities Part-time Presence\nClinical Negligence Part-time Presence\nCommunity Care Part-time Presence\nDiscrimination Part-time Presence\nEducation Part-time Presence\nPublic Law Part-time Presence\nIn respect of all Categories which are not specified in the table above you must maintain a Permanent Presence.\nOffices"
+},
+{
+"n": 52,
+"page": 24,
+"label": "2.33",
+"text": "2.33 For the purposes of the Permanent Presence requirements set out at Paragraphs 2.34 to 2.35, an Office must be a building which is suitable to cater for the needs of your Clients and personnel, enabling you to satisfy all relevant Health and Safety legislation, the Quality Standards and Service Standards of this Contract and to protect Client confidentiality and comply with the requirements of Good Industry Practice. An Office must have waiting facilities and at least one private\ninterview room which allows Client confidentiality to be protected. An Office must have the appropriate equipment to deliver services and be suitable to undertake work to progress a Client’s case. Residential property, hotels, vehicles and other temporary or movable locations do not count as Offices for these purposes (although such temporary arrangements may form part of authorised Outreach Services under Paragraph 2.38). An Office must have good access for Clients.\nServiced Premises"
+},
+{
+"n": 53,
+"page": 24,
+"label": "2.33A",
+"text": "2.33A For the purposes of the Permanent Presence requirements set out at Paragraphs 2.34 to 2.35, you may operate an Office in a shared building such as another legal services provider’s premises or in a serviced office arrangement but must have a right of access to the Office at all times during Business Hours for the purpose of providing face-to-face legal services at that Office. Any breach of this Paragraph is a Fundamental Breach and we may serve a notice on you terminating your Contract."
+},
+{
+"n": 54,
+"page": 24,
+"label": "2.33B",
+"text": "2.33B The following locations do not constitute an Office for the purposes of\nthis Contract:\nMay 2025\n(a) virtual offices or any such similar arrangement whereby all communication (written, electronic or by telephone) is referred to another location;\n(b) serviced premises, shared premises or similar where you do not have exclusive use of a designated space meeting the requirements of Paragraph 2.33A; or\n(c) serviced premises, shared premises or similar which are not\nstaffed by a representative of your organisation (whether employed by you or not) who is able to arrange appointments and other meetings and where appropriate arranging advice in emergency cases.\nStorage of confidential information."
+},
+{
+"n": 55,
+"page": 25,
+"label": "2.33C",
+"text": "2.33C Every Office which is used for the storage of confidential information such as Client files must be secure and meet Data Protection Legislation, Legal Aid Legislation and your professional obligations.\nPermanent Presence\n2.34 To provide a Permanent Presence you must have a permanent (i.e. continuously occupied by you) Office in the Procurement Area. In any Category for which you are required to provide a Permanent Presence, the majority of services authorised for that Category under any Schedule issued to that Office must be accessed from that Office. The Office must be open and physically accessible to Clients and/or members of the public for at least 7 hours between 8am and 8pm every\nday from Monday to Friday (excluding Bank Holidays, religious holidays and any unavoidable temporary closures). You must be able to arrange appointments for Clients and to provide face-to-face legal advice in any Category of Law for which you are required to provide a Permanent Presence on all days that the Office is open. Where an Office is shared, we must be satisfied that it is clear to Clients at all times which organisation they are dealing with."
+},
+{
+"n": 56,
+"page": 25,
+"label": "2.35",
+"text": "2.35 Whenever the Office is open Clients must be able to contact a person at the Office by telephone to arrange appointments and, where appropriate, receive advice in emergency cases. Out of hours, Clients who telephone must be able to access information about opening hours and who to contact in an emergency.\nPart-Time Presence\n2.36 To provide a Part-Time Presence you must have an Office in the\nProcurement Area but this does not need to be continuously occupied. The Office must be open and physically accessible to Clients and/or\nMay 2025\nmembers of the public on a regular weekly basis for at least one full day or two half days per week (subject to unavoidable temporary closures). You must be able to arrange appointments for Clients and to provide face-to-face legal advice in any Category of Law for which you are required to provide a Part-Time Presence on any day that the Office is open. Where an Office is shared, we must be satisfied that it is clear to\nClients at all times which organisation a Client is dealing with."
+},
+{
+"n": 57,
+"page": 26,
+"label": "2.37",
+"text": "2.37 To support your Part-Time Presence, Clients must be able to contact you by telephone and speak to a person in your organisation every day from Monday to Friday (excluding Bank Holidays and religious holidays) during normal Business Hours to arrange appointments and, where appropriate, receive advice in emergency cases. This telephone number\nmay be for an Office outside the Procurement Area but the cost of the call to the Client must be below the cost of a Premium Rate Number. Out of hours, Clients who telephone must be able to access information about opening hours and who to contact in an emergency.\nLocation of Work\nOutreach Services"
+},
+{
+"n": 58,
+"page": 26,
+"label": "2.38",
+"text": "2.38 In providing Controlled Work you must attend your Client in the Office or other permitted location named in the Schedule unless the Controlled Work is:\n(a) provided via any Outreach Services service specifically authorised by a Schedule or other contract issued by us;\n(b) approved by us in writing in advance;\n(c) provided to a Client at their location for good reason;\n(d) Controlled Legal Representation or Help at Court at the appropriate court or tribunal; or\n(e) appropriate travel to attend on Counsel, experts, witnesses or site inspections."
+},
+{
+"n": 59,
+"page": 26,
+"label": "2.39",
+"text": "2.39 You may perform Outreach Services without our prior authority if authorised by your Schedule and in accordance with the terms set out in the Schedule.\n2.40 Outreach Services under Paragraphs 2.38 to 2.39 may not be taken into account in satisfying the requirements for Permanent Presence.\nMay 2025\nReferral and Signposting Arrangements\n2.41 You must have appropriate arrangements in operation so that you can refer or signpost a Client or potential Client to another Provider where:\n(a) you do not provide the services the Client requires;\n(b) you have so much work that you are unable to provide appropriate\nservices to a Client within a reasonable time;\n(c) there is a conflict of interest between two or more Clients or potential Clients wishing to access your services; or\n(d) you are required to make a referral under the professional conduct rules of your Relevant Professional Body."
+},
+{
+"n": 60,
+"page": 27,
+"label": "2.42",
+"text": "2.42 You must signpost a potential Client at an early stage if it becomes clear that the enquiry concerns a subject which is outside your area of\nexpertise.\n2.43 If you need to refer a Client after you already have an established Client relationship, have undertaken work on a current case or hold case information or documents, you must inform the Client of any cost implication of referral. Information about advice and assistance already given and any relevant documentation must be forwarded to the new Provider."
+},
+{
+"n": 61,
+"page": 27,
+"label": "2.44",
+"text": "2.44 Where you make a referral to another Provider you must ensure, so far as practicable, that that Provider is authorised by us to provide services in the Category of Law most relevant to the Client’s problem.\n2.45 Where you refer an existing Client, such referral should be undertaken in a manner which does not prejudice the Client. You must also keep the Client informed in respect of the progress of such referral. If you\nare unable (or cease to be able) to perform Contract Work for Clients and you are unable to make any referral to another Provider, your procedures must ensure that you make reasonable endeavours to ensure that your Clients’ rights are protected, that they suffer no damage and they are provided with all relevant information."
+},
+{
+"n": 62,
+"page": 27,
+"label": "2.46",
+"text": "2.46 Not used.\nInterpreters and Translators\n2.47 We may at any time during the Contract Period require you to use only our nominated translation framework agreement when instructing interpreters in connection with Contract Work. We will provide you with not less than three months’ notice before activating such requirement\nMay 2025\nand will provide appropriate guidance on how to purchase interpretation and translation services and how transitional arrangements will operate under the framework agreement."
+},
+{
+"n": 63,
+"page": 28,
+"label": "2.48",
+"text": "2.48 Subject to Paragraph 2.50 below you may not instruct an individual to provide interpretation services in connection with Contract Work unless such individual holds at least one of the following qualifications (which\nmust be valid at the time the relevant services are provided):\nAIT (formerly IAA) – (Asylum and Immigration Tribunal (Immigration Appellate Authority))\nBasic Interpreting Qualification Community Interpreting Level 2 Community Interpreting Level 3\nCommunity Interpreting Level 4 DPI (formerly Metropolitan Police Test) Unit Pass - (Diploma in Police Interpreting)\nDPSI (Health) Partial - (Diploma in Public Service Interpreting) DPSI (Law) Unit Pass - (Diploma in Public Service Interpreting)\nDPSI (Local Govt.) Partial - (Diploma in Public Service Interpreting) IND (Home Office) – (Immigration Nationality Directorate) UK Border Agency Certificate\nLanguage Related Degree Language Related Diploma\nAny other qualification that we may require from time to time"
+},
+{
+"n": 64,
+"page": 28,
+"label": "2.49",
+"text": "2.49 You must place a note on file confirming either that the interpreter has certified to you that they hold one of the qualifications referred to at Paragraph 2.48 (in which case you must specify which qualification is held), or alternatively that the interpreter has been supplied by a\nrecognised agency (the details of which must be specified) and that such agency has performed its own assessment of the interpreters’ qualifications and suitability to provide the services required."
+},
+{
+"n": 65,
+"page": 28,
+"label": "2.50",
+"text": "2.50 Where exceptional circumstances exist which mean either that it is not appropriate or reasonably possible for you to comply with the requirements set out at Paragraphs 2.48 to 2.49 above, you may instruct such alternative interpreter as you deem appropriate (a “non-\nqualified interpreter”). The exceptional circumstances referred to in this Paragraph 2.50 may include but are not limited to the following:\n(a) where it would cause undue delay and/or increased costs (above the prescribed rates);\nMay 2025\n(b) where the client requests an interpreter of a specific gender and such request cannot reasonably be accommodated otherwise than by the use of a non-qualified interpreter (e.g. where the client has been a victim of domestic abuse);\n(c) where there is a rare language or dialect which cannot reasonably be accommodated otherwise than by the use of a non-qualified\ninterpreter;\n(d) where there is an emergency requirement which cannot reasonably be accommodated otherwise than by the use of a non- qualified interpreter;\n(e) where you have contacted three interpreters who meet the qualification requirements specified in Paragraph 2.48 above and\nnone are willing or available as required."
+},
+{
+"n": 66,
+"page": 29,
+"label": "2.51",
+"text": "2.51 Where you select a non-qualified interpreter in accordance with Paragraph 2.50 above you must ensure that they have a suitable level of experience and expertise as an interpreter of the language required. You must prepare a file note setting out the exceptional circumstances which exist and a clear explanation as to why it was necessary and\nappropriate in the circumstances for an alternative nonqualified interpreter to be selected.\nKey Performance Indicators (“KPI”s)\nKPI Scope and Procedures"
+},
+{
+"n": 67,
+"page": 29,
+"label": "2.52",
+"text": "2.52 KPIs must be complied with for all relevant cases concluded:\n(a) within any Category;\n(b) under a particular Form of Civil Legal Services; and/or\n(c) in relation to Judicial Review, across all Categories, except any\ncases which are excluded from the scope of the KPI in question.\n2.53 When assessing KPI compliance with KPI 1, 2, 6 or 7 we will consider all relevant cases concluded and reported by you over any period of not less than three months. We will consider cases over a period longer than three months (but not exceeding twelve months) if there are insufficient cases to satisfy the minimum volumes set out in Paragraph 2.55 or if, for any other reason, we are not satisfied that the volume of cases\nconcluded within three months is sufficient to reach conclusions about your KPI compliance.\nMay 2025"
+},
+{
+"n": 68,
+"page": 30,
+"label": "2.54",
+"text": "2.54 Where we have assessed your compliance with a particular KPI over a period (“the first period”) under Paragraph 2.53, in any future assessment of your compliance with that KPI we will not take into account any period which overlaps with the first period.\n2.55 The minimum volume of cases we will take into account will be:\n(a) 10 for the purposes of KPI 1, 6 and 7 below; and\n(b) 5 for the purposes of KPI 2 below.\n2.56 KPIs will be based on cases concluded within the Contract Period, including those started under any Previous Contract. However, we are only concerned with your KPI performance from the Contract Start Date."
+},
+{
+"n": 69,
+"page": 30,
+"label": "2.57",
+"text": "2.57 Each KPI obligation will be considered independently.\n2.58 For KPIs based on case outcomes, KPIs will be assessed for cases correctly reported using the Outcome Codes.\n2.59 These KPIs depend on fair and accurate recording of case outcomes. You must ensure that outcomes are reported appropriately in accordance with our forms and guidance. Material or persistent failure\nto report outcomes appropriately may lead to Sanctions under Clause 24 of the Standard Terms.\nKPI 1 – Value: Controlled Work Escape Fee Cases Assessment reduction"
+},
+{
+"n": 70,
+"page": 30,
+"label": "2.60",
+"text": "2.60 This KPI applies to Controlled Work only. It relates to costs assessed by us in all Controlled Work cases which are not covered by a Standard Fee or Graduated Fee. The KPI will take into account the total costs claimed\nin relevant cases, including disbursements and Counsel’s fees, but excluding VAT.\n2.61 The aggregate amount by which the costs claimed by you in all relevant cases are reduced on assessment (after any appeals have been completed) must not exceed the following percentage: 10%.\nKPI 2 – Value: Licensed Work Assessment reduction"
+},
+{
+"n": 71,
+"page": 30,
+"label": "2.62",
+"text": "2.62 This KPI applies to Licensed Work only. It relates to final decisions on assessment of costs (whether by us or by the court) in all Licensed Work cases which are not covered by a Standard Fee or Graduated Fee. However, it includes assessments in cases where Advocacy is covered by a Standard Fee or Graduated Fee but other costs are payable by way of Hourly Rates (see the Family Specification for further details). The KPI will take into account the total costs claimed under all relevant\nMay 2025\ncertificates, including disbursements and Counsel’s fees, but excluding VAT."
+},
+{
+"n": 72,
+"page": 31,
+"label": "2.63",
+"text": "2.63 The aggregate amount by which the costs claimed by you in all relevant cases are reduced on assessment (after any appeals have been completed) must not exceed the following percentage: 15%.\nKPI 3 – Value: Fixed Fee margin\n2.64 This KPI applies to Controlled Work in all Categories. It applies only to work covered by Standard Fees or Graduated Fees excluding all disbursements and Escape Fee Cases. It reflects the maximum saving we would expect to see for a Provider from the introduction of Standard Fees or Graduated Fees flowing from efficiency savings and case mix. This KPI applies to Family Licensed Work and it only applies to work\ncovered by Standard Fees or Graduated Fees paid under the Care Proceedings Graduated Fee Scheme or the Private Family Law Representation Scheme, excluding all disbursements and Escape Fee Cases."
+},
+{
+"n": 73,
+"page": 31,
+"label": "2.65",
+"text": "2.65 KPI 3A: The amount by which your total Claims for Standard Fees or Graduated Fees at Controlled Work exceeds the amount which would have been payable to you if all the work had been claimed at Hourly Rates must not exceed: 20%.\n2.66 KPI 3B: The amount by which your total Claims for Standard Fees or Graduated Fees for Family Licensed Work under the Care Proceedings Graduated Fee Scheme and the Private Family Law Representation Scheme exceeds the amount which would have been payable to you if all the work had been claimed at Hourly Rates must not exceed 20%.\nKPI 4 – Value: Rejection rates for Licensed Work"
+},
+{
+"n": 74,
+"page": 31,
+"label": "2.67",
+"text": "2.67 This KPI applies to Licensed Work in all Categories of Work. It applies to all applications for a determination that an individual qualifies for Licensed Work. It also applies to all Claims that are submitted to us for\npayment for Licensed Work. The KPI will be calculated on the basis of all applications and Claims submitted in a Schedule period across all Categories.\nKPI 4A: The number of applications for determinations that are rejected by us must not exceed 5% of all applications for determinations in that Schedule period.\nKPI 4B: The number of Claims rejected by us must not exceed 5% of all Claims submitted in that Schedule period.\nMay 2025\nKPI 5 – Value: Refusal rates for Licensed Work"
+},
+{
+"n": 75,
+"page": 32,
+"label": "2.68",
+"text": "2.68 This KPI applies to Licensed Work in all Categories of Work. It applies to all applications for a determination that an individual qualifies for Licensed Work. The KPI will be calculated on the basis of all applications submitted in a Schedule period across all Categories.\nThe number of applications for determinations that are refused by us must not exceed 15% of all applications submitted in that Schedule period.\nKPI 6 – Quality: Legal Representation Outcomes"
+},
+{
+"n": 76,
+"page": 32,
+"label": "2.69",
+"text": "2.69 This KPI applies to all Licensed Work in the Clinical Negligence and the Claims Against Public Authorities Categories only.\nYou must achieve a Substantive Benefit for the Client in at least 30% of cases.\nKPI 7 – Quality: Post Investigation Success\n2.70 This KPI applies to Licensed Work in the Clinical Negligence and the Claims Against Public Authorities Categories in cases which proceed beyond investigation.\nYou must achieve a Substantive Benefit for the Client in at least the following proportion of cases:\nClaims Against Public Authorities 50%\nClinical Negligence 60%"
+},
+{
+"n": 77,
+"page": 32,
+"label": "2.71",
+"text": "2.71 For the purposes of this KPI the Substantive Benefit percentage shall be calculated by dividing:\n(a) the total number of Licensed Work matters with case Outcome\nCodes designated as demonstrating Substantive Benefit regardless of whether the matter concluded before or after proceedings were issued; by\n(b) the total number of Licensed Work matters which concluded after proceedings were issued plus the total number of Licensed Work matters with case outcomes designated as demonstrating Substantive Benefit which concluded before proceedings were\nissued.\nMay 2025\nSubstantive Benefit"
+},
+{
+"n": 78,
+"page": 33,
+"label": "2.72",
+"text": "2.72 The specific Outcome Codes designated as demonstrating Substantive Benefit for the purposes of KPI 6 and KPI 7 are published on our website. We may amend the Outcome Codes but not to the extent that this would make compliance with your KPIs substantively more onerous.\nMay 2025\nSection 3 Carrying out Controlled Work\nScope of Controlled Work\n3.1 You may undertake Controlled Work for Clients provided it falls within the scope of a Category of Law that you are authorised to undertake in your Schedule, subject to:\n(a) the Act and any secondary legislation made under it (including the Merits Regulations and the Financial Regulations); and\n(b) the provisions of this Contract."
+},
+{
+"n": 79,
+"page": 34,
+"label": "3.2",
+"text": "3.2 Decisions relating to the making and withdrawal of determinations about Controlled Work are delegated to you by the Director in accordance with an Authorisation.\n3.3 Subject to the terms of your Authorisation you should exercise the Delegated Functions in every appropriate case and these decisions should not be referred to the Director or anyone else to whom he has\ndelegated his determination making function in accordance with an Authorisation. Advice may be sought in cases of difficulty or doubt. These Delegated Functions must in all circumstances be exercised in accordance with the terms of your Authorisation and this Contract (as applicable).\nHelp at Court"
+},
+{
+"n": 80,
+"page": 34,
+"label": "3.4",
+"text": "3.4 You may only provide Help at Court in relation to proceedings for which advocacy may be undertaken in accordance with Legal Aid Legislation\nand where Help at Court is available under the Merits Regulations.\nProvisions on Standard Fees and Graduated Fees\n3.5 Subject to the provisions for Escape Fee Cases, where a Matter is payable by a Standard Fee or Graduated Fee you accept that fee as full remuneration for all work required at the Controlled Work level, and must not seek to end a Matter because of the level of time incurred relative to the Standard Fee or Graduated Fee."
+},
+{
+"n": 81,
+"page": 34,
+"label": "3.6",
+"text": "3.6 You must apply for Licensed Work on a Client’s behalf at the appropriate point, and not delay such an application in order to claim a Matter as an\nEscape Fee Case.\nApplication Procedures\n3.7 You may undertake Controlled Work by using the Matter Starts that, in any Category of Law for the Schedule period, we have allocated to you in the Schedule.\nMay 2025\n3.8 Subject to Paragraphs 1.22 to 1.24 and 3.57 you may not use more Matter Starts than allocated to you in your Schedule."
+},
+{
+"n": 82,
+"page": 35,
+"label": "3.9",
+"text": "3.9 Before you commence a Controlled Work Matter, you must ensure that the relevant Application Form is fully and accurately completed. In particular, you must ensure that:\n(a) the assessment of means section and the Client’s details are fully\nand accurately completed; and\n(b) the Application Form is signed by the Client in your presence, subject to the exceptions set out in the Procedure Regulations and\nParagraphs 3.15 to 3.20.\n3.10 Where the Application Form is signed in the course of an interview you may record all reasonable time from the beginning of that interview."
+},
+{
+"n": 83,
+"page": 35,
+"label": "3.11",
+"text": "3.11 Not used.\n3.12 The completed Application Form must be kept on the file. We may prescribe different Application Forms for different Categories of Law or\ntypes of case or Client and for different Forms of Civil Legal Service. We may amend the Application Forms from time to time upon giving at least 28 days’ notice to you.\nApplication on behalf of a Child or Protected Party\n3.13 You may only accept an application from an “other person” as specified in regulations 22(5) and 22(6) of the Procedure Regulations if:\n(a) there is sufficient connection between the Child or Protected Party and the other person to ensure that the other person is likely to\nact responsibly in the interests of the Child or Protected Party; and\n(b) the other person has sufficient knowledge of the Child or Protected Party, the problem and the Child’s or Protected Party’s financial circumstances to give proper instructions to you."
+},
+{
+"n": 84,
+"page": 35,
+"label": "3.14",
+"text": "3.14 Where Controlled Work is carried out under the regulations specified in paragraph 3.13, the application will be in the name of the Child/Protected Party but signed on his/her behalf. The Application Form\nshould be completed in the name of the Child/Protected Party but signed by the person who is applying on behalf of the Child/Protected Party with an annotation to that effect.\nMay 2025\nAcceptance of Applications other than in person\n3.15 Subject to Paragraphs 3.16 to 3.18, an application for Controlled Work may be accepted via post, fax, email or other such method of communication as we may agree from time to time where the Client requests that the application is made in this way and it is not necessary for the interests of the Client or his or her case to attend you in person."
+},
+{
+"n": 85,
+"page": 36,
+"label": "3.16",
+"text": "3.16 Applications may not be accepted in accordance with Paragraph 3.15 above where the Client is resident outside the European Union and:\n(a) such residence is purely temporary and the Client can without serious disadvantage delay the application until they have returned to the European Union, or\n(b) the services could be applied for on the same Matter by a person\nresident in the European Union, or\n(c) it is otherwise unreasonable to accept the application.\n3.17 Unless we provide specific written authority in advance, the number of Matters where your Client does not attend you in person either because you accept an application under Paragraph 3.15 or provide telephone or email advice under Paragraph 3.18, must not exceed 50% of your total Matters opened in any Schedule period. For the avoidance of\ndoubt, where you accept a postal or faxed application under Paragraphs 3.15 or provide telephone or email advice under Paragraphs 3.18 in order to comply with your duties under the Equality Act 2010, this will not count towards the 50% limit set out in this Paragraph 3.17.\nAdvice via Remote Communication"
+},
+{
+"n": 86,
+"page": 36,
+"label": "3.18",
+"text": "3.18 You may give advice to a Client over the telephone, by email or via other means of remote communication before that Client has signed the\nApplication Form where:\n(a) the Client requests and it is not necessary for the interests of the Client or his or her case to attend you in person; or\n(b) the Client has been referred by the civil legal advice telephone operator service; and\n(c) the Client meets the criteria in the Merits Regulations and Financial Regulations for the provision of Legal Help,\nand you may make a Claim for this work provided that the Client subsequently signs the Application Form and provides appropriate\nevidence in relation to their financial means and identity.\nMay 2025"
+},
+{
+"n": 87,
+"page": 37,
+"label": "3.19",
+"text": "3.19 The Client does not have to attend your Office to sign the Application Form after having been given advice in the manner set out in Paragraph 3.18. You may send the Application Form to your Client, after you have given the advice, for signature and return, subject to Paragraph 3.15.\n3.20 No payment will be made in respect of any Matter where your Client has not signed and returned an Application Form and any work you\nundertake before your Client signs the Application Form is at your risk.\nControlled Legal Representation"
+},
+{
+"n": 88,
+"page": 37,
+"label": "3.21",
+"text": "3.21 You must evidence your determination that a Client qualifies for Controlled Legal Representation by completing and signing a prescribed form. The prescribed form must be signed by or on behalf of a Supervisor.\nFinancial Eligibility\n3.22 The thresholds for financial eligibility are those set out in the Financial Regulations.\n3.23 Satisfactory evidence in support of the prospective Client’s information as to their means must be provided to you before you assess financial\neligibility, subject to the provisions of Paragraph 3.24. The evidence (or a copy) must be retained on the file."
+},
+{
+"n": 89,
+"page": 37,
+"label": "3.24",
+"text": "3.24 You may assess the prospective Client’s means without the accompanying evidence where:-\n(a) it is not practicable to obtain it before commencing the Controlled Work;\n(b) pre signature telephone advice is given; or\n(c) exceptionally, the personal circumstances of the Client (such as the Client’s age, mental disability or homelessness) make it\nimpracticable for the evidence to be supplied at any point in the case.\n3.25 Unless Paragraph 3.24(c) applies, you must require the Client to provide the evidence as soon as practicable. If satisfactory evidence of the Client’s financial eligibility is not subsequently supplied, or if the evidence shows that the Client is not financially eligible, you may claim the work carried out as a Matter Start provided that:\n(a) you have acted reasonably in undertaking work before receiving satisfactory evidence of the Client’s means;\nMay 2025\n(b) you have acted reasonably in initially assessing financial eligibility on the information available;\n(c) you do not claim:\n(i) any disbursement; or\n(ii) if the Matter is remunerated at Hourly Rates, profit costs beyond those incurred in the period before it is practicable to obtain satisfactory evidence of the Client’s means; and/or\n(d) you do not report time incurred beyond the period it was practicable to obtain satisfactory evidence of the Client’s means."
+},
+{
+"n": 90,
+"page": 38,
+"label": "3.26",
+"text": "3.26 When assessing the means of a Child or Protected Party, the appropriate means which you must take into account are:\n(a) those of the Child or Protected Party; and\n(b) in all cases other than applications for Legal Representation in non-\nfamily proceedings, those persons who are liable to maintain the Child or Protected Party or usually contribute substantially to the Child’s or Protected Party’s maintenance, subject to the exception provided for by the Financial Regulations."
+},
+{
+"n": 91,
+"page": 38,
+"label": "3.27",
+"text": "3.27 When assessing means where you accept an application for Controlled Work directly from a Child you must consider whether it is just and equitable not to aggregate the Child’s means with those of the person\nliable to maintain the Child. The presumption is that there should be aggregation but you can decide not to aggregate (and assess only the Child’s means) if, having regard to all the circumstances, including the age and resources of the Child (and any conflict of interest), you reasonably consider it just and equitable to do so. Non-aggregation is more likely to be justified where there is a conflict between the Child and the person liable to maintain the Child.\nMatter Start Rules\nGeneral"
+},
+{
+"n": 92,
+"page": 38,
+"label": "3.28",
+"text": "3.28 Paragraphs 3.29 to 3.45 and relevant Matter Start Category Specific Rules in Sections 7 to 18 set out the rules for when a Legal Help Matter Start may be commenced. No fee may be claimed for a Matter Start which does not comply with these Matter Start rules and if we discover a breach of the Matter Start rules, on Audit or otherwise, any payments we have made may be reclaimed.\n3.29 The following rules are of general application:\nMay 2025\n(a) a Matter Start should be commenced only where all applicable criteria in the Merits Regulations and Financial Regulations are met in respect of opening the new Matter. In particular, each separate Legal Help Matter Start must satisfy the sufficient benefit criteria set out in regulation 32(b) of the Merits Regulations;\n(b) a Matter Start cannot be in more than one Category of Law;\n(c) each separate Matter Start must be the subject of a separate Application Form. You must identify and record on the file any point at which the work that you are performing for any Client becomes two separate Matters and you open a separate Matter Start; and\n(d) each Matter Start is unique to the Provider that commences it. Where, pursuant to Paragraph 3.35, you provide Controlled Work\nto a Client in relation to which Controlled Work has been undertaken by a previous Provider, you must commence a new Matter Start."
+},
+{
+"n": 93,
+"page": 39,
+"label": "3.30",
+"text": "When can more than one Matter Start be opened for a single Client?\n3.30 You must not open more than one Matter Start for a Client unless the Client has more than one separate and distinct legal problem. Legal problems will only satisfy this test if they are genuinely separate and distinct, typically because they arise out of different causes or events,\nand where either:\n(a) they necessarily fall under different Categories; or\n(b) if they fall within the same Category, both\n(i) if legal proceedings were started, or other appropriate remedies pursued, for each problem it would be appropriate for such proceedings to be both issued and heard, or for other\nremedies to be dealt with, separately; and\n(ii) each problem requires substantial legal work which does not address the other problem(s)."
+},
+{
+"n": 94,
+"page": 39,
+"label": "3.31",
+"text": "3.31 For the purpose of Paragraph 3.30(b)(ii) “substantial legal work” must consist of at least:\n(a) an additional 30 minutes of preparation or advice; or\n(b) separate communication with other parties on legal issues.\n3.32 Where the Client raises several issues at the first meeting, a single Matter Start should be commenced to identify the legal problems and\nMay 2025\nprovide general, preliminary advice. If one legal problem is identified then the original, single Matter Start should be used for the provision of further Controlled Work. However, more than one Matter Start may be opened at the initial meeting where this is justified under Paragraph 3.30."
+},
+{
+"n": 95,
+"page": 40,
+"label": "3.33",
+"text": "3.33 Whether a further Matter Start is justified depends on the nature of the Client’s problems and does not depend on whether you purport to limit your retainer to any particular part of the Client’s problem.\nWhen can subsequent Matter Starts be opened?\n3.34 Once a Matter Start has commenced, whether under this Contract or any Previous Contract, a new Matter Start can only be opened for the same Client if the Client has a new legal problem which is separate and distinct, as defined in Paragraph 3.30. Any work which does not relate to such a separate and distinct problem must be carried out under the\noriginal Matter Start, whether or not circumstances have changed or developments have occurred as the Client’s case has progressed."
+},
+{
+"n": 96,
+"page": 40,
+"label": "3.35",
+"text": "3.35 As an exception to Paragraph 3.34, you may commence a new Matter Start in relation to the same legal problem for which you have previously opened a Controlled Work Matter:\n(a) if a period of at least 6 months has elapsed since the Claim for that Controlled Work Matter was submitted; or\n(b) if:\n(i) there has been a material development or change in the Client’s instructions; and\n(ii) save where the Matter was concluded under Paragraph\n3.63(b), a period of at least 3 months has elapsed since the Claim for that Controlled Work Matter was submitted."
+},
+{
+"n": 97,
+"page": 40,
+"label": "3.36",
+"text": "3.36 For the purposes of Paragraph 3.35(b):\n(a) the fact that the Client has failed to give instructions shall not constitute or give rise to a change in the Client’s instructions;\n(b) a decision or other response from another party to any\ncorrespondence, application, appeal or review or other request that was made in the course of the original Controlled Work Matter shall not constitute a material development in the case; and\n(c) a change in the law that is anticipated within the original Matter shall not constitute a material development.\nMay 2025"
+},
+{
+"n": 98,
+"page": 41,
+"label": "3.37",
+"text": "3.37 Where a Matter has been closed and claimed for but further work is necessary and a separate Matter Start is not justified:\n(a) the work already undertaken and the further work should be taken into account in determining whether the Matter is an Escape Fee Case that escapes from the Standard Fee or Graduated Fee provisions. If we agree to pay the Matter as an Escape Fee Case,\nwe will take into account any payments already made by way of the Standard Fee or Graduated Fee;\n(b) you may Claim further disbursements as part of the Matter where appropriate;\n(c) where the Matter has already been paid as an Escape Fee Case, the further work is payable on an Hourly Rates basis, subject to\nAssessment; and\n(d) unless the Matter is accepted as an Escape Fee Case, the further work carried out will be included in any calculation of average costs per Matter.\nMultiple Clients"
+},
+{
+"n": 99,
+"page": 41,
+"label": "3.38",
+"text": "3.38 Where you act for more than one Client in relation to the same general legal problem a single Matter Start should generally be used. Matter Starts in respect of more than one Client may be commenced only\nwhere the following are satisfied:\n(a) if proceedings were issued each Client would need to be a party to those proceedings; and\n(b) each Client has a separate and distinct legal interest in the problem or issue.\n3.39 In considering whether there is sufficient benefit for any subsequent\nClient to receive Legal Help in relation to the same general legal problem, you must take into account the fact the Legal Help that is already being provided in relation to the same general legal problem.\nPrevious Controlled Work carried out by a different provider"
+},
+{
+"n": 100,
+"page": 41,
+"label": "3.40",
+"text": "3.40 You are required to establish whether previous Controlled Work has been provided to the Client in respect of the same Matter by making reasonable enquiries including (but not limited to);\n(a) asking the Client;\n(b) examining any documentation provided by the Client; and\nMay 2025\n(c) considering the length of time that the legal problem has been in existence and any developments during that time.\n3.41 If you fail to make reasonable enquiries in this situation any Claim for Controlled Work in relation to the Matter may be disallowed where the Client has already received Controlled Work in relation to the same legal problem."
+},
+{
+"n": 101,
+"page": 42,
+"label": "3.42",
+"text": "3.42 Where Controlled Work has been given for the same Matter from another Provider within the six months preceding the application, you must obtain the consent of the Client to contact the previous Provider as soon as practicable in writing to:\n(a) confirm the reasons for the termination of the retainer; and\n(b) request a transfer or copy of the file.\nWhere the Client refuses to give you consent to contact the previous Provider, then you may not provide Controlled Work for that Client and may not make any Claim for payment in respect of any such work under\nthis Contract."
+},
+{
+"n": 102,
+"page": 42,
+"label": "3.43",
+"text": "3.43 When you have made a request for a Client’s file under Paragraph 3.42(b), you may not start work for that Client until you have received the file and considered its contents unless it is absolutely necessary to take steps immediately to protect the Client’s position or meet a court deadline. If you undertake Controlled Work in a situation of urgency and then, having received the file, conclude that the requirements of the Merits Regulations, Financial Regulations and the Procedure Regulations\nwere not satisfied, you must cease acting for that Client immediately, but may still make a Claim for the work you have undertaken."
+},
+{
+"n": 103,
+"page": 42,
+"label": "3.44",
+"text": "3.44 When providing Controlled Work in circumstances outlined in Paragraphs 3.40 to 3.43 you must record the justification for doing so on the file. Changes to a subsequent Provider on the grounds of dissatisfaction with the service provided or a breakdown in relationship with a previous Provider will require greater justification. You must have\nregard to any Contract Work already carried out on the Matter by the previous Provider and ensure that the Contract Work you carry out does not involve unnecessary duplication."
+},
+{
+"n": 104,
+"page": 42,
+"label": "3.45",
+"text": "3.45 Where Controlled Work is provided in contravention of Paragraphs 3.40 to 3.44, the work provided cannot be claimed as Contract Work except under Paragraph 3.43.\nSpecific situations\nMay 2025\n3.46 A Legal Help Matter Start is not justified in the following circumstances:\n(a) providing information to Clients or to other persons contacting your organisation;\n(b) supplying a new Provider with a former Client’s file or a copy, or information about the circumstances of termination of the retainer,\nunder Paragraph 3.42;\n(c) where on the day that work is carried out you are satisfied that the Merits Regulations, Financial Regulations and the Procedure Regulations are met for a determination that an individual qualifies for Emergency Representation, or other Licensed Work, in relation to the same Matter and you determine or intend to determine that the Client qualifies for such work. All work carried out on the day\nof your determination in relation to the Licensed Work may be claimed under the resulting Certificate. This Paragraph 3.46(c) shall not prevent the opening of a Matter Start where Legal Help is required on matters not covered by Licensed Work."
+},
+{
+"n": 105,
+"page": 43,
+"label": "3.47",
+"text": "3.47 Where Controlled Work has already been carried out for a Client then, subject to Category Specific Rules, a separate Matter Start would not be justified in the following circumstances:\n(a) Controlled Work in relation to an interim remedy in a Matter on which Controlled Work has already been provided;\n(b) Controlled Work in relation to enforcement, a review, or an appeal (including an application for a determination that the Client qualifies for Licensed Work) in a Matter on which Controlled Work has already been provided;\n(c) Controlled Work in relation to making a complaint in relation to a Matter where Controlled Work is at any time provided in relation to a substantive legal remedy in the same Matter;\n(d) if a Client seeks advice as to whether he or she must change Provider from a Provider already providing Controlled Work. The provisions in Paragraphs 3.28 to 3.46 should be applied before any work is provided under a new Matter Start;\n(e) providing Controlled Legal Representation in a Matter for which\nyou have been providing Legal Help;\n(f) providing Help at Court in a Matter for which you have been providing Legal Help; or\nMay 2025\n(g) any work undertaken on a case by an Agent on your behalf will form part of the same Matter Start."
+},
+{
+"n": 106,
+"page": 44,
+"label": "3.48",
+"text": "3.48 Notwithstanding Paragraph 3.47(b), where the Client faces enforcement proceedings because he or she is alleged to have breached the terms of a suspended or postponed order, or is alleged to have breached the terms on which proceedings were adjourned, further Legal Help may be\nprovided under a new Matter Start.\n3.49 Any advice given to a Client over the telephone before that Client has signed the Application Form under Paragraph 3.18 will count as the same Matter Start as work carried out after the Application Form has been signed. If the Client does not, for any reason, subsequently sign the Application Form then you may not Claim for this work or count it as a Matter Start.\nDeclining Controlled Work\nDecline for good cause"
+},
+{
+"n": 107,
+"page": 44,
+"label": "3.50",
+"text": "3.50 In addition to making a determination that an individual does not qualify for Controlled Work, you may for another good cause decline to receive an application.\n3.51 Good cause for declining to receive an application under Paragraph 3.50 includes:\n(a) where you lack appropriate Matter Starts under your Schedule to take on the case or Matter;\n(b) where you do not have the capacity to take on the case or Matter;\n(c) where you do not have the necessary skill or expertise to take on the case or Matter; or\n(d) other professional conduct reasons such as actual or potential\nconflict of interest."
+},
+{
+"n": 108,
+"page": 44,
+"label": "3.52",
+"text": "3.52 You must give us such information about declining to receive an application under Paragraph 3.51 as we may require.\n3.53 You must not decline to receive an application under Paragraph 3.50:\n(a) which is within the scope of your Contract and which you have the appropriate skills and capacity to carry out, on any grounds which directly or indirectly discriminate on the grounds of a protected characteristic (as defined in section 4 of the Equality Act 2010); or\nMay 2025\n(b) because a potential Client’s protected characteristic (as defined in section 4 of the Equality Act 2010) may result in additional costs or disbursements being incurred compared with a Client without them.\nDeclining on the basis of likely cost"
+},
+{
+"n": 109,
+"page": 45,
+"label": "3.54",
+"text": "3.54 “Good cause” in Paragraph 3.50 does not include any considerations\nregarding the level of any Standard Fee or Graduated Fee you may be entitled to receive under this Contract. You may not decline to receive an application under Paragraph 3.50 on the grounds (however stated) that the Standard Fee or Graduated Fee you would be entitled to Claim for that work does not represent what you consider to be appropriate remuneration in the circumstances of the individual case or Matter.\nControlled Work following a refusal of Legal Representation"
+},
+{
+"n": 110,
+"page": 45,
+"label": "3.55",
+"text": "3.55 Any provision of Legal Help in relation to a review or an appeal of a determination that the Client does not qualify for civil legal services provided as Licensed Work will not be a separate Matter Start if you have previously provided Legal Help in relation to the case and you may not claim a separate Standard Fee or Graduated Fee.\nRefusing Controlled Legal Representation\n3.56 Pursuant to an Authorisation, you may make and withdraw determinations about Legal Representation that is Controlled Work.\nAuthorising Matter Starts"
+},
+{
+"n": 111,
+"page": 45,
+"label": "3.57",
+"text": "3.57 You may accept an application for Controlled Work notwithstanding the fact that you have reached the maximum number of Matter Starts authorised by your Schedule in the relevant Category of Law if the following conditions are met:\n(a) the application is:\n(i) in relation to a Special Children Act 1989 Case or civil\nproceedings falling within a paragraph of Part 1 of Schedule 1 to the Act where the Client is at real and immediate risk of loss of life or liberty;\n(ii) by a Client seeking an injunction or other order for protection from harm to the person;\n(iii) by a Client seeking a committal for breach of any other order; or\nMay 2025\n(iv) by a Client who is a Protected Party; and\n(b) it is necessary to make a determination that an individual qualifies for Controlled Work as a matter of such urgency that it is not reasonably practical to obtain permission from us via a Schedule amendment before providing the Controlled Work; and\n(c) we receive notification from you (on the form provided by us)\nwithin five working days of a determination that an individual qualifies for Controlled Work; and\n(d) your Contract allows you to carry out work in the relevant Category of Law.\nUse of Counsel"
+},
+{
+"n": 112,
+"page": 46,
+"label": "3.58",
+"text": "3.58 Where you instruct Counsel under Legal Help in a case that is covered by a Standard Fee, you are responsible for agreeing Counsel’s fees and\npaying them out of the Standard Fee. Counsel’s fees under Legal Help do not count as a disbursement unless the case escapes from the relevant Standard Fee and may not be taken into account in determining whether a case escapes from that fee.\n3.59 If you instruct Counsel under Legal Help and the case escapes from the Standard Fee you may, when claiming your fees on the basis of Hourly Rates, Claim payment from us of Counsel’s fees as if such fees were a\ndisbursement incurred by you. The Hourly Rates set out in the Remuneration Regulations shall not apply to Counsel’s fees claimed under this Paragraph 3.59."
+},
+{
+"n": 113,
+"page": 46,
+"label": "3.60",
+"text": "3.60 Where you claim Counsel’s fees under Paragraph 3.58 to 3.59\n(a) you must record the justification for the instruction of Counsel in terms of the complexity or other exceptional circumstances of the case and the relevant expertise of Counsel;\n(b) Counsel must set out details of the time spent in their invoice; and\n(c) you must pay Counsel the full fee stated in Counsel’s invoice and claimed from us, irrespective of any reduction in respect of Counsel’s fees on assessment."
+},
+{
+"n": 114,
+"page": 46,
+"label": "3.61",
+"text": "3.61 You may not instruct Counsel under Help at Court.\nClients With a Financial Interest in Your Costs\n3.62 If your Client has or is likely to have a financial interest in any Claim or assessment (because the statutory charge applies, they are obliged to\nMay 2025\nmake a contribution to their legal costs, or otherwise) they are entitled to be made aware of the costs you are incurring. You must on a regular basis:\n(a) notify your Client that they have a financial interest and explain why;\n(b) explain that when you make your Claim for costs, they have a right\nto make representations; and\n(c) provide them with an update of your costs, including information in relation to the fees of Counsel, experts and other disbursements."
+},
+{
+"n": 115,
+"page": 47,
+"label": "3.63",
+"text": "3.63 If your Client has or is likely to have a financial interest in a Matter paid by a Standard Fee or Graduated Fee:\n(a) the information to be provided under Paragraph 3.62(c) must include:\n(i) the Standard Fee or Graduated Fee together with disbursements or other additional payments payable at that point in the case;\n(ii) the point at which the costs of the Matter may increase through being paid as an Escape Fee Case or higher level of Graduated Fee; and\n(iii) the costs that would be payable if the Matter were paid at Hourly Rates;\n(b) except where urgent work is required, you must notify your Client before undertaking work that may lead to the Matter being paid as an Escape Fee Case or at a higher level of Graduated Fee.\nEnding Controlled Work"
+},
+{
+"n": 116,
+"page": 47,
+"label": "3.64",
+"text": "3.64 You may make a Claim for a Controlled Work Matter when any of the following events occurs:\n(a) the Client decides not to proceed;\n(b) the Client fails to give instructions for three months (unless the Matter is on hold);\n(c) a determination is made that the Client qualifies for civil legal services provided as Licensed Work (unless further Legal Help is required on a part of the legal problem which is not covered by the\nMay 2025\ndetermination) or the Matter begins to be funded outside this Contract;\n(d) you consider that the Matter (having regard to Paragraphs 3.28 to 3.49 and any Category Specific Rules on commencing Matter Starts) is completed;\n(e) the determination that an individual qualifies for Controlled Work\nhas been withdrawn under the Procedure Regulations;\n(f) you can no longer act through a conflict of interest or other reason of professional conduct."
+},
+{
+"n": 117,
+"page": 48,
+"label": "3.65",
+"text": "3.65 Unless we notify you otherwise, regardless of whether payment for work must be made under a Standard Fee or Graduated Fee, you must submit all your Controlled Work Claims on our Contract Report Form which will\nrequire you to report your profit costs (calculated in accordance with the relevant Hourly Rates set out in the Remuneration Regulations), disbursements, Counsel’s fees and VAT.\nExceptional Case\n3.66 You are authorised, under this Contract, to apply for an Exceptional Case in respect of Controlled Work in accordance with the procedures set out in the Procedure Regulations.\nMay 2025\nSection 4 Payment for Controlled Work\nGeneral regime\nLevels of payment for Controlled Work"
+},
+{
+"n": 118,
+"page": 49,
+"label": "4.1",
+"text": "4.1 We will pay you for Controlled Work carried out in accordance with this Contract and properly claimed under one of the following payment methods:\n(a) Standard Fees;\n(b) Graduated Fees; and\n(c) Hourly Rates.\nMatters Starts carried out under criminal Legal Aid\n4.2 The following matters are carried out under criminal Legal Aid but are authorised under this Contract.\nWork Levels of service Payment method\nDebt: debt Representation as part Standard Fee (criminal proceedings in the of criminal Legal Legal Aid)\nmagistrates’ court Aid\nFamily cases under Representation as part Standard Fee (criminal criminal Legal Aid of criminal Legal Legal Aid) Aid"
+},
+{
+"n": 119,
+"page": 49,
+"label": "4.3",
+"text": "4.3 You may provide representation under section 15 of the Act in\nproceedings for an order for committal to prison for contempt of court (“Committal Proceedings”) provided that:\n(a) the Committal Proceedings arise out of civil legal services described in Part 1 of Schedule 1 to the Act, including proceedings relating to a breach of an order or undertaking; and\n(b) where the Committal Proceedings arise from civil legal services that fall within a specific Category of Law you hold Schedule Authorisation for that Category.\nMay 2025"
+},
+{
+"n": 120,
+"page": 50,
+"label": "4.4",
+"text": "4.4 Representation under Paragraph 4.3 above is part of criminal Legal Aid and payment shall be made as appropriate in accordance with the relevant Standard Fee applicable to such cases under the applicable crime contract and/or associated legal aid legislation. You must apply for criminal Legal Aid in relation to such cases by completing and sending us the appropriate forms.\nStandard Fee and Graduated Fee Schemes\n4.5 We will pay for each Matter Start covered by Standard Fees and Graduated Fees which is:\n(a) properly conducted: and\n(b) claimed in accordance with the terms of this Contract\nand the fees for the relevant Category of Law are set out in the Remuneration Regulations. By accepting an application from a Client for Controlled Work covered by a Standard Fee or Graduated Fee payment,\nyou are accepting that Standard Fee or Graduated Fee as full payment for all work reasonably required for the Client in that Matter at the Controlled Work level (unless the Matter subsequently becomes an Escape Fee Case)."
+},
+{
+"n": 121,
+"page": 50,
+"label": "4.6",
+"text": "4.6 Standard Fees and Graduated Fees are inclusive of profit costs, travel and waiting time and Counsel’s fees (subject to the applicable Category\nSpecific Rules of this Specification), but are exclusive of other disbursements and VAT.\n4.7 Subject to Category Specific Rules and the Escape Fee Case provisions set out in this Specification, payments for Legal Help and Help at Court shall be by way of the Standard Fees specified for the relevant Category of Law in the Remuneration Regulations."
+},
+{
+"n": 122,
+"page": 50,
+"label": "4.8",
+"text": "4.8 Disbursements incurred on Controlled Work Matters and not covered in\nParagraph 4.28 may be claimed separately.\n4.9 For the avoidance of doubt no payment is due for a Matter Start where no Claim is made, or where the amount of your Claim on an Hourly Rates basis would be nil.\nRecovery of Costs\n4.10 Nothing in this Contract affects your rights to recover costs from another party in proceedings or prospective proceedings in excess of the amount payable by us as a Standard Fee or Graduated Fee.\nMay 2025"
+},
+{
+"n": 123,
+"page": 51,
+"label": "4.11",
+"text": "4.11 Subject to Category Specific Rules, where you recover costs in a Matter in relation to which a determination has been made that the Client does not qualify for civil legal services provided as Licensed Work:\n(a) where the costs you are able to recover cover all items of work carried out under the Matter, you must elect whether to retain the costs recovered or to claim for the Matter under the terms of this Section 4; otherwise\n(b) you may retain the costs recovered, and:\n(i) if the work not covered by these costs meets the relevant Escape Fee Case threshold, claim the Matter as an Escape Fee Case; or\n(ii) claim the relevant Standard Fee or Graduated Fee\nand you must not claim from us for a disbursement in addition to retaining costs paid by another party, unless the disbursement can be\njustified as an item of Legal Aid only costs under Paragraph 6.50."
+},
+{
+"n": 124,
+"page": 51,
+"label": "4.12",
+"text": "4.12 Where, following a determination that the Client qualifies for civil legal services which are provided as Licensed Work you are able to recover costs under a Client’s costs order in respect of work carried out under a Controlled Work Matter you should report to us:\n(a) where the Matter was paid as an Escape Fee Claim, the value of\nthe work covered by the costs recovered, calculated at the relevant Hourly Rates under the Remuneration Regulations; otherwise\n(b) the lower of\n(i) the costs recovered; and\n(ii) the Standard Fee or Graduated Fee, or the part or parts of the Graduated Fee, paid to you in respect of which work is covered by the costs recovered,\ntogether, in either case, with the value of disbursements covered by the recovered costs, and we will recoup the total sum from you as part of balancing your Claim.\nEscape Fee Cases"
+},
+{
+"n": 125,
+"page": 51,
+"label": "4.13",
+"text": "4.13 Subject to Category Specific Rules, where the amount of any Claim as calculated on the basis of Hourly Rates exceeds the Escape Fee Case threshold for the relevant Category specified in the Remuneration\nMay 2025\nRegulations you may apply to us for the Claim to be treated as an Escape Fee Case, on a form specified by us.\n4.14 For the purposes of calculating whether the value of a Claim exceeds the Escape Fee Case threshold for the relevant Category, you must not disregard any Contract Work which you have properly conducted on a Matter, or do any such work on a pro-bono or similar basis, following a\ndetermination that a Client qualifies for Controlled Work, where the reason for doing so is to escape the fee which would otherwise be payable."
+},
+{
+"n": 126,
+"page": 52,
+"label": "4.15",
+"text": "4.15 Escape Fee Cases will be remunerated on the basis of Hourly Rates.\n4.16 We will not normally refuse to treat a Claim as an Escape Fee Case on\nthe grounds that the legal problem should have been dealt with under more than one case or Matter. However, where it appears that a Claim covers clearly unrelated matters with the intention of avoiding payment by a Standard Fee or Graduated Fee, we may ask you to resubmit your Claim accordingly. Any decision to request resubmission of Claims under this Paragraph will be subject to the appeals procedure set out in Paragraphs 6.71 to 6.81."
+},
+{
+"n": 127,
+"page": 52,
+"label": "4.17",
+"text": "4.17 We may assess the costs of each Escape Fee Case Claim or a sample of them and where the amount assessed as payable for the Claim is:\n(a) nil, we will not make payment for the Claim; or\n(b) otherwise below the Escape Fee Case threshold referred to in Paragraph 4.13, we will pay the appropriate Standard Fee or Graduated Fee,\notherwise, we will pay the amount assessed as payable for the Claim.\n4.18 If we refuse a request to pay a Claim as an Escape Fee Case you may appeal against that decision to an Independent Costs Assessor. The procedures in Section 6 shall apply to any such appeal."
+},
+{
+"n": 128,
+"page": 52,
+"label": "4.19",
+"text": "4.19 Any refusal by us of a request by you to treat a Claim as an Escape Fee Case is excluded from Clauses 27 and 28 of the Standard Terms.\n4.20 Claims for Escape Fee Cases must be submitted within three months of the Matter being reported.\nHourly Rates\n4.21 Hourly Rates may only be claimed for Controlled Work where specifically authorised under this Specification and in accordance with the applicable rules contained in the Costs Assessment Manuals. We will pay\nMay 2025\nfor each Matter Start covered by Hourly Rates that is properly conducted and claimed in accordance with the terms of this Contract at the Hourly Rates set out in the Remuneration Regulations. You may also Claim for disbursements incurred in accordance with Paragraphs 4.24 to 4.31."
+},
+{
+"n": 129,
+"page": 53,
+"label": "4.22",
+"text": "4.22 The Hourly Rates applicable to Legal Help, Help at Court and Family Help (Lower) are set out in the Remuneration Regulations. Where\ndifferent Hourly Rates are payable according to the Category of Work, you may only claim the Category specific Hourly Rate if you have a Supervisor in the relevant Category and you are acting under a Matter Start authorised in your Schedule.\n4.23 For all work carried out under Miscellaneous Work, the rates in the Remuneration Regulations apply.\nDisbursements"
+},
+{
+"n": 130,
+"page": 53,
+"label": "4.24",
+"text": "4.24 You may incur disbursements where:\n(a) it is in the best interests of the Client to do so;\n(b) it is reasonable for you to incur the disbursement for the purpose of providing Controlled Work to the Client;\n(c) the amount of the disbursement is reasonable and where applicable complies with Paragraph 6.60; and/or\n(d) incurring the disbursement is not prohibited by this Section 4 or the applicable part of this Specification.\n4.25 We may prescribe types of disbursements that may or may not be incurred in the provision of Controlled Work."
+},
+{
+"n": 131,
+"page": 53,
+"label": "4.26",
+"text": "4.26 The provisions for reimbursing and claiming for the costs of disbursements depend on the type of Controlled Work and the level of\nremuneration as set out in the Remuneration Regulations and/or Sections 4 and 6.\n4.27 Where you wish to incur a disbursement which:\n(a) meets the requirements of Paragraph 4.24, and\n(b) where the Remuneration Regulations do not specify the level of\nremuneration for the disbursement; and\n(c) where there are multiple providers of the services to which the disbursement relates,\nMay 2025\nyou must obtain and keep on file written quotations from at least three separate providers of the services to which the disbursement relates, and unless we agree that it is not appropriate for you to do so, you must select the provider which you reasonably believe (and can demonstrate) delivers the best value for money taking into account the particular circumstances of the case (including but not limited to the need for\nspeed and the competence/expertise of the provider in question). If circumstances arise which mean it is not reasonably possible for you to comply with the requirements of this Paragraph 4.27 then you must advise us accordingly and provide such further information as we may reasonably require in relation to the matter."
+},
+{
+"n": 132,
+"page": 54,
+"label": "4.28",
+"text": "4.28 A non-exhaustive list of disbursements, which may not be incurred in\nthe provision of Controlled Work, appears in the table below:\nDisbursements which may not be claimed under Controlled Work\nCosts of (or expenses relating to) the residential assessment of a Child or treatment, therapy, training or other interventions of an educative or rehabilitative nature unless authorised by us.\nAd Valorem stamp duties.\nCapital duty. Client’s travelling and accommodation expenses save in the circumstances prescribed in the Costs Assessment Manuals and unless they relate to treatment, therapy, training or other interventions of an educative or rehabilitative nature or to the\nresidential assessment of a Child. All fees, charges and costs of Child contact centres, including assessments and reports on supervised contact, and of other professional assessments of contact between Children and adults.\nCourt fees unless for a search/photocopies/bailiff service or as part of Controlled Legal Representation or otherwise permitted by Category Specific Rules. Discharge of debts owed by the Client, for example, rent or mortgage arrears.\nFee payable on voluntary petitions in bankruptcy. Fees payable to implement a pension sharing order.\nFees payable to the Office of the Public Guardian. Immigration application fees.\nMortgagees’ or lessors’ legal costs and disbursements. Passport fees.\nProbate fees."
+},
+{
+"n": 133,
+"page": 54,
+"label": "",
+"text": "May 2025\nIn the Family Category of Law only, costs of or expenses in relation to the provision of Family Mediation, conciliation or any other dispute resolution including Family Group conferences.\nIn the Family Category of Law only, costs or expenses of risk assessments within section 16A Children Act 1989 (as amended) and undertaken by Cafcass officers or Welsh family proceedings officers, including assessments of the risk of harm to a Child in connection with domestic abuse to the Child or another person.\nIn the Family Category of Law only, costs of or expenses relating to any activity to promote contact with a Child directed by the court under section 11A to 11G Children Act 1989 (as amended). This includes all programmes, consideration of suitability under s11E and other work to or with a view to establishing, maintaining or improving contact with a child or, by addressing violent behaviour, to or with a view to enabling or facilitating contact with a child.\nAny administration fee charged by an expert including, but not limited to, (i) a fee in respect of office space or provision of a consultation room, (ii) a fee in respect of administrative support services, such as typing services, (iii) a fee in respect of courier services and (iv) a subsistence fee. Any cancellation fee charged by an expert, where the notice of"
+},
+{
+"n": 134,
+"page": 55,
+"label": "4.29",
+"text": "cancellation was given to the expert more than 72 hours before the relevant hearing or appointment. Any fees charged for witness intermediary services provided in court, reports in advance of the provision of such services and other work in preparation for or ancillary to court proceedings.\n4.29 If you propose to incur a disbursement which does not appear in the list in the table at Paragraph 4.28 then you must consider whether the disbursement is recoverable or not by reference to its purpose and the provisions of Paragraph 4.24. The cost of the provision of legal advice\nby a person who is neither a lawyer nor supervised by a lawyer cannot be treated as a disbursement."
+},
+{
+"n": 135,
+"page": 55,
+"label": "4.30",
+"text": "4.30 You may not use the Legal Help scheme where the main purpose is to incur the disbursement on behalf of the Client rather than to provide substantive legal advice or assistance to the Client.\n4.31 Rates for instructing experts are specified in the Remuneration\nRegulations. Where the rate for an expert is not set out in the Remuneration Regulations, you must comply with Paragraph 4.27.\nMay 2025\nMonthly Payments\n4.32 We will make Monthly Payments in accordance with the Variable Monthly Payments Guidance or SMP Reconciliation Protocol as applicable."
+},
+{
+"n": 136,
+"page": 56,
+"label": "4.33",
+"text": "4.33 Unless you have elected to receive Standard Monthly Payments, you will be paid by Variable Monthly Payments.\n4.34 Where applicable we will specify the amount of any Standard Monthly Payments payable (and of any Schedule Payment Limit) in your Schedule. We will set the amount of your Standard Monthly Payments (and of any Schedule Payment Limit) so as to pay or recover any amounts underpaid or overpaid under any previous Schedule.\n4.35 Each Monthly Payment is triggered by our receipt from you, within 20\ndays after the end of the previous month, of the appropriate Contract Report Forms. Late receipt by us of the Contract Report Forms will delay your next Monthly Payment and may result in you failing to receive your Monthly Payment until the following month."
+},
+{
+"n": 137,
+"page": 56,
+"label": "4.36",
+"text": "4.36 If we reasonably anticipate at the start of a Schedule that you will claim the annual equivalent of £2,500 or less for work undertaken in the\nperiod of that Schedule then you may not elect to receive Standard Monthly Payments in respect of this work but will instead pay you on the basis of Variable Monthly Payments.\n4.37 Where applicable we will set the amount of Standard Monthly Payments with the aim of making good any underpayments and recovering any overpayments arising under any previous Schedule."
+},
+{
+"n": 138,
+"page": 56,
+"label": "4.38",
+"text": "4.38 Your Monthly Payments may be reviewed and amended but only where and to the extent this is consistent with the applicable rules and guidance in relation to Variable Monthly Payments or Standard Monthly Payments as applicable.\nApplying for Payment\n4.39 In respect of any Controlled Work you conduct under this Contract:\n(a) you must make a Claim for Controlled Work in accordance with this Specification; and\n(b) we may exercise our rights to assess your Claim(s) in accordance\nwith this Section 4.\nMay 2025"
+},
+{
+"n": 139,
+"page": 57,
+"label": "4.40",
+"text": "4.40 Within 6 months of the conclusion of a Controlled Work Matter (in accordance with Paragraph 3.64) you must make a Claim for payment for that Matter.\n4.41 In order to make a Claim for Controlled Work you must, within 20 days of the end of each month, submit a Contract Report Form to us claiming an amount to be reconciled against the payments made to you under\nthe Contract (a “Credit”) based on the appropriate Hourly Rates, Standard Fee or Graduated Fee applicable to the Controlled Work carried out, plus disbursements, and VAT."
+},
+{
+"n": 140,
+"page": 57,
+"label": "4.42",
+"text": "4.42 Unless we inform you otherwise, you must submit all Controlled Work Claims via CWA in accordance with operational instructions that we will provide to you from time to time. If CWA (or any alternative electronic platform that we require you to use) becomes unavailable for a\nsustained period of time, then we shall inform you of the appropriate contingency arrangements to be followed in order to ensure your Claims can be submitted to us as soon as reasonably possible.\nAssessment Procedures"
+},
+{
+"n": 141,
+"page": 57,
+"label": "4.43",
+"text": "4.43 Paragraphs 6.8 and 6.54 to 6.82 also apply to the assessment of Controlled Work Matters other than where they are expressed as applying to Licensed Work cases only.\nStandard Fees and Graduated Fees\n4.44 We have the right to Assess all your Claims for Standard Fees and Graduated Fees in accordance with the provisions of the Contract. However, we will not amend any Standard Fee or Graduated Fee payable to you as a result of an Assessment except that:\n(a) we will not pay for work that is outside the terms of the Contract;\n(b) where your Contract is terminated, and you do not (or are not permitted to) complete your Matters and cases then:\n(i) if the Contract terminates under Clause 25.2 of the Standard Terms, or you terminate the Contract pursuant to Clause 25.1 of the Standard Terms, subject to the other provisions of this Paragraph and to any provisions of the Category Specific Rules, we will pay the Standard Fee or Graduated Fee or pay the case as an Escape Fee Case, as appropriate; or\n(ii) otherwise, we may pay the lower of the Assessed amount or the Standard Fee or Graduated Fee;\nMay 2025"
+},
+{
+"n": 142,
+"page": 58,
+"label": "",
+"text": "(c) where more than one Standard Fee or Graduated Fee has been claimed for a case that should, in our reasonable view, have been treated as one Matter Start (see Paragraphs 3.28 to 3.49 and the Category Specific Rules) then we may Assess the costs of any additional Standard Fee and Graduated Fee Claims as nil, so that only one Standard Fee or Graduated Fee is payable;\n(d) in the case of Graduated Fees, we may decide that you have\nclaimed at the wrong level and restrict your payments to a lower level of Graduated Fee;\n(e) where you have failed to evidence on file that the relevant criteria in the Merits Regulations and Financial Regulations have been met;\n(f) where you have failed to retain on file evidence required under the Procedure Regulations; or\n(g) where work is not within the scope of Legal Aid."
+},
+{
+"n": 143,
+"page": 58,
+"label": "4.45",
+"text": "4.45 We may also take into account the results of any Assessment under Paragraph 4.44 in:\n(a) assessing your performance under this Contract; and\n(b) deciding whether your work should be subject to quality assessment or another form of Audit.\nClaims for Hourly Rates\n4.46 We have the right to Assess all your claims for Controlled Work at Hourly\nRates. We may Assess the claim either before or after the Credit (as defined in Paragraph 4.41) in relation to that Claim has been given. Where an Assessment is carried out after a Credit has been given in relation to any Matter, then that Credit may be adjusted accordingly.\nControlled Work Costs Audits"
+},
+{
+"n": 144,
+"page": 58,
+"label": "4.47",
+"text": "4.47 References to “Sample” below mean a sample of no fewer than 20 Claims made by you (or all Claims if you have submitted less than 20\nsince the last Assessment was undertaken). When we Assess a Sample of Claims, we may apply any Findings to your other Claims for payment for Controlled Work.\n4.48 When we apply Findings in this way, we may do so for all Matters commenced under this Contract (or any Previous Contract it has replaced) where costs have been claimed from us either:\n(a) in the case of Mis-Claiming, at any time within the two years following its submission to us or within six years if (i) an Official\nMay 2025\nInvestigation is underway or (ii) we have received a report that we reasonably consider requires us to Assess such Claims;\n(b) in the case of Over-Claiming or other claiming issues:\n(i) since the date of the last Contract compliance Audit; or\n(ii) from a date 12 months immediately preceding the date the file Sample was requested for Assessment,\nwhichever is the most recent."
+},
+{
+"n": 145,
+"page": 59,
+"label": "4.49",
+"text": "4.49 If the Sample relates only to a specific group of your files or Category of Law, then we will only apply the Findings to that specific group.\n4.50 When Findings are applied to a Claim under these provisions, then we have assessed that Claim.\nExceptional Case\n4.51 You are authorised, under this Contract, to be paid in accordance with the Remuneration Regulations for any Exceptional Case that you undertake under this Section 4.\nMay 2025\nSection 5 Carrying out Licensed Work\nScope of Licensed Work\nUndertaking Licensed Work"
+},
+{
+"n": 146,
+"page": 60,
+"label": "5.1",
+"text": "5.1 You may only perform Licensed Work:\n(a) that is within the scope of the Act and for which the Client qualifies\nin accordance with the Merits Regulations and the Financial Regulations;\n(b) in accordance with the Procedure Regulations;\n(c) that is covered by the terms of a Certificate;\n(d) that is not prohibited by any restriction in your Schedule; and\n(e) in cases in an exclusive Category of Law as defined by Paragraph\n2.29, where you have a Schedule Authorisation in that Category.\nDelegated Functions in respect of Licensed Work"
+},
+{
+"n": 147,
+"page": 60,
+"label": "5.2",
+"text": "5.2 Subject to Paragraph 5.3 below, provided you have Schedule Authorisation in the relevant Category of Law, and subject to any restriction within your Schedule you may carry out such actions on behalf of the Director as may be delegated to you in accordance with an Authorisation.\n5.3 The Director may extend or restrict the extent of your Delegated\nFunctions relating to Licensed Work, by varying an Authorisation.\nApplication procedures\nElectronic Applications\n5.4 Where you submit an application electronically you must, where necessary, register your Client’s details on our online Client registration system (in accordance with such Contract Guide as we may issue), and you will be deemed to have certified that:\n(a) your Client has signed a copy of the Application Form;\n(b) you have retained the Application Form on your file;\n(c) you have explained to the Client their obligations and the meaning of their declaration;\nMay 2025\n(d) you have given to the Client to keep our leaflets referred to in their declaration and where appropriate you have explained the statutory charge to them;\n(e) you have provided as accurately as possible all the information requested on the Application Form;\n(f) you have seen and retained copies of any documentary evidence\nreferred to in support of the application; and"
+},
+{
+"n": 148,
+"page": 61,
+"label": "5.5",
+"text": "(g) your Schedule authorises Licensed Work in the proceedings to which the application relates.\nCase Starts\n5.5 This Contract does not restrict the number of Licensed Work cases you may undertake unless any such restriction has been imposed on you by way of Contract amendment or Sanction and is set out in your Schedule. Category Specific Rules may however require a minimum volume of\nLicensed Work cases.\nFinancial Eligibility\n5.6 You are responsible for determining financial eligibility of a Client in accordance with the Financial Regulations unless the assessment of a Client’s financial means is referred to us either at our request or in accordance with Paragraph 5.9."
+},
+{
+"n": 149,
+"page": 61,
+"label": "5.7",
+"text": "5.7 You must refer the assessment of a Client’s financial means to the\nDirector if you are aware of any of the following circumstances:\n(a) the Client is based overseas;\n(b) the Client is self-employed, a partner in a business, a company director or a shareholder in a private or limited company;\n(c) the Client has negative disposable income;\n(d) there is suspected fraud;\n(e) the case involves personal insolvency or there are assets held under a freezing order;\n(f) there is an interest under a will or trust fund;\n(g) the Client has access to a third party’s assets, assets that have been sold or transferred, or assets are held overseas;\n(h) there is an apparent aura of wealth;\nMay 2025\n(i) the Client has previously provided false information;\n(j) the Client has had a previous determination revoked or withdrawn due to non co-operation with a means enquiry; or\n(k) the Client’s means are subject to an ongoing investigation.\nReferences to “Client” in this Paragraph 5.7 include any person whose means are to be or may be aggregated with those of the Client under\nthe Financial Regulations.\nExceptional and Complex Cases Unit"
+},
+{
+"n": 150,
+"page": 62,
+"label": "5.8",
+"text": "5.8 You must refer any application for a determination that a Client qualifies for civil legal services provided as Licensed Work or any case which is currently subject to a determination that the Client qualifies for Licensed Work to the Exceptional and Complex Cases Unit if the case falls within the circumstances described in the Procedure Regulations in which the Director may treat a case as Special Case Work.\n5.9 The Director may also refer any application for a determination that a Client qualifies for civil legal services provided as Licensed Work, or case covered by a Certificate currently in force, to the Exceptional and Complex Cases Unit if the case falls within the circumstances described in the Procedure Regulations in which the Director may treat a case as Special Case Work.\nPrior Authority"
+},
+{
+"n": 151,
+"page": 62,
+"label": "5.10",
+"text": "5.10 You may apply in writing to us, in advance on a form we specify, for prior authority for incurring an item of costs where:\n(a) that item of costs is either unusual in its nature or is unusually large;\n(b) you propose to instruct a King’s Counsel or more than one Counsel (see Paragraph 6.59(d));\n(c) prior authority is otherwise required under the Specification; or\n(d) you seek to pay an expert higher rates than are set out in the Remuneration Regulations.\n5.11 Where you have been granted prior authority, the item of costs will be allowed on Assessment unless it becomes apparent that the authority was obtained as a result of your provision of incorrect information or circumstances have changed materially between the authority being\nobtained and the costs being incurred. However:\nMay 2025\n(a) any prior authority given takes effect subject to any overall limitation on costs (including the Costs Limit) specified in the relevant Certificate; and\n(b) the fact that you have obtained prior authority for an item of costs must not prevent your seeking to recover the full costs of that item from another party under any relevant inter partes costs order.\nUse of Counsel"
+},
+{
+"n": 152,
+"page": 63,
+"label": "5.12",
+"text": "5.12 Other than in relation to the instruction of King’s Counsel or more than one Counsel (see Paragraph 5.10(b)), you do not require our authority to instruct Counsel, but Counsel’s fees will only be paid to the extent that they are assessed as reasonable and proportionate and within the scope of the Certificate.\n5.13 All instructions delivered to Counsel must:\n(a) include a copy of the current Certificate which records a determination, where available;\n(b) include a copy of any prior authority to instruct Counsel; and\n(c) be endorsed with the Certificate reference number, where available."
+},
+{
+"n": 153,
+"page": 63,
+"label": "5.14",
+"text": "5.14 Where the Certificate has not yet been issued at the point that\ninstructions are delivered to Counsel, a copy must be provided to Counsel within 14 days of your receiving it.\nClients with a Financial Interest in Your Costs\n5.15 Paragraph 3.62 and 3.63 apply also in relation to Licensed Work cases. In Licensed Work cases your Client will also have a financial interest in your costs where his/her determination has been revoked.\nApplication of the Statutory Charge to Licensed Work"
+},
+{
+"n": 154,
+"page": 63,
+"label": "5.16",
+"text": "5.16 You must not accept instructions to propose an order or settlement or\nagree a consent order having the effect that money that may be subject to the statutory charge is not paid to you or to us as required by regulations made under section 25 of the Act, or that otherwise may hinder our enforcement or protection of the statutory charge.\n5.17 In complying with your duty under regulations made under section 25 of the Act to report to us where money or other property is recovered or preserved by your Client (including costs), and in any subsequent\ncommunications in relation to the statutory charge, you must provide\nMay 2025\nall relevant information and not seek in any way to mislead us in relation to the application or extent of the statutory charge."
+},
+{
+"n": 155,
+"page": 64,
+"label": "5.18",
+"text": "5.18 Your retainer under a Certificate in respect of Licensed Work does not extend to making representations to us, the Land Registry or Adjudicator of the Land Registry against application, extent or enforcement of the statutory charge in relation to services under that\nCertificate.\n5.19 Where you fail to take steps required under Legal Aid Legislation or this Contract to protect the statutory charge, we will be treated as having suffered loss for the purposes of Clause 14.15(b) of the Standard Terms."
+},
+{
+"n": 156,
+"page": 64,
+"label": "5.20",
+"text": "5.20 In cases where a proportion of the Client’s damages is or may be\nrequired to be paid by the Client pursuant to regulations made under section 23(3) of the Act, you must report this to us in the format we specify.\nExceptional Case\n5.21 You are authorised, under this Contract, to apply for an Exceptional Case in respect of Licensed Work in accordance with the procedures set out in the Procedure Regulations.\nUrgent Applications\n5.22 You must act reasonably and proportionately in the course of making any representation to us that an application for Legal Aid is urgent and must take reasonable steps to ensure that you do not cause or contribute to any such urgency due to unnecessary delay in the submission of applications to us.\nTransfer of Contract Work Between Providers"
+},
+{
+"n": 157,
+"page": 64,
+"label": "5.23",
+"text": "5.23 In the event that you cease to be instructed or are required to withdraw from acting in relation to a case and such case is subsequently transferred to a new Provider, you must provide all relevant information about the case to the other Provider in good time and in such manner as the new Provider may reasonably request. Such information shall include but not be limited to:\n(a) a complete copy of the file;\n(b) confirmation of whether any Payments on Account have been made by us to you in relation to the Certificate;\nMay 2025\n(c) an explanation of why you are no longer instructed (subject to any necessary consent being provided); and\n(d) any other information or documentation reasonably requested by the new Provider."
+},
+{
+"n": 158,
+"page": 65,
+"label": "5.24",
+"text": "5.24 In the event of a dispute over which Provider should be paid for Contract\nWork carried out in relation to the case, where and to the extent appropriate we will make a determination in relation to the same.\n5.25 For the avoidance of doubt and without prejudice to Paragraph 3.40, upon receiving new instructions in relation to a case you must make reasonable enquires to establish whether the Client has previously instructed a different Provider and/or previously received Legal Aid in\nrelation to the same case. Where there is evidence that an alternative Provider has been instructed and/or Legal Aid has been received previously you will make such enquiries as are reasonably necessary with your prospective Client and with us to ensure that there is no unnecessary duplication of work and/or cost.\nMay 2025\nSection 6 Payment for Licensed Work\nGeneral Regime"
+},
+{
+"n": 159,
+"page": 66,
+"label": "6.1",
+"text": "6.1 Subject to:\n(a) our and the court’s right to assess Claims for Licensed Work; and\n(b) our right under this Contract to reduce payments,\nwe will pay you for Licensed Work which is properly conducted and claimed in accordance with the terms of this Contract at the rates set out in the Remuneration Regulations. All payments are subject to the applicable Category Specific Rules.\n6.2 We will pay you for Licensed Work after our receipt from you of a valid Claim.\n6.3 All provisions in this Contract as to the timing of payment for Claims are subject to Paragraphs 6.4 to 6.9."
+},
+{
+"n": 160,
+"page": 66,
+"label": "6.4",
+"text": "6.4 Subject to our receipt from you of all necessary information and payments in connection with a Claim for Licensed Work (and provided you have complied with your obligations in respect of the bill or Claim and the case to which it relates) any payment for it due under this Contract will be made no later than 28 days after the “relevant date”\n(see Paragraph 6.5). Normally, payment will be included in one of the regular settlements that we make, the dates of which are published on our website."
+},
+{
+"n": 161,
+"page": 66,
+"label": "6.5",
+"text": "6.5 Subject to Paragraph 6.7, the “relevant date” for the purposes of Paragraph 6.4 is:\n(a) where a bill or Claim has been assessed by a court, 7 days after compliance and receipt of “all necessary information and\npayments”, as required by Paragraph 6.4; and\n(b) for any other bill or Claim (including claims for Payments on Account) either:\n(i) the date on which we have assessed it or otherwise passed it for payment; or\n(ii) the date of receipt of “all necessary information and\npayments” and compliance, as required by Paragraph 6.4,\nMay 2025\nwhichever is later. Where there is an appeal against an Assessment, the date of the appeal decision is the date of the Assessment, for the purposes of this Paragraph 6.5."
+},
+{
+"n": 162,
+"page": 67,
+"label": "6.6",
+"text": "6.6 In Paragraphs 6.4 and 6.5:\n(a) “all necessary information” comprises all information that we require to enable us to perform our functions under the Act,\nwhether required from you or Counsel or an expert you have instructed. Such information may include but is not limited to: correct and properly completed forms; information to enable us to assess the bill or Claim; information to enable a decision to be made as to whether the statutory charge on property recovered or preserved applies or whether there should be a re-assessment of the Client’s means; and/or information necessary to demonstrate\nthat this Contract has been complied with and responses to all reasonable queries; and\n(b) “all necessary payments” means any payments that, under this Contract, you are obliged to make in respect of the case and may include payment to us of property recovered or preserved for the Client."
+},
+{
+"n": 163,
+"page": 67,
+"label": "6.7",
+"text": "6.7 If you have failed to comply with your obligations in respect of the bill or Claim or the case to which it relates the relevant date (if later than\nthat provided by Paragraph 6.5) is 14 days after all necessary steps to protect our (and the Client’s) position have been completed.\n6.8 You must comply with the provisions on claiming and Assessment in respect of Contract Work set out in the terms of this Contract, Legal Aid Legislation and the Civil Procedure Rules.\nBasis of Assessment"
+},
+{
+"n": 164,
+"page": 67,
+"label": "6.9",
+"text": "6.9 All Assessments of Contract Work are to be on the Standard Basis as\ndefined by Civil Procedure Rule 44.4(2), subject to the other provisions of this Specification and any Contract Guide.\nFee Definitions\n6.10 We will pay for Licensed Work in accordance with the provisions set out in the Remuneration Regulations. All rates are exclusive of VAT.\n6.11 Prescribed Rates also apply to relevant work within detailed assessment proceedings.\nMay 2025\nHourly Rates Enhancements"
+},
+{
+"n": 165,
+"page": 68,
+"label": "6.12",
+"text": "6.12 The following rules apply only to remuneration by way of Prescribed Rates under the Remuneration Regulations (but excluding for this purpose any determination as to whether a case escapes from any Standard Fee or Graduated Fee). No other form of enhancement or uplift is payable except as set out below.\n6.13 The threshold test: on assessment of Licensed Work, we may allow fees at more than the Prescribed Rate in respect of any item of work where it appears, taking into account all the relevant circumstances, that:\n(a) the work was done with exceptional competence, skill or expertise;\n(b) the work was done with exceptional speed; or\n(c) the case involved exceptional circumstances or complexity."
+},
+{
+"n": 166,
+"page": 68,
+"label": "6.14",
+"text": "6.14 Where we or the court consider that any item of work should be allowed at more than the Prescribed Rate, we may apply to that item of work a percentage enhancement in accordance with the provisions of Paragraphs 6.15 to 6.17 below.\n6.15 In determining the percentage by which fees should be enhanced above the Prescribed Rate we shall have regard to:\n(a) the degree of responsibility accepted by the legal advisor;\n(b) the care, speed and economy with which the case was prepared and\n(c) the novelty, weight and complexity of the case."
+},
+{
+"n": 167,
+"page": 68,
+"label": "6.16",
+"text": "6.16 The percentage above the Prescribed Rate by which fees for work may be enhanced shall not exceed 50%. The exception to this is that in proceedings in the High Court, Court of Appeal, Upper Tribunal or Supreme Court, we may allow an enhancement not exceeding 100% where it is considered that, in comparison with work in other proceedings in those courts which would merit 50% enhancement, the item of work relates to exceptionally complex matters which have been\nhandled with exceptional competence or speed."
+},
+{
+"n": 168,
+"page": 68,
+"label": "6.17",
+"text": "6.17 We or the court may have regard to the generality of proceedings to which the relevant Prescribed Rates apply in determining what is exceptional within the meaning of this provision.\nMay 2025\nFast Track Proceedings\n6.18 Where proceedings are allocated to the fast track as defined in Part 28 of the Civil Procedure Rules:\n(a) the amount payable by us to any advocate, whether from your personnel or a representative instructed by you, shall not exceed the amount of fixed costs allowable under Civil Procedure Rule\n45.38;\n(b) the amount payable by us to any legal representative attending court to assist the advocate shall not exceed the amount allowable under Civil Procedure Rule 45.39(2) regardless of any amounts actually awarded by the court under Civil Procedure Rule 45 VI.\nPayments on Account"
+},
+{
+"n": 169,
+"page": 69,
+"label": "6.19",
+"text": "6.19 Your right to apply for Payments on Account for Licensed Work is\ngoverned solely by the provisions of Paragraphs 6.20 to 6.30 and Category Specific Rules.\n6.20 On any Licensed Work case, you may apply to us for a Payment on Account of your disbursements incurred, or about to be incurred, under the Certificate.\n6.21 On any Licensed Work case, subject to Paragraph 6.23 and the Category\nSpecific Rules, you may apply to us for a Payment on Account of your profit costs incurred under the Certificate provided that:\n(a) an application for a first Payment on Account may not be made earlier than 3 months after the issue of the Certificate;\n(b) you may make no more than four applications within any 12- month period;\n(c) cumulative Payments on Account for profit costs under a\nCertificate must not exceed 80% of the amount of your incurred profit costs, calculated at the date of each application for the Payment on Account."
+},
+{
+"n": 170,
+"page": 69,
+"label": "6.22",
+"text": "6.22 When deciding whether to make any Payment on Account, we will exercise our reasonable discretion and are entitled to take into account:\n(a) the limitations on the Certificate; and\n(b) the financial situation of your account with us.\nMay 2025\n6.23 Your Schedule may specify a maximum limit for Payments on Account. Payment on Accounts will not be made where this would cause any such limit to be exceeded. If any such limit is exceeded, the excess is automatically repayable to us. If you become aware that any maximum limit for Payments on Account has been exceeded, you must notify us to enable us to adjust your account (or to require repayment) should\nwe wish to do so."
+},
+{
+"n": 171,
+"page": 70,
+"label": "6.24",
+"text": "6.24 The Category Specific Rules in the Specification may provide different payment provisions for a specified Category of Law. If any such provisions state that they override any of the above payment provisions, then they shall do so.\n6.25 If you are in practice as solicitors, we agree that you may pay Payments on Account in to your office account, if permitted or required to do so\nunder any accounts rules applicable to you.\n6.26 Any Payment on Account will be an “overpayment or mispayment” under Clause 14.15 of the Standard Terms where:\n(a) it is made in respect of a Claim in breach of Paragraphs 6.21 or 6.23;\n(b) it is “repayable” under Paragraph 6.27."
+},
+{
+"n": 172,
+"page": 70,
+"label": "6.27",
+"text": "6.27 A Payment on Account is “repayable” to us when any of the following occurs:\n(a) three years have elapsed since the date of issue of the Certificate\nfor the case in respect of which the Payment on Account was made;\n(b) three months have elapsed since the case ended;\n(c) we have requested information from you about the case and you have failed to provide it to our reasonable satisfaction within 14 days; or\n(d) the Payment on Account related to third party fees or other disbursements and they have not been incurred within one month\nof receipt of the Payment on Account (or if they have not been incurred up to the full amount of the Payment on Account, the excess of the Payment on Account is repayable)."
+},
+{
+"n": 173,
+"page": 70,
+"label": "6.28",
+"text": "6.28 If you become aware that any of the events set out in Paragraphs 6.26 or 6.27 has occurred you should notify us within 14 days of becoming aware to enable us to adjust your account (or to require repayment)\nshould we wish to do so and you shall promptly make any repayment requested by us.\nMay 2025\n6.29 Before seeking repayment in respect of an overpayment or mispayment under Paragraph 6.26, we will give you an opportunity to state why we should not do so. If you have made out good reason why we should not do so, then we shall not seek repayment."
+},
+{
+"n": 174,
+"page": 71,
+"label": "6.30",
+"text": "6.30 Any Payments on Account made to you in respect of a Licensed Work case become repayable to us on a final assessment of the Claim made\nin respect of that case and may be set-off against any payment due to you under Clause 14.11 of the Standard Terms.\nAssessment Procedures\n6.31 In respect of Licensed Work, for Claims where the court is responsible for Assessment (in accordance with Paragraph 6.41), you must first submit your Licensed Work Claims for Assessment by the court and when this Assessment is complete you must make a Claim for payment\nfrom us within 3 months of receipt by you of the final assessment certificate from the court."
+},
+{
+"n": 175,
+"page": 71,
+"label": "6.32",
+"text": "6.32 In respect of Licensed Work Claims where we are responsible for Assessment (in accordance with Paragraphs 6.40 to 6.41) you must submit to us a Claim for payment and Assessment on the required form.\n6.33 All claims for Assessment and payment by us must be submitted within 3 months of the right to claim accruing. The right to claim accrues in\nthe following circumstances:\n(a) when an assessment certificate is issued by the court; or\n(b) where the Claim is to be assessed by us when:\n(i) a final order of the court is made for detailed assessment of your costs under this Section 6; or\n(ii) the later of: the date of service of a notice of discontinuance under Civil Procedure Rule 38.3 in respect of the entire\nproceedings under the determination to which the Certificate relates; or\n(iii) 3 months after the date of the dismissal of application to set the notice of discontinuance aside under Civil Procedure Rule 38.4; or\n(iv) an offer to settle is accepted or a payment into court is made\nunder Civil Procedure Rule Part 36 in respect of the entire proceedings under the determination to which the Certificate relates; or if none of (i) to (iii) above apply, the date of the\nMay 2025\nwithdrawal of the determination (or, where relevant, the date that the withdrawal has been finally confirmed on appeal)."
+},
+{
+"n": 176,
+"page": 72,
+"label": "6.34",
+"text": "6.34 We may require you to submit your Licensed Work claims through CCMS. Where you submit your Claim for costs electronically you will be deemed to have certified that:\n(a) the information provided is correct;\n(b) the work for which the Claim is made has not and will not be the subject of any other claim for remuneration from public funds; and\n(c) where the Client has a financial interest in your Claim, you have complied with Paragraph 6.58.\nLate Claiming Where Your Client has a Financial Interest"
+},
+{
+"n": 177,
+"page": 72,
+"label": "6.35",
+"text": "6.35 If, in a case where your Client has a financial interest in your Claim you fail to submit your Claim as required in Paragraphs 6.31 or 6.33, we\nmay serve notice requiring you submit your claim within two months of the date of that notice. Where you fail, within the time specified by that notice, either to submit your claim or to provide a satisfactory explanation, we may disallow your Claim to the extent of your Client’s financial interest. Any disallowance of your costs under this Paragraph will be treated as subject to the appeal procedures in this Section 6, whether or not the case falls for Assessment by us.\nCourt Assessment"
+},
+{
+"n": 178,
+"page": 72,
+"label": "6.36",
+"text": "6.36 Except where:\n(a) it is or may be necessary for the court to carry out a detailed assessment of costs payable to the Client by another party to the proceedings; or\n(b) having regard to interests of the Client and public funds, the weight or complexity of the case and all the other circumstances, we\nconsider it appropriate to direct that the costs be subject to detailed Assessment, your Claim for payment for Licensed Work will be Assessed by us.\n6.37 A direction under Paragraph 6.36(b) may relate to an individual case or to any class of case, identified by the level of costs to be Assessed or otherwise. In cases where costs are to be subject to assessment by the court, detailed assessment proceedings must be commenced within the time specified in the Civil Procedure Rules.\nMay 2025\nRules Applying to Detailed Assessments"
+},
+{
+"n": 179,
+"page": 73,
+"label": "6.38",
+"text": "6.38 Costs you incur in detailed assessment proceedings may be included in the Licensed Work Claim to which the detailed assessment relates and are not payable separately. The amount of such costs payable shall be as determined by the detailed assessment itself, except as provided by Paragraph 6.39.\n6.39 Costs claimed may not be claimed under Paragraph 6.38 or 6.41 that relate to the detailed Assessment of work covered by a Client’s costs order or costs agreement in addition to the costs recovered under the Client’s costs order or costs agreement, other than Legal Aid only costs within the definition of 6.50(b) and (c)."
+},
+{
+"n": 180,
+"page": 73,
+"label": "6.40",
+"text": "6.40 The costs you incur in any appeal against a decision made in a detailed Assessment may only be claimed from us to the extent that this is\nordered by the court hearing the appeal.\n6.41 You cannot Claim costs pursuant to Paragraph 6.38 under the Certificate for either:\n(a) detailed assessment proceedings (including any appeal) that do not include an assessment of Legal Aid costs unless we have specifically authorised this work at Contract remuneration rates in the interests of recovering public funds; or\n(b) detailed assessment proceedings in respect of a costs order against the Client, unless an amendment to the Certificate has\nbeen specifically granted for this purpose."
+},
+{
+"n": 181,
+"page": 73,
+"label": "6.42",
+"text": "6.42 For the avoidance of doubt:\n(a) the costs referred to in Paragraphs 6.38 and 6.41 do not form part of the statutory charge and are not subject to the Costs Limit on the relevant Certificate(s); but\n(b) the costs of preparing and checking a bill of costs do form part of the statutory charge (where it applies to a case) and are subject\nto the final Costs Limit on the relevant Certificate.\n6.43 Where fees of Counsel that you have instructed are reduced on a detailed assessment (or provisional assessment) you must notify Counsel of this reduction within 7 days of the date of that assessment, and subsequently endorse your bill of costs with the date of this notification; where Counsel’s fees have not been reduced you should certify that no such notification is necessary.\nMay 2025\nCosts Payable by Another Party"
+},
+{
+"n": 182,
+"page": 74,
+"label": "6.44",
+"text": "6.44 Where a Client’s costs order or Client’s costs agreement has been made you may in addition to the costs under that order or agreement (‘inter partes costs’) claim from us your Legal Aid only costs, as defined by Paragraph 6.50, at the rates specified in the Remuneration Regulations.\n6.45 Where you have agreed and received the inter partes costs you may\nseek Assessment solely of your Legal Aid only costs under the provisions of Paragraphs 6.31 to 6.34. Otherwise, any Assessment of your costs must be in respect of your full Claim."
+},
+{
+"n": 183,
+"page": 74,
+"label": "6.46",
+"text": "6.46 Unless inter partes costs have previously been agreed, the Assessment of your costs under Paragraph 6.33(b)(i) must be concurrent with the detailed Assessment of the inter partes costs.\n6.47 The time period under Paragraph 6.33 for submitting to us a Claim for Assessment under Paragraphs 6.32 or 6.33 may be extended with our agreement, but not beyond 3 months from the point that inter partes costs are agreed.\n6.48 Where you do not intend to make a Claim in respect of a matter you must report to us on the form specified by us within 2 months of your receipt of inter partes costs."
+},
+{
+"n": 184,
+"page": 74,
+"label": "6.49",
+"text": "6.49 You must notify us of any Client’s costs order or Client’s costs agreement within the time period specified at Paragraph 6.33, if you have not already submitted a Claim or reported under Paragraph 6.48 in respect of the matter.\n6.50 ‘Legal Aid only costs’ are costs:\n(a) of Contract Work not covered by a Client’s costs order or Client’s cost agreement;\n(b) of completing our forms and communicating with us; or\n(c) that have not been allowed on inter partes detailed Assessment or the paying party has reasonably refused to pay in agreeing inter partes costs:\n(i) in respect of which we have granted prior authority under Paragraph 5.10;\n(ii) in respect of work which we have specifically requested or authorised for the purposes of considering the making, withdrawal or amendment of a determination in respect of Legal Aid;\nMay 2025\n(iii) that represents a reasonable adjustment you have made as a Provider under the terms of the Equality Act 2010;\n(iv) in respect of the travel expenses of a Client other than to attend court as a witness of fact."
+},
+{
+"n": 185,
+"page": 75,
+"label": "6.51",
+"text": "6.51 Where a Client’s costs order or Client’s costs agreement specifies that another party shall pay a proportion of the Client’s costs (but not a fixed\nsum), for the purposes of Paragraph 6.48 work is not covered by that order or agreement in the same proportion that the Client’s costs are not payable under that order or agreement.\n6.52 Where you agree and receive inter partes costs in the circumstances of Paragraphs 6.49 or 6.50 we authorise you pursuant to Legal Aid Legislation to retain those inter partes costs, subject to accounting to\nus for any interest due under Paragraph 6.53."
+},
+{
+"n": 186,
+"page": 75,
+"label": "6.53",
+"text": "6.53 Where interest has been received or is payable on inter partes costs, you are entitled to the proportion of the interest which relates to the amount (if any) by which the inter partes costs exceed the amount paid or payable by us in relation to the relevant dispute or proceedings. The remainder of the interest is payable to us.\nGeneral Provisions on Claiming and Assessment\n6.54 You may only Claim for work that has been actually and reasonably\ndone and disbursements actually and reasonably incurred in accordance with the provisions of the Contract and that is supported by appropriate evidence on the file at the time of the Claim and Assessment. This is without prejudice to your right to Claim Standard Fees and Graduated Fees."
+},
+{
+"n": 187,
+"page": 75,
+"label": "6.55",
+"text": "6.55 You must submit your Claims in accordance with the terms of any limitations placed upon that case including, but not limited to,\nlimitations on Certificates. We may reject any Claim you make which does not comply with the rule in this Paragraph 6.59.\n6.56 Where any item of costs is to be claimed on more than one case, this fact must be recorded on each of the relevant files and Claims, together with the proportion of time and costs attributed to each matter. Consecutive attendances on the same Client(s) where continuous are to be treated as a single item of costs for the purposes of this rule in"
+},
+{
+"n": 188,
+"page": 75,
+"label": "6.60",
+"text": "Paragraph 6.60.\n6.57 Whether or not your Client has a financial interest in the case, in carrying out Contract Work you must endeavour where possible to obtain and pursue a Client’s costs order or Client’s costs agreement as you would if acting for a privately paying client (including in any detailed\nMay 2025\nAssessment proceedings or negotiations in respect of a Client’s costs order or Client’s costs agreement), and you must seek to protect the interests of public funds on any detailed Assessment of costs payable by another party."
+},
+{
+"n": 189,
+"page": 76,
+"label": "6.58",
+"text": "6.58 If your Client has a financial interest in any Claim or Assessment they are entitled to make representations in relation to your Claim. Before\nsubmitting your Claim for Assessment, whether by the court or us, you must:\n(a) notify your Client that they have a financial interest and explain why;\n(b) explain that they have a right to make representations and set out how they can make those representations, explaining such other\nsteps that they may take to safeguard their interest;\n(c) provide them with a copy of your bill of costs or claim for costs; and\n(d) endorse your bill or Claim indicating that you have complied with the steps in Paragraph 6.58(a) to (c)."
+},
+{
+"n": 190,
+"page": 76,
+"label": "6.59",
+"text": "6.59 Without prejudice to the generality of Paragraph 6.54, you should note the following provisions regarding costs and disbursements:\n(a) you must not claim for time spent on purely administrative matters (such as opening and setting up files, the maintenance of time/costing records) or in meeting the administrative requirements of your Contract (such as the information return and the Claim for costs), unless expressly provided by this Contract or Costs Assessment Manuals;\n(b) you must not claim for time spent on legal research over and above brief checks on the law, unless the case involves a novel, developing or unusually complex point of law, justifying either legal research by you or the obtaining of an opinion from Counsel;\n(c) you must not claim for any additional costs incurred by you or your Client because you are based in a Location distant from your Client where it would have been reasonable for your Client to have\ninstructed a Provider located nearer to him or her;\n(d) you must not Claim for the fees of King’s Counsel or more than one Counsel unless you have obtained prior authority to instruct King’s Counsel or more than one Counsel under Paragraph 5.10(b). For the avoidance of doubt, prior authority to instruct a King’s Counsel is required only where King’s Counsel will act as such but\nMay 2025"
+},
+{
+"n": 191,
+"page": 77,
+"label": "6.60",
+"text": "not where King’s Counsel chooses to act and be paid only at junior Counsel rates; and\n(e) You must not claim for matters that properly fall as your overheads, such as internal communications, typing, administration and equipment costs, stationary, postage and courier charges, telephone charges and the time and costs of photocopying, save as provided for in the Costs Assessment\nManuals.\n6.60 Where you instruct an expert to deliver services of a type set out in the Remuneration Regulations we will not pay fees in excess of those in Remuneration Regulations unless:\n(a) we consider it reasonable to increase such fixed fees or rates in exceptional circumstances; and\n(b) we have granted prior authority to exceed such fixed fees or rates\non such basis.\nSubject to such limits where applicable, the amounts claimed for the provision of expert services must be justified on detailed Assessment by the court or Assessment by us in the normal way. For the purpose of this Paragraph 6.64, “exceptional circumstances” means that the expert’s evidence is key to the Client’s case and either the complexity of the material is such that an expert with a high level of seniority is"
+},
+{
+"n": 192,
+"page": 77,
+"label": "",
+"text": "required; or the material is of such a specialised and unusual nature that only very few experts are available to provide the necessary evidence. We will pay expert services of a type not listed in the Remuneration Regulations at such rate as we may from time to time determine and in considering the same we will have regard to the rates set out in the Remuneration Regulations and we may require you to provide us with a number of quotes in respect of the provision of the relevant service."
+},
+{
+"n": 193,
+"page": 77,
+"label": "6.61",
+"text": "6.61 The list of non-allowable disbursements under Controlled Work at Paragraph 4.28 applies to Licensed Work cases, save in relation to court fees. The maximum rates for experts’ travel time and costs set out in Remuneration Regulations also apply to Licensed Work cases.\n6.62 Any Assessment undertaken by us or by the Assessor on a subsequent appeal, will be subject to any costs or other limitations imposed by us\nand costs will only be allowed at the appropriate rates as set out in the Remuneration Regulations."
+},
+{
+"n": 194,
+"page": 77,
+"label": "6.63",
+"text": "6.63 For Licensed Work even if the court undertakes the Assessment, we are only bound to pay costs in accordance with Paragraph 6.62.\nMay 2025\n6.64 On any Assessment of your costs, Counsel’s fees shall not be reduced by virtue of the Costs Limit in the determination unless Counsel’s fees alone exceed the final limitation on the Certificate, in which case Counsel’s fees are paid up to that limitation and no further payment is made except in relation to any costs of detailed Assessment proceedings. You will then be responsible for the balance of Counsel’s\nfees, unless you had, at all material times, notified Counsel of the relevant Costs Limit."
+},
+{
+"n": 195,
+"page": 78,
+"label": "6.65",
+"text": "6.65 We may, however, impose a separate Costs Limit in respect of Counsels’ and experts’ fees.\nReview of Decisions Under Regulation 5A(1)(b) of the Remuneration Regulations\n6.66 You and/or Counsel must not submit a final claim for Assessment to the\ncourt or to us until you have lodged any application you and/or Counsel are intending to make under Regulation 5A(1)(b) of the Remuneration Regulations (payment for civil legal services to make an application for judicial review where the court has neither refused nor given permission to bring judicial review proceedings) and received a final decision on that matter from us."
+},
+{
+"n": 196,
+"page": 78,
+"label": "6.67",
+"text": "6.67 If you or Counsel are dissatisfied with our decision not to exercise\ndiscretion pursuant to Regulation 5A(1)(b) of the Remuneration Regulations you may seek an internal review of that decision\n6.68 The request for internal review must be made in writing (setting out full reasons) within 28 days of notification of the decision. We will only extend the 28-day time limit where you have requested an extension for good reason within 21 days. Any extension of the time limit will be for a maximum of a further 14 days."
+},
+{
+"n": 197,
+"page": 78,
+"label": "6.69",
+"text": "6.69 Failure to comply with any of the requirements set out in Paragraph 6.68 means that you accept our decision and lose your right to an internal review.\n6.70 For the avoidance of doubt there is no right of appeal to an Independent Costs Assessor or an Independent Funding Adjudicator where we have decided not to exercise discretion pursuant to Regulation 5A(1)(b) of\nthe Remuneration Regulations. Appeals\n6.71 If you or Counsel are dissatisfied with any decision of ours as to the Assessment of the costs of Contract Work, you may appeal to an Independent Costs Assessor (“the Assessor”). For the avoidance of doubt, subsequent references in this rule in Paragraph 6.71 and its\nMay 2025\nrelated Contract Guide shall include “Assessors” in cases where an appeal is dealt with by a panel of three Assessors rather than a single Assessor alone."
+},
+{
+"n": 198,
+"page": 79,
+"label": "6.72",
+"text": "6.72 The appeal must be made in writing (setting out full reasons) within 28 days of notification of the Assessment decision, and must be\naccompanied by the file. We will only extend the 28-day time limit where you have requested an extension for good reason within 21 days. Any extension of the time limit will be for a maximum of a further 14 days.\n6.73 Failure to comply with any of the requirements set out in Paragraph 6.72 means that you accept our decision and lose your right to dispute it."
+},
+{
+"n": 199,
+"page": 79,
+"label": "6.74",
+"text": "6.74 Where an appeal is to proceed, we also have the right to make written representations (in addition to those contained in the original Assessment) to the Assessor. If we do so, these will be sent to you not less than 21 days before the appeal papers are sent to the Assessor. If you receive such further representations from us then you have the right, within 14 days, to provide a written response to them.\n6.75 The appeal shall be dealt with by the Assessor on the papers only. There is no general right for either party to attend or to be represented on the appeal. However, if either party considers that there are exceptional circumstances which mean that concerns or issues cannot be addressed in writing, they may make a written request (setting out full reasons) for an oral hearing, to the Assessor. Such an application must be made at the same time as:\n(a) in your case, you submit your written appeal; and\n(b) in our case, at the same time as we make any written reply (or, where no written reply is made, during the period allowed for making such reply).\nEither party may challenge such an application for an oral hearing to the Assessor within 7 days of the application being made."
+},
+{
+"n": 200,
+"page": 79,
+"label": "6.76",
+"text": "6.76 The Assessor will consider the request and notify both parties of his or her decision.\n6.77 If:\n(a) neither party has made a request for an oral hearing but the Assessor believes that his or her review of some or all of the issues under the appeal cannot be concluded properly without hearing oral submissions; or\nMay 2025\n(b) having considered a party’s request for an oral hearing, he or she is of the opinion that the request should be granted,\nhe or she will notify the parties of this. If either party chooses to attend at an oral hearing, having been given permission from the Assessor, the other party will also have a right of attendance and representation at the appeal and shall confirm whether or not they intend to exercise that right."
+},
+{
+"n": 201,
+"page": 80,
+"label": "6.78",
+"text": "6.78 In any case, whether or not a party has made a request for an oral hearing, if the Assessor is of the opinion that an appeal is of such complexity and / or value that it should not be considered by a single Assessor alone he or she may, in his or her sole discretion, refer the appeal to a panel of three Assessors either to deal with on the papers only or by way of an oral hearing. If the Assessor is of the opinion that\nthe appeal should be dealt with by way of an oral hearing, the provisions set out in the preceding Paragraph apply save that a panel of three Assessors shall deal with the appeal rather than a single Assessor alone."
+},
+{
+"n": 202,
+"page": 80,
+"label": "6.79",
+"text": "6.79 The Assessor may give procedural directions as to the determination of the appeal whether the appeal is to be dealt with on the papers only or an oral hearing basis.\n6.80 On appeal, the Assessor shall review the Assessment whether by\nconfirming, increasing or decreasing the amount Assessed. In a Controlled Work Assessment, the Assessor may apply his or her findings generally across files outside the sample before him or her under the terms of Paragraph 4.47. However, no such decision shall apply to any completed Assessments that you have not appealed within the time limit."
+},
+{
+"n": 203,
+"page": 80,
+"label": "6.81",
+"text": "6.81 Where in dealing with an appeal on the papers only the Assessor\nidentifies new issues the Assessor will, as he or she considers appropriate in the circumstances, either:\n(a) adjourn the appeal and seek representations from the parties before making his or her final decision; or\n(b) refer the matter back to us for a new decision.\nFinal Payments to Counsel and Experts\n6.82 Where you instruct Counsel in relation to Licensed Work, other than\nwork covered by the Family Advocacy Scheme (see Section 7, Part D) or Remuneration Regulations and subject to Category Specific Rules, you are responsible for claiming Counsel’s fees as a disbursement, which will be subject to Assessment by us or by the court under this Specification. However, we will pay Counsel directly, save where any\nMay 2025\nCategory Specific Rules or individual case contract specifies otherwise and subject to any overall Costs Limit on the Certificate or Counsel specific limitation."
+},
+{
+"n": 204,
+"page": 81,
+"label": "6.83",
+"text": "6.83 We may, however, introduce or pilot a requirement for:\n(a) Counsel and/or experts to claim their fees directly from us and to provide that no final payments shall be made to you, Counsel or\nexperts until all claims have been received; or\n(b) specific experts to be instructed by you pursuant to changes in legislation or the justice system.\nExceptional Case\n6.84 You are authorised, under this Contract, to be paid in accordance with the Remuneration Regulations for any Exceptional Case that you undertake under this Section 6.\nMay 2025"
+}
+]
+}

@@ -1,0 +1,67 @@
+{
+  "rules": [
+    {
+      "rule": "unit-of-time",
+      "kind": "fixed",
+      "says": "Time is recorded in units of six minutes of the time spent.",
+      "cited": [{"document": "cag", "paragraph": "1.18", "words": "generally recorded in units of 6 minutes per time spent, payable according to the appropriate hourly rate"}]
+    },
+    {
+      "rule": "rounding",
+      "kind": "not-stated",
+      "says": "No text held says which way a part of a unit is rounded, and none lets a firm choose. It is a question for a costs lawyer, not a setting.",
+      "cited": [{"document": "scc-specification", "paragraph": "definitions", "words": "payment on the basis of time reasonably spent on a case"}]
+    },
+    {
+      "rule": "london-or-not",
+      "kind": "fact-of-the-firm",
+      "says": "Whether the London or the non-London rate is paid follows from where the firm's office is. It is not a choice.",
+      "cited": [{"document": "handbook", "paragraph": "8.2", "words": "The rate or fixed fee payable is based on the location of the provider"}]
+    },
+    {
+      "rule": "vat",
+      "kind": "fact-of-the-firm",
+      "says": "A firm registered for VAT adds VAT to its bill. It is not a choice.",
+      "cited": [{"document": "cag", "paragraph": "4.3", "words": "When a VAT registered provider is preparing a bill to his or her client, VAT must usually be added"}]
+    },
+    {
+      "rule": "advocacy-under-the-scheme",
+      "kind": "fixed",
+      "says": "Advocacy at a court hearing is paid by the Family Advocacy Scheme's fees. Work inside the scheme is not claimed at an hourly rate.",
+      "cited": [
+        {"document": "scc-family", "paragraph": "7.103", "words": "nor may any work within the scope of the FAS be claimed at Hourly Rates"},
+        {"document": "scc-family", "paragraph": "7.104", "words": "advocacy at court hearings"}
+      ]
+    },
+    {
+      "rule": "attending-with-counsel",
+      "kind": "fixed",
+      "says": "A solicitor at a hearing where counsel represents the client is paid the rate for attendance at court or conference with counsel.",
+      "cited": [{"document": "handbook", "paragraph": "8.2", "words": "Where the solicitor is attending a hearing where counsel is representing the client the applicable rate will be the lower"}]
+    },
+    {
+      "rule": "length-of-a-hearing",
+      "kind": "fixed",
+      "says": "A hearing is measured from the time it is listed to start, or an earlier time the court directs the advocate to attend.",
+      "cited": [{"document": "scc-family", "paragraph": "7.131", "words": "the length of hearing is measured from the time that the hearing is listed at court to start"}]
+    },
+    {
+      "rule": "enhancement",
+      "kind": "the-firm-may-choose",
+      "says": "The firm decides whether to claim an enhancement on a case and at what level.",
+      "cited": [{"document": "cag", "paragraph": "12.1", "words": "It is for the provider to claim enhancement where he or she considers that it is justified and to indicate the level of enhancement sought"}]
+    },
+    {
+      "rule": "a-long-call",
+      "kind": "the-firm-may-choose",
+      "says": "A call of six minutes or more may be claimed as timed attendance in place of a routine call, not as both.",
+      "cited": [{"document": "cag", "paragraph": "2.25", "words": "any call of six minutes or more in length may be claimed as a timed attendance, but not also as a telephone call"}]
+    },
+    {
+      "rule": "a-hearing-in-two-categories",
+      "kind": "the-firm-may-choose",
+      "says": "Where one hearing covers significant work in two or more categories of case, the firm chooses which category it is claimed under.",
+      "cited": [{"document": "scc-family", "paragraph": "7.126", "words": "you may choose which category to claim the hearing under"}]
+    }
+  ]
+}

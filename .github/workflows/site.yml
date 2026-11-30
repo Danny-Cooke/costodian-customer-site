@@ -49,6 +49,8 @@ env:
   TEST_AUTH_CLIENT_ID: test-client
   TEST_AUTH_ENDPOINT: https://auth.test/
   API_PACKAGE_DIR: build/api
+  # The release of the rules every customer's portal works to, as laid out by tools/rules.py.
+  RULES_DIR: build/rules
   STATIC_PREFIX: static
   HTML_CACHE_CONTROL: "no-cache"
   STATIC_CACHE_CONTROL: "public, max-age=300"
@@ -250,6 +252,7 @@ jobs:
           {
             echo "region=$(terraform output -raw aws_region)"
             echo "bucket=$(terraform output -raw bucket_name)"
+            echo "rules_bucket=$(terraform output -raw rules_bucket_name)"
             echo "distribution=$(terraform output -raw distribution_id)"
             echo "url=$(terraform output -raw site_url)"
             echo "client_id=$(terraform output -raw user_pool_client_id)"
@@ -290,6 +293,13 @@ jobs:
           [ -n "$PREVIEW_ENABLED" ] && overrides+=(--set "preview.enabled=$PREVIEW_ENABLED")
           python tools/build.py --out "$DIST_DIR" "${overrides[@]}"
 
+      # Checked before it is laid out: a rule or a rate that cannot be found in
+      # the text it cites stops the deploy here, before anything is published.
+      - name: Lay out the release of the rules
+        id: rules
+        working-directory: ${{ github.workspace }}
+        run: python tools/rules.py --out "$RULES_DIR" >> "$GITHUB_OUTPUT"
+
       # From here on the job is the publish role: it can write the site's files
       # and clear the cache, and nothing else. It cannot read the Terraform
       # state, which is why the outputs were read above.
@@ -310,6 +320,22 @@ jobs:
             --delete --cache-control "$STATIC_CACHE_CONTROL"
           aws s3 sync "$DIST_DIR" "s3://$BUCKET" \
             --delete --exclude "$STATIC_PREFIX/*" --cache-control "$HTML_CACHE_CONTROL"
+
+      # The release first and the pointer last, so that a portal is never
+      # pointed at a release that is not all there. Nothing is deleted: the
+      # earlier releases stay, and so does every earlier value of the pointer.
+      - name: Publish the rules
+        env:
+          BUCKET: ${{ steps.stack.outputs.rules_bucket }}
+          RELEASE: ${{ steps.rules.outputs.release }}
+          RELEASES: ${{ steps.rules.outputs.releases_prefix }}
+          POINTERS: ${{ steps.rules.outputs.pointers_prefix }}
+        run: |
+          aws s3 cp --recursive "$RULES_DIR/$RELEASES$RELEASE" "s3://$BUCKET/$RELEASES$RELEASE" \
+            --content-type application/json
+          aws s3 cp --recursive "$RULES_DIR/$POINTERS" "s3://$BUCKET/$POINTERS" \
+            --content-type application/json --cache-control "$HTML_CACHE_CONTROL"
+          echo "Published the rules, release $RELEASE."
 
       - name: Clear the CloudFront cache
         env:

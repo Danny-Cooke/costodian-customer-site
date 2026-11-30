@@ -420,3 +420,19 @@ authorizer_identity_sources = ["$request.header.Authorization"]
 # Above the function timeout, so a slow function times out as itself. An HTTP
 # API allows at most 30,000.
 integration_timeout_ms = 25000
+
+# ------------------------------------------------------------------ rules
+
+# The Workloads organisational unit and every account under it; the customers'
+# own unit (Workloads/Costodian) is inside it. An account is a reader by being
+# there, not by being listed. The Workloads path was read from the organisation
+# on 29 November 2026; the customers' unit's own path has not been, so the
+# wider one is used until it has. What is read is public documents.
+rules_reader_org_paths = ["o-2ksuax6uuj/r-qf08/ou-qf08-xncfpg07/*"]
+
+# One object at a time, by its name. No listing: a portal is told the name of
+# the pointer and finds everything else from it.
+rules_reader_actions = ["s3:GetObject"]
+
+# S3's own keys. The content is public and is read from other accounts.
+rules_encryption_algorithm = "AES256"
