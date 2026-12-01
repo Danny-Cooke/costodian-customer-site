@@ -62,7 +62,7 @@ publish_service = "publish"
 service_roles = {
   # ------------------------------------------------------------------ storage
   storage = {
-    description = "Creates and configures the site bucket, the bucket received mail is kept in and the bucket the rules are published to, and empties them when the site is destroyed. It cannot read a file in either."
+    description = "Creates and configures the site bucket, the bucket received mail is kept in and the bucket the rules are published to and the repositories container images are kept in, and empties them when the site is destroyed. It cannot read a file or fetch an image."
     statements = {
       web_bucket = {
         resources = ["web_bucket", "mail_bucket", "rules_bucket"]
@@ -113,6 +113,31 @@ service_roles = {
         write_actions = [
           "s3:DeleteObject",
           "s3:DeleteObjectVersion",
+        ]
+      }
+      # The repositories the container images are kept in: made, configured
+      # and told who may pull. It cannot push an image or fetch one; removing
+      # images is only to empty a repository on a destroy.
+      images_repositories = {
+        resources = ["images_repositories"]
+        read_actions = [
+          "ecr:DescribeRepositories",
+          "ecr:GetLifecyclePolicy",
+          "ecr:GetRepositoryPolicy",
+          "ecr:ListTagsForResource",
+        ]
+        write_actions = [
+          "ecr:BatchDeleteImage",
+          "ecr:CreateRepository",
+          "ecr:DeleteLifecyclePolicy",
+          "ecr:DeleteRepository",
+          "ecr:DeleteRepositoryPolicy",
+          "ecr:PutImageScanningConfiguration",
+          "ecr:PutImageTagMutability",
+          "ecr:PutLifecyclePolicy",
+          "ecr:SetRepositoryPolicy",
+          "ecr:TagResource",
+          "ecr:UntagResource",
         ]
       }
     }
@@ -767,7 +792,7 @@ service_roles = {
 
   # ------------------------------------------------------------------ publish
   publish = {
-    description = "Puts the built site in the bucket and clears the cache, and publishes a release of the rules. Assumed by the workflow's publish step, never by Terraform."
+    description = "Puts the built site in the bucket and clears the cache, publishes a release of the rules, and pushes a container image. Assumed by the workflow's publish step, never by Terraform."
     statements = {
       web_bucket = {
         resources     = ["web_bucket"]
@@ -795,6 +820,29 @@ service_roles = {
         resources     = ["cloudfront_distributions"]
         read_actions  = ["cloudfront:GetInvalidation"]
         write_actions = ["cloudfront:CreateInvalidation"]
+      }
+      # An image is pushed, its scan read, and the approved tag moved to it.
+      images_repositories = {
+        resources = ["images_repositories"]
+        read_actions = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:BatchGetImage",
+          "ecr:DescribeImageScanFindings",
+          "ecr:DescribeImages",
+          "ecr:GetDownloadUrlForLayer",
+        ]
+        write_actions = [
+          "ecr:CompleteLayerUpload",
+          "ecr:InitiateLayerUpload",
+          "ecr:PutImage",
+          "ecr:UploadLayerPart",
+        ]
+      }
+      # Signing in to the registry is not an action on any one repository.
+      registry_sign_in = {
+        resources     = ["unscopable"]
+        read_actions  = ["ecr:GetAuthorizationToken"]
+        write_actions = []
       }
     }
   }

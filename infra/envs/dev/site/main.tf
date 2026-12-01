@@ -90,6 +90,29 @@ module "rules" {
   force_destroy        = var.web_bucket_force_destroy
 }
 
+# The container images every customer's portal runs, built by the pipeline and
+# run from here by the customers' accounts.
+module "images" {
+  source = "../../../modules/images"
+
+  providers = {
+    aws.storage = aws.storage
+  }
+
+  platform  = local.platform
+  component = var.components.images
+  images    = values(var.images)
+
+  puller_org_paths       = var.image_puller_org_paths
+  puller_actions         = var.image_puller_actions
+  service_puller_actions = var.image_service_puller_actions
+  puller_service         = var.image_puller_service
+  tag_mutability         = var.image_tag_mutability
+  scan_on_push           = var.image_scan_on_push
+  images_kept            = var.images_kept
+  force_delete           = var.web_bucket_force_destroy
+}
+
 module "account" {
   source = "../../../modules/account"
 

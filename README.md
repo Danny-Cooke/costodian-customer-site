@@ -389,6 +389,22 @@ A missing permission shows up as a failed deploy naming the action. Add it to
 - The shared variable and local declarations are repeated in the two stacks under
   `infra/envs/dev/`; Terraform has no way to share them between root modules.
 
+## The converter image
+
+Some files a firm uploads cannot be read as they are: OpenDocument files, Word and Excel
+files from before 2007, presentations, and photos taken on an iPhone. The converter
+(`images/converter`) turns each into a file the portal reads. It is one container
+image, built here and kept in a repository in this account (`infra/modules/images`).
+Every customer's account runs it from that repository; none holds a copy.
+
+A merge to `main` builds the image when `images/converter` has changed, and a weekly
+run builds it again whatever has changed. The registry scans each image when it is
+pushed. Only an image whose scan reports no critical finding is given the approved tag,
+and a customer's account runs the image that tag is on.
+
+Not yet done: a scan in the workflow before the image is pushed, and running the
+converter in a network with no way out.
+
 ## The rules every customer's portal works to
 
 `rules/` holds what is the same for every customer: the official texts the portal's

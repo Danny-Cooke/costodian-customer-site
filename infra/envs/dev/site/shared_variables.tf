@@ -34,6 +34,7 @@ variable "components" {
     customer = string
     mail     = string
     rules    = string
+    images   = string
   })
 }
 
@@ -87,4 +88,16 @@ variable "rules_layout" {
     pointers_prefix = string
     manifest        = string
   })
+}
+
+variable "images" {
+  description = "The container images built here and run in every customer's account, by what each is for."
+  type = object({
+    converter = string
+  })
+}
+
+variable "image_approved_tag" {
+  description = "The tag that names the image which passed its scans. A customer's account runs the image this tag is on."
+  type        = string
 }
