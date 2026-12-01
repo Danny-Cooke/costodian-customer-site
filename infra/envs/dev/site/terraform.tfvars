@@ -451,7 +451,9 @@ image_puller_org_paths = ["o-2ksuax6uuj/*/ou-qf08-f56xyh2u/*"]
 
 # A role in a customer's account fetches an image and looks up which image the
 # approved tag is on. It cannot push, and cannot list other repositories.
-image_puller_actions = ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:DescribeImages", "ecr:GetDownloadUrlForLayer"]
+# Terraform, when it builds a customer's portal, also looks the repository
+# itself up before the image; without that it was refused (1 December 2026).
+image_puller_actions = ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:DescribeImages", "ecr:DescribeRepositories", "ecr:GetDownloadUrlForLayer"]
 
 # Lambda fetches the image to run it.
 image_service_puller_actions = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
