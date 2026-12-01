@@ -61,6 +61,11 @@ env:
   CONVERTER_DIR: images/converter
   CONVERTER_SOURCE_TAG_PREFIX: src-
   CONVERTER_MAX_CRITICAL: "0"
+  # Critical findings accepted by name, space separated, each with its reason:
+  #   CVE-2026-52490  in libtiff's tiffcrop command (tools/tiffcrop.c), reported
+  #                   against the TIFF library the image holds. Nothing in the
+  #                   image runs tiffcrop. Risk accepted by Dan, 1 December 2026.
+  CONVERTER_ACCEPTED_FINDINGS: "CVE-2026-52490"
   CONVERTER_SCAN_CHECKS: "60"
   CONVERTER_SCAN_WAIT_SECONDS: "10"
   STATIC_PREFIX: static
@@ -385,10 +390,12 @@ jobs:
             fi
             sleep "$CONVERTER_SCAN_WAIT_SECONDS"
           done
+          # Critical findings, less the ones accepted by name below with the reason for each.
           critical=$(aws ecr describe-image-scan-findings --repository-name "$name" --image-id imageTag="$built" \
-            --query "imageScanFindings.findingSeverityCounts.CRITICAL" --output text)
-          if [ "$critical" != "None" ] && [ "$critical" -gt "$CONVERTER_MAX_CRITICAL" ]; then
-            echo "::error::The scan of $built found $critical critical findings. It is published and not approved: customers stay on the image they have."
+            --query "imageScanFindings.findings[?severity=='CRITICAL'].name" --output text | tr '\t' '\n' \
+            | grep -v -x -F -f <(tr ' ' '\n' <<< "$CONVERTER_ACCEPTED_FINDINGS") | grep -c . || true)
+          if [ "$critical" -gt "$CONVERTER_MAX_CRITICAL" ]; then
+            echo "::error::The scan of $built found $critical critical findings that are not accepted. It is published and not approved: customers stay on the image they have."
             exit 1
           fi
           digest=$(aws ecr describe-images --repository-name "$name" --image-ids imageTag="$built" --query "imageDetails[0].imageDigest" --output text)
