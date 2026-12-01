@@ -442,3 +442,26 @@ rules_reader_actions = ["s3:GetObject", "s3:GetObjectVersion", "s3:GetObjectTagg
 
 # S3's own keys. The content is public and is read from other accounts.
 rules_encryption_algorithm = "AES256"
+
+# ----------------------------------------------------------------- images
+
+# The customers' organisational unit and every account under it, as for the
+# rules: an account may run an image by being there, not by being listed.
+image_puller_org_paths = ["o-2ksuax6uuj/*/ou-qf08-f56xyh2u/*"]
+
+# A role in a customer's account fetches an image and looks up which image the
+# approved tag is on. It cannot push, and cannot list other repositories.
+image_puller_actions = ["ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:DescribeImages", "ecr:GetDownloadUrlForLayer"]
+
+# Lambda fetches the image to run it.
+image_service_puller_actions = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
+image_puller_service         = "lambda.amazonaws.com"
+
+# The approved tag is moved to each new image that passes its scans.
+image_tag_mutability = "MUTABLE"
+
+# ECR's basic scan, on every push.
+image_scan_on_push = true
+
+# Enough that a customer's function still on an older image can start.
+images_kept = 10

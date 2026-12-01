@@ -26,6 +26,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Once a week the converter image is built again, so that it carries the
+  # week's fixes to what it is built on. Everything else is unchanged by it.
+  schedule:
+    - cron: "23 4 * * 1"
 
 permissions:
   contents: read
@@ -51,6 +55,12 @@ env:
   API_PACKAGE_DIR: build/api
   # The release of the rules every customer's portal works to, as laid out by tools/rules.py.
   RULES_DIR: build/rules
+  # The converter image: where it is built from, how an image is tagged for
+  # the source it was built from, and how many critical findings the
+  # registry's scan may report before the image is refused approval.
+  CONVERTER_DIR: images/converter
+  CONVERTER_SOURCE_TAG_PREFIX: src-
+  CONVERTER_MAX_CRITICAL: "0"
   STATIC_PREFIX: static
   HTML_CACHE_CONTROL: "no-cache"
   STATIC_CACHE_CONTROL: "public, max-age=300"
@@ -253,6 +263,8 @@ jobs:
             echo "region=$(terraform output -raw aws_region)"
             echo "bucket=$(terraform output -raw bucket_name)"
             echo "rules_bucket=$(terraform output -raw rules_bucket_name)"
+            echo "converter_repository=$(terraform output -raw converter_repository_url)"
+            echo "approved_tag=$(terraform output -raw image_approved_tag)"
             echo "distribution=$(terraform output -raw distribution_id)"
             echo "url=$(terraform output -raw site_url)"
             echo "client_id=$(terraform output -raw user_pool_client_id)"
@@ -336,6 +348,46 @@ jobs:
           aws s3 cp --recursive "$RULES_DIR/$POINTERS" "s3://$BUCKET/$POINTERS" \
             --content-type application/json --cache-control "$HTML_CACHE_CONTROL"
           echo "Published the rules, release $RELEASE."
+
+      # The converter image, built once here and run from here by every
+      # customer's account. It is built when what it is made from has changed,
+      # and weekly. The approved tag is moved to it only after the registry's
+      # scan has finished and found nothing critical: a customer's account
+      # follows that tag, and never runs an image that has not passed.
+      - name: Build and publish the converter image
+        env:
+          REPOSITORY: ${{ steps.stack.outputs.converter_repository }}
+          APPROVED: ${{ steps.stack.outputs.approved_tag }}
+          EVENT: ${{ github.event_name }}
+        working-directory: ${{ github.workspace }}
+        run: |
+          name="${REPOSITORY#*/}"
+          built="$CONVERTER_SOURCE_TAG_PREFIX$(git ls-files -s "$CONVERTER_DIR" | git hash-object --stdin | cut -c1-16)"
+          if [ "$EVENT" != "schedule" ] && aws ecr describe-images --repository-name "$name" --image-ids imageTag="$built" >/dev/null 2>&1; then
+            echo "The converter image for this source is already published as $built."
+          else
+            if [ "$EVENT" = "schedule" ]; then built="$built-$(date -u +%Y%m%d)"; fi
+            aws ecr get-login-password | docker login --username AWS --password-stdin "${REPOSITORY%%/*}"
+            # One plain image manifest: Lambda does not run an image index.
+            docker build --pull --provenance=false --tag "$REPOSITORY:$built" "$CONVERTER_DIR"
+            docker push "$REPOSITORY:$built"
+          fi
+          aws ecr wait image-scan-complete --repository-name "$name" --image-id imageTag="$built"
+          critical=$(aws ecr describe-image-scan-findings --repository-name "$name" --image-id imageTag="$built" \
+            --query "imageScanFindings.findingSeverityCounts.CRITICAL" --output text)
+          if [ "$critical" != "None" ] && [ "$critical" -gt "$CONVERTER_MAX_CRITICAL" ]; then
+            echo "::error::The scan of $built found $critical critical findings. It is published and not approved: customers stay on the image they have."
+            exit 1
+          fi
+          digest=$(aws ecr describe-images --repository-name "$name" --image-ids imageTag="$built" --query "imageDetails[0].imageDigest" --output text)
+          approved=$(aws ecr describe-images --repository-name "$name" --image-ids imageTag="$APPROVED" --query "imageDetails[0].imageDigest" --output text 2>/dev/null || true)
+          if [ "$digest" = "$approved" ]; then
+            echo "Already approved: $digest."
+          else
+            manifest=$(aws ecr batch-get-image --repository-name "$name" --image-ids imageDigest="$digest" --query "images[0].imageManifest" --output text)
+            aws ecr put-image --repository-name "$name" --image-tag "$APPROVED" --image-manifest "$manifest" >/dev/null
+            echo "Approved the converter image $built, $digest."
+          fi
 
       - name: Clear the CloudFront cache
         env:

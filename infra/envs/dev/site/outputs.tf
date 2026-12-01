@@ -107,3 +107,13 @@ output "rules_bucket_name" {
   description = "The bucket the rules are published to. The workflow's publish step and every customer's portal are told this name."
   value       = module.rules.bucket_name
 }
+
+output "converter_repository_url" {
+  description = "Where the converter image is pushed, and where every customer's account runs it from."
+  value       = module.images.repository_urls[var.images.converter]
+}
+
+output "image_approved_tag" {
+  description = "The tag the workflow moves to an image once it has passed its scans."
+  value       = var.image_approved_tag
+}

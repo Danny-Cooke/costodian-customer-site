@@ -457,3 +457,40 @@ variable "rules_encryption_algorithm" {
   description = "How S3 encrypts the rules bucket."
   type        = string
 }
+
+# ----------------------------------------------------------------- images
+
+variable "image_puller_org_paths" {
+  description = "The organisation paths whose accounts may run the images: the customers' organisational unit and everything under it."
+  type        = list(string)
+}
+
+variable "image_puller_actions" {
+  description = "What a role in a customer's account may do with an image."
+  type        = list(string)
+}
+
+variable "image_service_puller_actions" {
+  description = "What Lambda may do with an image on behalf of a customer's account."
+  type        = list(string)
+}
+
+variable "image_puller_service" {
+  description = "The service that fetches an image to run it."
+  type        = string
+}
+
+variable "image_tag_mutability" {
+  description = "Whether a tag may be moved from one image to another."
+  type        = string
+}
+
+variable "image_scan_on_push" {
+  description = "Whether each image is scanned for known vulnerabilities when it is pushed."
+  type        = bool
+}
+
+variable "images_kept" {
+  description = "How many images a repository keeps before the oldest are removed."
+  type        = number
+}
