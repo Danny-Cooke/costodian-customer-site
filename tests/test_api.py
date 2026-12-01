@@ -771,10 +771,12 @@ def test_a_firm_that_asks_to_be_upgraded_automatically_runs_each_new_version(fir
     status, body = answer(firm.write(event({"values": values}, section="company")))
     assert status == 200, body
     assert body["company"]["values"]["product_version"] == "v1.1", "it is on the newest from the moment it asks"
+    assert firm.labels.label("0001")["auto_upgrade"] is True, "the customer's label says it asked"
     firm.catalogue(tag_made("v1.2"))
     assert view(firm)["company"]["values"]["product_version"] == "v1.2"
     # A firm that has not asked stays where it is.
     assert choose(firm, "v1.2")[0] == 200
+    assert firm.labels.label("0001")["auto_upgrade"] is None, "and its label no longer says it asked"
     firm.catalogue(tag_made("v1.3"))
     assert view(firm)["company"]["values"]["product_version"] == "v1.2"
 

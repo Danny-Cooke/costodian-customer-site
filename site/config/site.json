@@ -336,7 +336,8 @@
     "company_number_field": "company_number"
   },
   "customer_label_answers": {
-    "version": "product_version"
+    "version": "product_version",
+    "auto_upgrade": "auto_upgrade"
   },
   "uid": {
     "digits": 6,
