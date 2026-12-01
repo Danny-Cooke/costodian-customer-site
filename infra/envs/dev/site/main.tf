@@ -113,6 +113,31 @@ module "images" {
   force_delete           = var.web_bucket_force_destroy
 }
 
+# What firms ask of the people who run the product, and what they are
+# answered: written by each customer's account under its own number, read and
+# answered by the support function.
+module "support" {
+  source = "../../../modules/support"
+
+  providers = {
+    aws.storage = aws.storage
+    aws.keys    = aws.keys
+  }
+
+  platform  = local.platform
+  component = var.components.support
+
+  customer_org_paths       = var.support_customer_org_paths
+  layout                   = var.support_layout
+  customer_request_actions = var.support_customer_request_actions
+  customer_reply_actions   = var.support_customer_reply_actions
+  customer_list_actions    = var.support_bucket_actions
+  encryption_algorithm     = var.support_encryption_algorithm
+  key_admin_actions        = var.key_admin_actions
+  key_use_actions          = var.support_key_actions
+  force_destroy            = var.web_bucket_force_destroy
+}
+
 module "account" {
   source = "../../../modules/account"
 
@@ -200,6 +225,21 @@ module "account" {
   invite_message_template          = var.invite_message_template
   verification_message_template    = var.verification_message_template
   required_message_placeholders    = var.required_message_placeholders
+
+  # The people who run the product, and where what firms ask them is kept.
+  operators_group = var.operators_group
+  groups_claim    = var.groups_claim
+  operator_email  = var.operator_email
+  support = {
+    bucket_name     = module.support.bucket_name
+    bucket_arn      = module.support.bucket_arn
+    key_arn         = module.support.key_arn
+    requests_prefix = var.support_layout.requests_prefix
+    replies_prefix  = var.support_layout.replies_prefix
+  }
+  support_bucket_actions = var.support_bucket_actions
+  support_write_actions  = var.support_write_actions
+  support_key_actions    = var.support_key_actions
 
   functions              = var.functions
   package_dir            = var.package_dir

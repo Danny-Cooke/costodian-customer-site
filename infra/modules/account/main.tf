@@ -514,6 +514,53 @@ data "aws_iam_policy_document" "function" {
     }
   }
 
+  # Requests for help and the replies to them: listing on the bucket, reading
+  # a request or a reply, writing a reply and nothing else, and the bucket's
+  # key. All four are left out for a function with no support actions.
+  dynamic "statement" {
+    for_each = length(local.function_support_bucket_actions[each.key]) > 0 ? [local.function_support_bucket_actions[each.key]] : []
+
+    content {
+      sid       = "ListRequestsForHelp"
+      effect    = "Allow"
+      actions   = statement.value
+      resources = [var.support.bucket_arn]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(local.function_support_read_actions[each.key]) > 0 ? [local.function_support_read_actions[each.key]] : []
+
+    content {
+      sid       = "ReadRequestsForHelpAndTheReplies"
+      effect    = "Allow"
+      actions   = statement.value
+      resources = [local.support_requests_arn, local.support_replies_arn]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(local.function_support_write_actions[each.key]) > 0 ? [local.function_support_write_actions[each.key]] : []
+
+    content {
+      sid       = "WriteAReplyAndNothingElse"
+      effect    = "Allow"
+      actions   = statement.value
+      resources = [local.support_replies_arn]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(each.value.support_actions) > 0 ? [var.support_key_actions] : []
+
+    content {
+      sid       = "UseTheKeyRequestsForHelpAreEncryptedWith"
+      effect    = "Allow"
+      actions   = statement.value
+      resources = [var.support.key_arn]
+    }
+  }
+
   # The one table every firm shared, and the key it is encrypted with. Only the
   # function that moves a firm out of it holds these, and both statements go
   # when that table does.
@@ -584,7 +631,9 @@ resource "aws_lambda_function" "this" {
   # Every function is given the pool's id now, because every request reads the
   # customer number the pool holds; what a function may do with the pool is its
   # role's business, and a function with no pool actions can do nothing with it.
-  # The registry is named only to the function that issues UIDs.
+  # The registry is named only to the function that issues UIDs, and the
+  # support bucket only to the function that answers requests for help. Every
+  # function is told the operators group, because an operator is given no firm.
   environment {
     variables = merge(
       {
@@ -601,8 +650,11 @@ resource "aws_lambda_function" "this" {
         USER_POOL_ID                 = aws_cognito_user_pool.this.id
         VERSIONS_PARAMETER           = aws_ssm_parameter.versions.name
         VERSION_TAG_PATTERN          = var.version_tag_pattern
+        OPERATORS_GROUP              = aws_cognito_user_group.operators.name
+        GROUPS_CLAIM                 = var.groups_claim
       },
       length(each.value.registry_actions) > 0 ? { REGISTRY_TABLE_NAME = aws_dynamodb_table.this.name } : {},
+      length(each.value.support_actions) > 0 ? local.support_environment : {},
     )
   }
 

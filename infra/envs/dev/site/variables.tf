@@ -494,3 +494,55 @@ variable "images_kept" {
   description = "How many images a repository keeps before the oldest are removed."
   type        = number
 }
+
+# ---------------------------------------------------------------- support
+
+variable "operator_email" {
+  description = "The address the operator signs in with. Given by the pipeline from a repository secret, so it is never in the repository or a log; empty puts nobody in the operators group."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
+variable "support_customer_org_paths" {
+  description = "The organisation paths whose accounts may write requests for help and read the replies: the customers' organisational unit and everything under it."
+  type        = list(string)
+}
+
+variable "support_layout" {
+  description = "The two folders of the support bucket: what firms ask, and what they are answered. Each customer's portal is told the same two."
+  type = object({
+    requests_prefix = string
+    replies_prefix  = string
+  })
+}
+
+variable "support_customer_request_actions" {
+  description = "What a customer's account may do with a request of its own."
+  type        = list(string)
+}
+
+variable "support_customer_reply_actions" {
+  description = "What a customer's account may do with a reply to it."
+  type        = list(string)
+}
+
+variable "support_bucket_actions" {
+  description = "The calls made on the support bucket itself, not on a request or a reply in it: a customer's account makes them within its own folder of replies, the support function across the bucket."
+  type        = list(string)
+}
+
+variable "support_write_actions" {
+  description = "The calls that write to the support bucket. The support function may make them on a reply only."
+  type        = list(string)
+}
+
+variable "support_key_actions" {
+  description = "What may be done with the support bucket's key, and only through S3."
+  type        = list(string)
+}
+
+variable "support_encryption_algorithm" {
+  description = "How S3 encrypts the support bucket: with the key made for it."
+  type        = string
+}

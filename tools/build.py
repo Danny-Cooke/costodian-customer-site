@@ -34,6 +34,8 @@ DEFAULT_PLATFORM_FILE = ROOT / "infra" / "envs" / "dev" / "platform.tfvars.json"
 PRODUCT_NAME_KEY = "product_name"
 INITIAL_VERSIONS_KEY = "initial_versions"
 SITE_DOMAIN_KEY = "site_domain"
+OPERATORS_GROUP_KEY = "operators_group"
+GROUPS_CLAIM_KEY = "groups_claim"
 # What a kind of account may leave out of its definition in forms.json.
 TYPE_DEFAULTS: dict[str, Any] = {
     "intro": "",
@@ -320,6 +322,15 @@ def page_data(page: dict[str, Any], site: dict[str, Any], forms: dict[str, Any])
             "agreement": site["api"]["base_path"] + site["api"]["agreement_path"],
             "firm": site["api"]["base_path"] + site["api"]["firm_path"],
             "people": site["api"]["base_path"] + site["api"]["people_path"],
+            "support": site["api"]["base_path"] + site["api"]["support_path"],
+            "supportReplies": site["api"]["base_path"] + site["api"]["support_replies_path"],
+        },
+        # Who is an operator, and the one page an operator is sent to.
+        "operators": {
+            "group": site["operators"]["group"],
+            "groupsClaim": site["operators"]["groups_claim"],
+            "route": site["operators"]["route"],
+            "area": site["operators"]["area"],
         },
         "roles": site["roles"],
         "permissions": site["permissions"],
@@ -349,6 +360,16 @@ def page_data(page: dict[str, Any], site: dict[str, Any], forms: dict[str, Any])
         data["inviteFields"] = forms["people"]["invite"]["flat"]
         data["changes"] = site["changes"]
         data["maxChangesShown"] = site["limits"]["max_changes_shown"]
+    if "support" in scripts:
+        support = site["support"]
+        data["support"] = {
+            "statuses": support["statuses"],
+            "statusLabels": support["status_labels"],
+            "sides": support["sides"],
+            "sideLabels": support["side_labels"],
+            "awaitingLabel": support["awaiting_label"],
+            "maxWords": support["lengths"]["words"],
+        }
     if "agreements" in scripts:
         data["fields"] = forms["agreement"]["flat"]
     if "company" in scripts:
@@ -400,6 +421,9 @@ def load_site(overrides: list[str] | tuple[str, ...] = ()) -> dict[str, Any]:
     site["versions"] = platform[INITIAL_VERSIONS_KEY]
     # A firm's portal is at a name under the site's own domain.
     site["customer_portal"]["domain"] = platform[SITE_DOMAIN_KEY]["name"]
+    # The people who run the product are the sign-ins in this group.
+    site["operators"]["group"] = platform[OPERATORS_GROUP_KEY]
+    site["operators"]["groups_claim"] = platform[GROUPS_CLAIM_KEY]
     for assignment in overrides:
         apply_override(site, assignment)
     return interpolate(site, Environment(undefined=StrictUndefined), site)
@@ -418,6 +442,8 @@ def build(out: Path, overrides: list[str]) -> list[Path]:
     missing = [name for group in site["nav"].values() for name in group if name not in pages_by_route]
     missing += [step["route"] for step in site["setup_steps"] if step["route"] not in pages_by_route]
     missing += [page["route"] for page in site["pages"] if page["route"] not in routes]
+    missing += [route for route in site["area_home"].values() if route not in pages_by_route]
+    missing += [page["area"] for page in site["pages"] if page["area"] not in site["area_home"]]
     if missing:
         raise BuildError(f"site.json refers to pages or routes that are not defined: {sorted(set(missing))}")
 

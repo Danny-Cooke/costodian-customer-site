@@ -10,6 +10,8 @@ only its own job:
     people  POST   <base>/account/people           invite a person
             PUT    <base>/account/people/{member}  change a person's role
             DELETE <base>/account/people/{member}  remove a person
+    support GET    <base>/support                  every firm's requests for help (operators)
+            POST   <base>/support/replies          answer one, close it or open it again
     catalogue  (no route)                          add a newly tagged version to those on offer
 
 Each customer has a table and a key of its own, made in advance and numbered.
@@ -21,6 +23,12 @@ label kept as a parameter: who the customer is and how far they have got.
 API Gateway has already checked the token; the person is the token's subject.
 What a person may do comes from their role in the firm, looked up on every
 request, so a change of role or a removal takes effect at once.
+
+The people who run the product are operators: sign-ins in the operators group,
+which only the pipeline can change. An operator belongs to no firm, is never
+given a customer number, and reaches no customer's table. What firms ask of
+them arrives from each customer's own account, in a bucket where an account
+can write only under its own number.
 
 Nothing a person submits is ever logged. No answer is a 403 or a 404: the
 distribution in front of this API turns those into the site's not-found page.
@@ -51,6 +59,7 @@ MEMBER_PARAMETER = "member"
 USERNAME_EXISTS = "UsernameExistsException"
 USER_NOT_FOUND = "UserNotFoundException"
 CONDITION_FAILED = "ConditionalCheckFailedException"
+NO_SUCH_KEY = "NoSuchKey"
 NUMBER_PLACEHOLDER = "{number}"
 CUSTOMER_NUMBER = re.compile(r"^[0-9]{1,12}$")
 SESSION_SECONDS = 900
@@ -736,6 +745,233 @@ def number_on_record(person: dict[str, str]) -> str | None:
     return held if held and CUSTOMER_NUMBER.fullmatch(held) else None
 
 
+# -------------------------------------------------------------------- support
+
+
+@cache
+def files() -> Any:
+    """Where what firms ask, and what they are answered, is kept."""
+    import boto3
+
+    return boto3.client("s3")
+
+
+def groups_claimed(person: dict[str, str]) -> set[str]:
+    """The groups named in a person's token. API Gateway passes a list on as text: [one two]."""
+    return set(re.findall(r"[^\[\]\s,]+", str(person.get(os.environ["GROUPS_CLAIM"], ""))))
+
+
+def operator_by_token(person: dict[str, str]) -> bool:
+    return os.environ["OPERATORS_GROUP"] in groups_claimed(person)
+
+
+def operator(event: Event) -> dict[str, str]:
+    """The signed-in person, if they are an operator now. Asked of the sign-in
+    service on every request, so someone taken out of the group is refused at once."""
+    person = claims(event)
+    request: dict[str, Any] = {"UserPoolId": os.environ["USER_POOL_ID"], "Username": person["sub"]}
+    while True:
+        try:
+            page = directory().admin_list_groups_for_user(**request)
+        except Exception as error:
+            if type(error).__name__ == USER_NOT_FOUND:
+                raise Refused(401, {"error": "not_signed_in"}) from error
+            raise
+        if any(group.get("GroupName") == os.environ["OPERATORS_GROUP"] for group in page.get("Groups", [])):
+            return person
+        if not page.get("NextToken"):
+            raise Refused(400, {"error": "not_an_operator"})
+        request["NextToken"] = page["NextToken"]
+
+
+def moment(text: Any) -> datetime | None:
+    """When something was said, however the moment was written. None if it was not a moment."""
+    try:
+        found = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return found if found.tzinfo else found.replace(tzinfo=UTC)
+
+
+def later(one: Any, other: Any) -> bool:
+    """Whether the first moment is at or after the second. Something with no moment is never later."""
+    first, second = moment(one), moment(other)
+    return first is not None and (second is None or first >= second)
+
+
+def cut(value: Any, limit: int) -> str:
+    """Text from another account, kept only if it is text, and only so much of it."""
+    return value[:limit] if isinstance(value, str) else ""
+
+
+def support_key(prefix_variable: str, account: str, request: str) -> str:
+    return f"{os.environ[prefix_variable]}{account}/{request}{config()['support']['suffix']}"
+
+
+def support_place(prefix_variable: str, key: str) -> tuple[str, str] | None:
+    """Which account and request a key in the bucket is for, or None if it is not one of ours.
+
+    The account comes from the folder, which is the one thing a customer's
+    account cannot choose: it may write only under its own number.
+    """
+    settings = config()["support"]
+    prefix = os.environ[prefix_variable]
+    if not key.startswith(prefix) or not key.endswith(settings["suffix"]):
+        return None
+    account, _, request = key[len(prefix) : -len(settings["suffix"])].partition("/")
+    if not re.fullmatch(settings["account_pattern"], account) or not re.fullmatch(settings["request_pattern"], request):
+        return None
+    return account, request
+
+
+def support_keys(prefix_variable: str) -> list[str]:
+    """Every key under one of the two folders, up to as many as are ever shown."""
+    limit = config()["support"]["max_requests"]
+    found: list[str] = []
+    request: dict[str, Any] = {"Bucket": os.environ["SUPPORT_BUCKET"], "Prefix": os.environ[prefix_variable]}
+    while len(found) < limit:
+        page = files().list_objects_v2(**request)
+        found += [item["Key"] for item in page.get("Contents", [])]
+        if not page.get("IsTruncated"):
+            break
+        request["ContinuationToken"] = page["NextContinuationToken"]
+    return found[:limit]
+
+
+def support_object(key: str) -> dict[str, Any] | None:
+    """One request or reply as it is kept. None if it is not there, is too large or is not what it should be."""
+    limit = config()["support"]["max_bytes"]
+    try:
+        raw = files().get_object(Bucket=os.environ["SUPPORT_BUCKET"], Key=key)["Body"].read(limit + 1)
+    except Exception as error:
+        if type(error).__name__ == NO_SUCH_KEY:
+            return None
+        raise
+    if len(raw) > limit:
+        return None
+    try:
+        found = json.loads(raw)
+    except ValueError:
+        return None
+    return found if isinstance(found, dict) else None
+
+
+def said(raw: Any, origin: str) -> list[dict[str, str]]:
+    """What one side said, in the shape it is shown: only its own side's words, and only so many."""
+    settings = config()["support"]
+    limits = settings["lengths"]
+    kept = []
+    for message in raw if isinstance(raw, list) else []:
+        if not isinstance(message, dict) or message.get("from") != origin or moment(message.get("at")) is None:
+            continue
+        kept.append(
+            {
+                "id": cut(message.get("id"), limits["id"]),
+                "at": cut(message.get("at"), limits["moment"]),
+                "from": origin,
+                "by_name": cut(message.get("by_name"), limits["name"]),
+                "words": cut(message.get("words"), limits["words"]),
+            }
+        )
+    return kept[: settings["max_messages"]]
+
+
+def support_request(account: str, request: str, asked: dict[str, Any], reply: dict[str, Any] | None) -> dict[str, Any]:
+    """One request as an operator sees it: what the firm said and what it was told, in order.
+
+    What the firm said is taken from the firm's copy and what support said
+    from ours, so neither can put words in the other's mouth. Whichever side
+    last opened or closed the request decides whether it is open.
+    """
+    settings = config()["support"]
+    sides, statuses, limits = settings["sides"], settings["statuses"], settings["lengths"]
+    answered = reply or {}
+    messages = [*said(asked.get("messages"), sides["firm"]), *said(answered.get("messages"), sides["support"])]
+    messages.sort(key=lambda message: moment(message["at"]) or datetime.min.replace(tzinfo=UTC))
+    status = asked.get("status") if asked.get("status") in statuses.values() else statuses["open"]
+    if answered.get("status") in statuses.values() and later(answered.get("status_at"), asked.get("updated_at")):
+        status = answered["status"]
+    return {
+        "account": account,
+        "request": request,
+        "uid": cut(asked.get("uid"), limits["name"]),
+        "firm": cut(asked.get("firm"), limits["name"]),
+        "kind": cut(asked.get("kind_label") or asked.get("kind"), limits["name"]),
+        "status": status,
+        "created_at": cut(asked.get("created_at"), limits["moment"]),
+        "updated_at": messages[-1]["at"] if messages else cut(asked.get("updated_at"), limits["moment"]),
+        "awaiting": status == statuses["open"] and bool(messages) and messages[-1]["from"] == sides["firm"],
+        "messages": messages,
+    }
+
+
+def support_view() -> dict[str, Any]:
+    """Every firm's requests: the open ones first, those waiting for an answer before the rest, newest first."""
+    replies = set(support_keys("SUPPORT_REPLIES_PREFIX"))
+    requests = []
+    for key in support_keys("SUPPORT_REQUESTS_PREFIX"):
+        place = support_place("SUPPORT_REQUESTS_PREFIX", key)
+        asked = support_object(key) if place else None
+        if place is None or asked is None:
+            continue
+        reply_key = support_key("SUPPORT_REPLIES_PREFIX", *place)
+        requests.append(support_request(*place, asked, support_object(reply_key) if reply_key in replies else None))
+    open_status = config()["support"]["statuses"]["open"]
+    requests.sort(key=lambda request: request["updated_at"], reverse=True)
+    requests.sort(key=lambda request: (request["status"] != open_status, not request["awaiting"]))
+    return {"requests": requests}
+
+
+def support_reply(body: dict[str, Any]) -> dict[str, Any]:
+    """Answers one request, closes it or opens it again. The firm's portal fetches what is written here."""
+    settings = config()["support"]
+    statuses = settings["statuses"]
+    account, request = (
+        cut(body.get("account"), settings["lengths"]["id"]),
+        cut(body.get("request"), settings["lengths"]["id"]),
+    )
+    key = support_key("SUPPORT_REQUESTS_PREFIX", account, request)
+    asked = support_object(key) if support_place("SUPPORT_REQUESTS_PREFIX", key) else None
+    if asked is None:
+        raise refuse(400, "support_unknown")
+    words = body.get("words", "")
+    status = body.get("status")
+    if (
+        not isinstance(words, str)
+        or len(words) > settings["lengths"]["words"]
+        or status not in (None, *statuses.values())
+    ):
+        raise refuse(422, "support_words")
+    words = words.strip()
+    if not words and status is None:
+        raise refuse(422, "support_words")
+
+    reply_key = support_key("SUPPORT_REPLIES_PREFIX", account, request)
+    reply = support_object(reply_key) or {}
+    messages = reply.get("messages") if isinstance(reply.get("messages"), list) else []
+    at = now()
+    if words:
+        if len(messages) >= settings["max_messages"]:
+            raise refuse(409, "support_full")
+        sent = {
+            "id": secrets.token_hex(8),
+            "at": at,
+            "from": settings["sides"]["support"],
+            "by_name": settings["reply_name"],
+        }
+        messages = [*messages, {**sent, "words": words}]
+    reply = {**reply, "messages": messages}
+    if status is not None:
+        reply = {**reply, "status": status, "status_at": at}
+    files().put_object(
+        Bucket=os.environ["SUPPORT_BUCKET"],
+        Key=reply_key,
+        Body=json.dumps(reply).encode("utf-8"),
+        ContentType="application/json",
+    )
+    return {"request": support_request(account, request, asked, reply)}
+
+
 # ------------------------------------------------------------------- handlers
 
 
@@ -818,6 +1054,9 @@ def enrol(event: Event) -> dict[str, Any]:
     not have it.
     """
     person = claims(event)
+    if operator_by_token(person):
+        # The people who run the product belong to no firm and take no number.
+        raise Refused(400, {"error": "operator"})
     if customer_of(person):
         # Already a member. A customer from before UIDs were issued is given one.
         membership = member_of(person)
@@ -906,6 +1145,15 @@ def people(event: Event) -> dict[str, Any]:
 
     shared = everything_under(membership.table, names()["firm_partition"])
     return {"people": people_in(shared), "changes": changes_in(shared)}
+
+
+@guarded
+def support(event: Event) -> dict[str, Any]:
+    """What firms have asked, and answering it. For operators only."""
+    operator(event)
+    if event.get("requestContext", {}).get("http", {}).get("method", "") == "POST":
+        return support_reply(body_of(event))
+    return support_view()
 
 
 def catalogue(event: Event, context: Any = None) -> dict[str, Any]:

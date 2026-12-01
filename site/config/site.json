@@ -39,6 +39,7 @@
     "company": "/portal/company/",
     "people": "/portal/people/",
     "agreements": "/portal/agreements/",
+    "support": "/operators/",
     "not_found": "/404.html"
   },
   "nav": {
@@ -55,6 +56,9 @@
       "company",
       "people",
       "agreements"
+    ],
+    "operator": [
+      "support"
     ]
   },
   "pages": [
@@ -184,6 +188,17 @@
       ]
     },
     {
+      "route": "support",
+      "template": "pages/operator/support.html",
+      "area": "operator",
+      "label": "Support",
+      "title": "Support",
+      "description": "What firms have asked for help with, and the answers.",
+      "scripts": [
+        "support"
+      ]
+    },
+    {
       "route": "not_found",
       "template": "pages/404.html",
       "area": "public",
@@ -255,7 +270,9 @@
     "account_path": "/account",
     "agreement_path": "/account/agreement",
     "firm_path": "/account/firm",
-    "people_path": "/account/people"
+    "people_path": "/account/people",
+    "support_path": "/support",
+    "support_replies_path": "/support/replies"
   },
   "limits": {
     "max_text_length": 2000,
@@ -322,9 +339,28 @@
   "release_notes": {
     "title": "Release notes",
     "to_follow": "Release notes to follow.",
-    "never_named": ["AWS", "Amazon", "Lambda", "DynamoDB", "S3", "CloudFront", "Cognito", "Bedrock", "Step Functions", "Terraform", "Anthropic", "Claude", "GitHub"],
+    "never_named": [
+      "AWS",
+      "Amazon",
+      "Lambda",
+      "DynamoDB",
+      "S3",
+      "CloudFront",
+      "Cognito",
+      "Bedrock",
+      "Step Functions",
+      "Terraform",
+      "Anthropic",
+      "Claude",
+      "GitHub"
+    ],
     "versions": [
-      { "version": "v1.0", "notes": ["Platform version 1."] }
+      {
+        "version": "v1.0",
+        "notes": [
+          "Platform version 1."
+        ]
+      }
     ]
   },
   "account": {
@@ -352,5 +388,48 @@
   "customer_statuses_held": [
     "left",
     "dormant"
-  ]
+  ],
+  "area_home": {
+    "public": "home",
+    "portal": "portal",
+    "operator": "support"
+  },
+  "operators": {
+    "group": "",
+    "groups_claim": "",
+    "route": "support",
+    "area": "operator"
+  },
+  "support": {
+    "reply_name": "Support",
+    "suffix": ".json",
+    "sides": {
+      "firm": "firm",
+      "support": "support"
+    },
+    "statuses": {
+      "open": "open",
+      "closed": "closed"
+    },
+    "status_labels": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "side_labels": {
+      "firm": "The firm",
+      "support": "Support"
+    },
+    "awaiting_label": "Waiting for an answer",
+    "account_pattern": "^[0-9]{12}$",
+    "request_pattern": "^[A-Za-z0-9_-]{1,64}$",
+    "max_requests": 500,
+    "max_messages": 100,
+    "max_bytes": 524288,
+    "lengths": {
+      "id": 64,
+      "moment": 40,
+      "name": 200,
+      "words": 4000
+    }
+  }
 }

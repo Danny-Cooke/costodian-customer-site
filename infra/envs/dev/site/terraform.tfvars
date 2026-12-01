@@ -353,6 +353,24 @@ functions = {
     registry_actions = []
     versions_actions = []
   }
+  # What firms ask of the people who run the product. The only function an
+  # operator reaches, and it reaches nothing of a customer's: it has no
+  # data_actions, so the customer data role does not trust it. It asks the
+  # pool which groups the caller is in on every request, lists and reads the
+  # requests, and writes a reply.
+  support = {
+    handler = "handler.support"
+    routes = [
+      "GET /api/support",
+      "POST /api/support/replies",
+    ]
+    data_actions      = []
+    parameter_actions = []
+    pool_actions      = ["cognito-idp:AdminListGroupsForUser"]
+    registry_actions  = []
+    versions_actions  = []
+    support_actions   = ["s3:GetObject", "s3:ListBucket", "s3:PutObject"]
+  }
   # The version catalogue. It answers no route: a version tag created in the
   # source repository is its only caller, and the catalogue is all it touches.
   # With no data_actions it is not trusted by the customer data role at all, so
@@ -467,3 +485,33 @@ image_scan_on_push = true
 
 # Enough that a customer's function still on an older image can start.
 images_kept = 10
+
+# ---------------------------------------------------------------- support
+
+# The customers' organisational unit and every account under it, as for the
+# rules: an account may ask for help by being there, not by being listed.
+support_customer_org_paths = ["o-2ksuax6uuj/*/ou-qf08-f56xyh2u/*"]
+
+# Under each folder, one folder per customer account number. A customer's
+# portal is told these same two names.
+support_layout = {
+  requests_prefix = "requests/"
+  replies_prefix  = "replies/"
+}
+
+# A customer's account writes a request under its own number and reads a reply
+# under its own number. It cannot read a request back, change a reply or
+# delete either.
+support_customer_request_actions = ["s3:PutObject"]
+support_customer_reply_actions   = ["s3:GetObject"]
+
+# Listing is a call on the bucket. A customer's account may list its own
+# folder of replies; the support function lists everything.
+support_bucket_actions = ["s3:ListBucket"]
+
+# The support function writes a reply and nothing else.
+support_write_actions = ["s3:PutObject"]
+
+# What people wrote in their own words, so a key of ours, used only through S3.
+support_encryption_algorithm = "aws:kms"
+support_key_actions          = ["kms:Decrypt", "kms:GenerateDataKey"]

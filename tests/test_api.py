@@ -49,6 +49,10 @@ class UserNotFoundException(Exception):
     pass
 
 
+class NoSuchKey(Exception):
+    pass
+
+
 ATTRIBUTE = "custom:customer"
 FREE = "free"
 PATH = "/example-site/test/customers"
@@ -93,6 +97,20 @@ class FakeDirectory:
     def __init__(self) -> None:
         self.users: dict[str, dict[str, str]] = {}
         self.calls: list[tuple[str, str]] = []
+        self.groups: dict[str, list[str]] = {}
+
+    def admin_list_groups_for_user(
+        self, UserPoolId: str, Username: str, NextToken: str | None = None
+    ) -> dict[str, Any]:  # noqa: N803
+        """One group a page, so that every page is asked for."""
+        if Username not in self.users:
+            raise UserNotFoundException
+        held = self.groups.get(Username, [])
+        start = int(NextToken or 0)
+        page: dict[str, Any] = {"Groups": [{"GroupName": name} for name in held[start : start + 1]]}
+        if start + 1 < len(held):
+            page["NextToken"] = str(start + 1)
+        return page
 
     def register(self, subject: str, email: str) -> None:
         self.users[subject] = {"sub": subject, "email": email}
@@ -163,7 +181,48 @@ class FakeParameters:
         return page
 
 
+class FakeBody:
+    def __init__(self, raw: bytes) -> None:
+        self.raw = raw
+
+    def read(self, amount: int | None = None) -> bytes:
+        return self.raw if amount is None else self.raw[:amount]
+
+
+class FakeFiles:
+    """The support bucket: objects by key, listed a few at a time."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    def hold(self, key: str, content: Any) -> None:
+        self.objects[key] = content if isinstance(content, bytes) else json.dumps(content).encode()
+
+    def held(self, key: str) -> Any:
+        return json.loads(self.objects[key])
+
+    def list_objects_v2(self, Bucket: str, Prefix: str, ContinuationToken: str | None = None) -> dict[str, Any]:  # noqa: N803
+        keys = sorted(key for key in self.objects if key.startswith(Prefix))
+        start = int(ContinuationToken or 0)
+        page: dict[str, Any] = {"Contents": [{"Key": key} for key in keys[start : start + 2]]}
+        if start + 2 < len(keys):
+            page |= {"IsTruncated": True, "NextContinuationToken": str(start + 2)}
+        return page
+
+    def get_object(self, Bucket: str, Key: str) -> dict[str, Any]:  # noqa: N803
+        if Key not in self.objects:
+            raise NoSuchKey
+        return {"Body": FakeBody(self.objects[Key])}
+
+    def put_object(self, Bucket: str, Key: str, Body: bytes, **_: Any) -> None:  # noqa: N803
+        self.objects[Key] = Body
+
+
 CURRENT: dict[str, Any] = {}
+GROUPS = "cognito:groups"
+OPERATORS = "operators"
+OPERATOR = "77777777-2222-3333-4444-555555555555"
+OPERATOR_EMAIL = "operator@example.test"
 
 ENVIRONMENT = {
     "TABLE_HASH_KEY": "pk",
@@ -180,6 +239,11 @@ ENVIRONMENT = {
     "VERSIONS_PARAMETER": VERSIONS,
     "REGISTRY_TABLE_NAME": "registry",
     "VERSION_TAG_PATTERN": r"^v[0-9]+\.[0-9]+(\.[0-9]+)?$",
+    "GROUPS_CLAIM": GROUPS,
+    "OPERATORS_GROUP": OPERATORS,
+    "SUPPORT_BUCKET": "test-support",
+    "SUPPORT_REQUESTS_PREFIX": "requests/",
+    "SUPPORT_REPLIES_PREFIX": "replies/",
 }
 
 
@@ -209,6 +273,10 @@ def api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
     monkeypatch.setattr(handler, "directory", lambda: handler.people_service)
     monkeypatch.setattr(handler, "parameters", lambda: handler.labels)
     monkeypatch.setattr(handler, "registry", lambda: handler.uids)
+    handler.people_service.register(OPERATOR, OPERATOR_EMAIL)
+    handler.people_service.groups[OPERATOR] = ["another", OPERATORS]
+    handler.support_files = FakeFiles()
+    monkeypatch.setattr(handler, "files", lambda: handler.support_files)
     # No portal has been built unless a test says so; nothing here looks a name up.
     handler.portals = set()
     handler.looks_up = handler.has_address
@@ -231,6 +299,10 @@ def event(
     number = None if stale or not subject else CURRENT["directory"].number_of(subject)
     if number:
         claims[ATTRIBUTE] = number
+    groups = CURRENT["directory"].groups.get(subject or "", [])
+    if groups:
+        # A list in a token reaches the function as text.
+        claims[GROUPS] = f"[{' '.join(groups)}]"
     made: dict[str, Any] = {"requestContext": {"authorizer": {"jwt": {"claims": claims}}, "http": {"method": method}}}
     if body is not None:
         made["body"] = body if isinstance(body, str) else json.dumps(body)
@@ -1095,6 +1167,218 @@ def test_a_name_that_cannot_be_looked_up_is_not_a_portal(api: Any, monkeypatch: 
 def test_a_person_with_no_firm_has_no_uid(api: Any) -> None:
     assert view(api)["uid"] is None
     assert uid_entries(api) == {}
+
+
+# ------------------------------------------------------------------- support
+
+ACCOUNT_ONE = "111122223333"
+ACCOUNT_TWO = "444455556666"
+AS_OPERATOR = {"subject": OPERATOR, "email": OPERATOR_EMAIL}
+
+
+def asked(words: str, at: str = "2026-12-01T10:00:00Z", **more: Any) -> dict[str, Any]:
+    """A request as a firm's portal copies it here."""
+    return {
+        "uid": "587076",
+        "firm": "Example Law",
+        "request": "abc123",
+        "kind": "problem",
+        "kind_label": "Report a problem",
+        "status": "open",
+        "created_at": at,
+        "updated_at": at,
+        "messages": [{"at": at, "from": "firm", "by_name": "Sam Example", "words": words}],
+        **more,
+    }
+
+
+def support(api: Any, body: Any = None, **who: Any) -> tuple[int, dict[str, Any]]:
+    return answer(api.support(event(body, method="POST" if body is not None else "GET", **{**AS_OPERATOR, **who})))
+
+
+def test_only_an_operator_reads_what_firms_have_asked(firm: Any) -> None:
+    firm.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("The page is blank"))
+    assert support(firm, subject=OWNER, email=OWNER_EMAIL) == (400, {"error": "not_an_operator"})
+    assert (
+        support(
+            firm, {"account": ACCOUNT_ONE, "request": "abc123", "words": "Hello"}, subject=OWNER, email=OWNER_EMAIL
+        )[0]
+        == 400
+    )
+    assert "replies/" not in "".join(firm.support_files.objects), (
+        "nothing was written for someone who is not an operator"
+    )
+    assert answer(firm.support(event(subject=None, method="GET")))[0] == 401
+    status, body = support(firm)
+    assert status == 200 and [request["firm"] for request in body["requests"]] == ["Example Law"]
+
+
+def test_being_an_operator_is_asked_of_the_sign_in_service_not_read_from_the_token(api: Any) -> None:
+    """Someone taken out of the group is refused at once, whatever their token still says."""
+    request = event(method="GET", **AS_OPERATOR)
+    api.people_service.groups[OPERATOR] = []
+    assert answer(api.support(request)) == (400, {"error": "not_an_operator"})
+
+
+def test_an_operator_is_never_given_a_firm(api: Any) -> None:
+    assert answer(api.enrol(event(**AS_OPERATOR))) == (400, {"error": "operator"})
+    assert api.people_service.number_of(OPERATOR) is None
+    assert api.labels.label("0001")["status"] == FREE, "no customer number was taken"
+
+
+def test_an_operator_sees_every_firms_requests_with_those_waiting_first(api: Any) -> None:
+    files = api.support_files
+    files.hold(f"requests/{ACCOUNT_ONE}/older.json", asked("First", "2026-12-01T09:00:00Z", request="older"))
+    files.hold(f"requests/{ACCOUNT_ONE}/closed.json", asked("Done with", "2026-12-01T12:00:00Z", status="closed"))
+    files.hold(
+        f"requests/{ACCOUNT_TWO}/newer.json", asked("Second", "2026-12-01T11:00:00Z", firm="Other Law", uid="123456")
+    )
+    files.hold(f"requests/{ACCOUNT_TWO}/answered.json", asked("Third", "2026-12-01T11:30:00Z", firm="Other Law"))
+    files.hold(
+        f"replies/{ACCOUNT_TWO}/answered.json",
+        {
+            "messages": [
+                {"id": "r1", "at": "2026-12-01T11:45:00Z", "from": "support", "by_name": "Support", "words": "Try now"}
+            ]
+        },
+    )
+    status, body = support(api)
+    assert status == 200
+    assert [(r["account"], r["request"], r["status"], r["awaiting"]) for r in body["requests"]] == [
+        (ACCOUNT_TWO, "newer", "open", True),
+        (ACCOUNT_ONE, "older", "open", True),
+        (ACCOUNT_TWO, "answered", "open", False),
+        (ACCOUNT_ONE, "closed", "closed", False),
+    ]
+    answered = body["requests"][2]
+    assert [(m["from"], m["words"]) for m in answered["messages"]] == [("firm", "Third"), ("support", "Try now")]
+    assert (answered["kind"], answered["updated_at"]) == ("Report a problem", "2026-12-01T11:45:00Z")
+
+
+def test_which_firm_a_request_is_from_comes_from_where_it_was_written(api: Any) -> None:
+    """An account can write only under its own number, so the folder is believed and the content is not."""
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("Hello", account=ACCOUNT_TWO))
+    assert support(api)[1]["requests"][0]["account"] == ACCOUNT_ONE
+
+
+def test_a_firm_cannot_put_words_in_supports_mouth(api: Any) -> None:
+    forged = {"at": "2026-12-01T10:05:00Z", "from": "support", "by_name": "Support", "words": "You are owed a refund"}
+    request = asked("Hello")
+    api.support_files.hold(
+        f"requests/{ACCOUNT_ONE}/abc123.json", {**request, "messages": [*request["messages"], forged]}
+    )
+    assert [m["words"] for m in support(api)[1]["requests"][0]["messages"]] == ["Hello"]
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "requests/not-an-account/abc123.json",
+        f"requests/{ACCOUNT_ONE}/abc123.txt",
+        f"requests/{ACCOUNT_ONE}/deeper/abc123.json",
+        f"requests/{ACCOUNT_ONE}/has space.json",
+    ],
+)
+def test_anything_in_the_bucket_that_is_not_a_request_is_passed_over(api: Any, key: str) -> None:
+    api.support_files.hold(key, asked("Hello"))
+    assert support(api) == (200, {"requests": []})
+
+
+@pytest.mark.parametrize("content", [b"not json", b"[1, 2]", b'"text"'])
+def test_a_request_that_cannot_be_read_is_passed_over(api: Any, content: bytes) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", content)
+    assert support(api) == (200, {"requests": []})
+
+
+def test_a_request_over_the_size_limit_is_passed_over(api: Any) -> None:
+    limit = api.config()["support"]["max_bytes"]
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("x" * limit))
+    assert support(api) == (200, {"requests": []})
+
+
+def test_what_a_firm_wrote_is_cut_to_length_and_kept_only_if_it_is_text(api: Any) -> None:
+    lengths = api.config()["support"]["lengths"]
+    request = asked("w" * (lengths["words"] + 50), firm="f" * (lengths["name"] + 50), uid=["not", "text"])
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", request)
+    shown = support(api)[1]["requests"][0]
+    assert (len(shown["firm"]), shown["uid"], len(shown["messages"][0]["words"])) == (
+        lengths["name"],
+        "",
+        lengths["words"],
+    )
+
+
+def test_an_operators_reply_is_written_where_that_firms_portal_reads_it(api: Any) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("The page is blank"))
+    status, body = support(api, {"account": ACCOUNT_ONE, "request": "abc123", "words": "  Fixed this morning.  "})
+    assert status == 200
+    assert [(m["from"], m["by_name"], m["words"]) for m in body["request"]["messages"]] == [
+        ("firm", "Sam Example", "The page is blank"),
+        ("support", "Support", "Fixed this morning."),
+    ]
+    assert (body["request"]["status"], body["request"]["awaiting"]) == ("open", False)
+    kept = api.support_files.held(f"replies/{ACCOUNT_ONE}/abc123.json")
+    assert [m["words"] for m in kept["messages"]] == ["Fixed this morning."] and "status" not in kept
+    assert OPERATOR_EMAIL not in json.dumps(kept), "who answered is not told to the firm"
+    support(api, {"account": ACCOUNT_ONE, "request": "abc123", "words": "And again."})
+    assert [m["words"] for m in api.support_files.held(f"replies/{ACCOUNT_ONE}/abc123.json")["messages"]] == [
+        "Fixed this morning.",
+        "And again.",
+    ]
+
+
+def test_an_operator_closes_a_request_and_opens_it_again(api: Any) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("Hello"))
+    where = {"account": ACCOUNT_ONE, "request": "abc123"}
+    assert support(api, {**where, "status": "closed"})[1]["request"]["status"] == "closed"
+    assert support(api)[1]["requests"][0]["status"] == "closed"
+    assert support(api, {**where, "status": "open"})[1]["request"]["status"] == "open"
+    assert api.support_files.held(f"replies/{ACCOUNT_ONE}/abc123.json")["messages"] == []
+
+
+def test_whoever_last_opened_or_closed_a_request_decides_whether_it_is_open(api: Any) -> None:
+    """Support closed it; the firm then added to it, which opens it again."""
+    key = f"requests/{ACCOUNT_ONE}/abc123.json"
+    api.support_files.hold(key, asked("Hello"))
+    support(api, {"account": ACCOUNT_ONE, "request": "abc123", "status": "closed"})
+    api.support_files.hold(key, asked("Hello", updated_at="2999-01-01T00:00:00Z"))
+    assert support(api)[1]["requests"][0]["status"] == "open"
+
+
+@pytest.mark.parametrize(
+    ("body", "error"),
+    [
+        ({"account": ACCOUNT_ONE, "request": "missing", "words": "Hello"}, "support_unknown"),
+        ({"account": "../" + ACCOUNT_ONE, "request": "abc123", "words": "Hello"}, "support_unknown"),
+        ({"account": ACCOUNT_ONE, "request": "abc123/../other", "words": "Hello"}, "support_unknown"),
+        ({"account": ACCOUNT_ONE, "request": "abc123"}, "support_words"),
+        ({"account": ACCOUNT_ONE, "request": "abc123", "words": "   "}, "support_words"),
+        ({"account": ACCOUNT_ONE, "request": "abc123", "words": ["Hello"]}, "support_words"),
+        ({"account": ACCOUNT_ONE, "request": "abc123", "words": "Hello", "status": "deleted"}, "support_words"),
+    ],
+)
+def test_a_reply_that_is_not_one_is_refused_and_nothing_is_written(api: Any, body: dict[str, Any], error: str) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("Hello"))
+    status, answered = support(api, body)
+    assert status in (400, 422) and answered["error"] == error and answered["problems"]
+    assert list(api.support_files.objects) == [f"requests/{ACCOUNT_ONE}/abc123.json"]
+
+
+def test_a_reply_longer_than_the_limit_is_refused(api: Any) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("Hello"))
+    words = "w" * (api.config()["support"]["lengths"]["words"] + 1)
+    assert support(api, {"account": ACCOUNT_ONE, "request": "abc123", "words": words})[1]["error"] == "support_words"
+
+
+def test_a_request_holds_only_so_many_replies(api: Any) -> None:
+    api.support_files.hold(f"requests/{ACCOUNT_ONE}/abc123.json", asked("Hello"))
+    full = [
+        {"id": str(n), "at": "2026-12-01T10:00:00Z", "from": "support", "words": "x"}
+        for n in range(api.config()["support"]["max_messages"])
+    ]
+    api.support_files.hold(f"replies/{ACCOUNT_ONE}/abc123.json", {"messages": full})
+    status, body = support(api, {"account": ACCOUNT_ONE, "request": "abc123", "words": "One more"})
+    assert (status, body["error"]) == (409, "support_full")
 
 
 # ------------------------------------------------------------------- dormant

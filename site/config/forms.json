@@ -34,7 +34,14 @@
     "auth_new_password": "Choose your own password to finish signing in.",
     "no_capacity": "We are setting up your account. Try again in a few minutes.",
     "version_older": "Choose the version you are on, or a newer one",
-    "account_type_unknown": "Choose the kind of account from the list"
+    "account_type_unknown": "Choose the kind of account from the list",
+    "support_words": "Write a reply, or close the request.",
+    "support_unknown": "That request is not there any more. Refresh the page.",
+    "support_full": "This request has had as many replies as one request holds.",
+    "support_failed": "The requests could not be read. Refresh the page.",
+    "support_sent": "Sent. The firm sees it the next time they open their Help page.",
+    "support_closed": "Closed.",
+    "support_reopened": "Opened again."
   },
   "formats": {
     "email": {

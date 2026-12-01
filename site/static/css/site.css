@@ -929,3 +929,75 @@ input.short {
 .uid.address a {
   text-decoration: underline;
 }
+
+/* Support: every firm's requests for help in one table, and one request with
+   everything said about it in order. */
+table.requests th,
+table.requests td {
+  padding-left: 0.75rem;
+}
+
+.request-uid,
+.request-start {
+  color: var(--ink-soft);
+}
+
+.request-start {
+  overflow-wrap: anywhere;
+}
+
+.inline-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.notice.problem {
+  border-left-color: var(--error);
+  background: var(--error-soft);
+}
+
+.thread {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+}
+
+.thread-message {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink-soft);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.thread-message.from-support {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.thread-who {
+  margin: 0 0 0.35rem;
+}
+
+.thread-who time {
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.thread-words {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
