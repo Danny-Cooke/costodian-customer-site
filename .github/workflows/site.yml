@@ -61,6 +61,8 @@ env:
   CONVERTER_DIR: images/converter
   CONVERTER_SOURCE_TAG_PREFIX: src-
   CONVERTER_MAX_CRITICAL: "0"
+  CONVERTER_SCAN_CHECKS: "60"
+  CONVERTER_SCAN_WAIT_SECONDS: "10"
   STATIC_PREFIX: static
   HTML_CACHE_CONTROL: "no-cache"
   STATIC_CACHE_CONTROL: "public, max-age=300"
@@ -372,7 +374,17 @@ jobs:
             docker build --pull --provenance=false --tag "$REPOSITORY:$built" "$CONVERTER_DIR"
             docker push "$REPOSITORY:$built"
           fi
-          aws ecr wait image-scan-complete --repository-name "$name" --image-id imageTag="$built"
+          # The scan starts a moment after the push: until it has, the registry says there is none.
+          for attempt in $(seq 1 "$CONVERTER_SCAN_CHECKS"); do
+            scan=$(aws ecr describe-image-scan-findings --repository-name "$name" --image-id imageTag="$built" \
+              --query "imageScanStatus.status" --output text 2>/dev/null || true)
+            if [ "$scan" = "COMPLETE" ]; then break; fi
+            if [ "$scan" = "FAILED" ] || [ "$scan" = "UNSUPPORTED_IMAGE" ] || [ "$attempt" = "$CONVERTER_SCAN_CHECKS" ]; then
+              echo "::error::The scan of $built did not finish (${scan:-not started}). It is published and not approved."
+              exit 1
+            fi
+            sleep "$CONVERTER_SCAN_WAIT_SECONDS"
+          done
           critical=$(aws ecr describe-image-scan-findings --repository-name "$name" --image-id imageTag="$built" \
             --query "imageScanFindings.findingSeverityCounts.CRITICAL" --output text)
           if [ "$critical" != "None" ] && [ "$critical" -gt "$CONVERTER_MAX_CRITICAL" ]; then
