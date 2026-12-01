@@ -62,6 +62,7 @@ def api_config(site: dict[str, Any]) -> dict[str, Any]:
     config["account"] = site["account"]
     config["identity"] = site["identity"]
     config["retention"] = site["retention"]
+    config["support"] = site["support"]
     return config
 
 

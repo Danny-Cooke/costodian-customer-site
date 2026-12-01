@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">What firms have asked for help with: problems reported and features asked for. A firm sees your answer the next time one of its people opens the Help page of their portal.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="notice" data-notice role="status" tabindex="-1" hidden></p>
+    <p class="notice problem" data-problem role="alert" tabindex="-1" hidden></p>
+
+    <p class="actions">
+      <button type="button" class="button quiet" data-refresh>Refresh</button>
+      <label class="inline-choice"><input type="checkbox" data-show-closed> Show closed requests</label>
+    </p>
+
+    <p data-when="loading">{{ site.labels.checking }}</p>
+    <p data-when="none" hidden>No firm is waiting on anything.</p>
+
+    <div class="table-card" data-when="some" hidden>
+      <table class="data requests">
+        <thead>
+          <tr>
+            <th scope="col">Firm</th>
+            <th scope="col">Kind</th>
+            <th scope="col">Status</th>
+            <th scope="col">Last said</th>
+            <th scope="col">Starts</th>
+            <th scope="col"><span class="visually-hidden">Open</span></th>
+          </tr>
+        </thead>
+        <tbody data-requests></tbody>
+      </table>
+    </div>
+
+    <template data-request-template>
+      <tr>
+        <td><span data-firm></span> <span class="request-uid" data-uid></span></td>
+        <td data-kind></td>
+        <td><span class="badge" data-status></span> <span class="badge pending" data-awaiting hidden>{{ site.support.awaiting_label }}</span></td>
+        <td><time data-updated></time></td>
+        <td class="request-start" data-start></td>
+        <td><button type="button" class="button quiet small" data-open>Open</button></td>
+      </tr>
+    </template>
+  </div>
+</section>
+
+<section class="band alt" data-thread-panel hidden>
+  <div class="wrap narrow">
+    <h2 data-thread-title tabindex="-1"></h2>
+    <dl class="roles" data-thread-facts></dl>
+
+    <ol class="thread" data-thread></ol>
+    <template data-message-template>
+      <li class="thread-message">
+        <p class="thread-who"><strong data-who></strong> <time data-at></time></p>
+        <p class="thread-words" data-words></p>
+      </li>
+    </template>
+
+    <form novalidate data-reply>
+      <div class="field">
+        <label class="field-label" for="support-words">Your reply</label>
+        <textarea id="support-words" rows="6" maxlength="{{ site.support.lengths.words }}" data-words-input></textarea>
+      </div>
+      <p class="actions">
+        <button type="submit" class="button" data-send>Send the reply</button>
+        <button type="button" class="button quiet" data-send-close>Send and close</button>
+        <button type="button" class="button quiet" data-close>Close without replying</button>
+        <button type="button" class="button quiet" data-reopen hidden>Open again</button>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

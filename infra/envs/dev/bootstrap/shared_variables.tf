@@ -35,7 +35,18 @@ variable "components" {
     mail     = string
     rules    = string
     images   = string
+    support  = string
   })
+}
+
+variable "operators_group" {
+  description = "The group of the sign-in pool that holds the people who run the product. Declared with the shared values because the site build reads it too: the pages send an operator to the support page and nowhere else."
+  type        = string
+}
+
+variable "groups_claim" {
+  description = "The token claim the sign-in service lists a person's groups in. Declared with the shared values because the site build reads it too."
+  type        = string
 }
 
 variable "versions_parameter_segment" {

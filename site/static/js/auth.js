@@ -81,9 +81,23 @@ export function createAuth(data, { fetcher = globalThis.fetch, storage, clock = 
     held.removeItem(settings.sessionKey);
   }
 
+  // What the held token says about the person. Read only to decide which page
+  // to show: the API asks the sign-in service itself before it answers.
+  function claims() {
+    try {
+      const body = session().idToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(body), (character) => character.charCodeAt(0))));
+    } catch {
+      return {};
+    }
+  }
+
   return {
     enabled: settings.enabled,
     signedIn: () => session() !== null,
+    email: () => claims().email ?? "",
+    // Whether the person is one of the people who run the product.
+    operator: () => [claims()[data.operators.groupsClaim] ?? []].flat().includes(data.operators.group),
 
     signUp: (email, password, name) =>
       call("SignUp", {

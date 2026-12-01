@@ -405,6 +405,36 @@ and a customer's account runs the image that tag is on.
 Not yet done: a scan in the workflow before the image is pushed, and running the
 converter in a network with no way out.
 
+## Support: what firms ask, and answering them
+
+A person in a firm's portal can report a problem or ask for a feature. The request is
+kept in the firm's own account, and the portal puts a copy in the support bucket in this
+account (`infra/modules/support`). The people who run the product read every firm's
+requests on one page, `/operators/`, and answer there; the firm's portal fetches the
+answer the next time someone opens its Help page.
+
+- **Who is an operator.** A sign-in in the pool's operators group. Only the pipeline
+  can change that group: the browser cannot, and no function's role can. The
+  operator's address is the repository secret `OPERATOR_EMAIL`, so it is in neither
+  the repository nor a log; the pool emails it a temporary password. Unset, the group
+  exists and nobody is in it.
+- **An operator has no firm.** They are never given a customer number, and the
+  support function reaches no customer's table. It asks the pool which groups the
+  caller is in on every request, so a sign-in taken out of the group is refused at
+  once.
+- **A firm reaches only its own folder.** A customer's account may write a request
+  under its own account number and read a reply under its own account number, and
+  AWS fills that number in from the caller. Which firm a request is from is taken
+  from the folder it was written in, never from what the request says.
+- **Neither side can speak for the other.** What the firm said is read from the
+  firm's copy and what support said from the replies; a message in the wrong place
+  is not shown.
+- **Encrypted with a key of ours**, which a customer's account can use only through
+  S3. Requests are people's own words, and the portal asks them to leave out
+  clients' names and case details.
+
+Not yet done: nobody is told when a request arrives; the page has to be opened.
+
 ## The rules every customer's portal works to
 
 `rules/` holds what is the same for every customer: the official texts the portal's

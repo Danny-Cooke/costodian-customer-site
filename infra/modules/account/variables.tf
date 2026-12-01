@@ -462,6 +462,10 @@ variable "functions" {
     service never mentions it, and a function with no data_actions is not even
     allowed to take customer data credentials.
 
+    support_actions are taken on the support bucket and nothing else: listing
+    on the bucket, writing on a reply only, reading on a request or a reply.
+    A function that has any is also given use of that bucket's key.
+
     routes may be empty: a function that answers no request is reached another
     way, and gets no integration, no route and no permission for the API.
   EOT
@@ -473,6 +477,7 @@ variable "functions" {
     pool_actions      = list(string)
     registry_actions  = list(string)
     versions_actions  = optional(list(string), [])
+    support_actions   = optional(list(string), [])
   }))
 
   validation {
@@ -671,4 +676,55 @@ variable "apigateway_service_principal" {
   description = "The service principal allowed to invoke the functions."
   type        = string
   default     = "apigateway.amazonaws.com"
+}
+
+# ------------------------------------------------- operators and support
+
+variable "operators_group" {
+  description = "The name of the pool's group that holds the people who run the product."
+  type        = string
+}
+
+variable "operator_email" {
+  description = "The address the operator signs in with. Given by the pipeline from a repository secret; empty makes the group and puts nobody in it."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
+variable "operator_delivery_mediums" {
+  description = "How the pool sends an operator the temporary password."
+  type        = list(string)
+  default     = ["EMAIL"]
+}
+
+variable "groups_claim" {
+  description = "The token claim the sign-in service lists a person's groups in."
+  type        = string
+}
+
+variable "support" {
+  description = "Where requests for help and the replies to them are kept: the bucket, its key, and the two folders."
+  type = object({
+    bucket_name     = string
+    bucket_arn      = string
+    key_arn         = string
+    requests_prefix = string
+    replies_prefix  = string
+  })
+}
+
+variable "support_bucket_actions" {
+  description = "Which of a function's support_actions are calls on the bucket itself."
+  type        = list(string)
+}
+
+variable "support_write_actions" {
+  description = "Which of a function's support_actions write, and so are allowed on a reply only."
+  type        = list(string)
+}
+
+variable "support_key_actions" {
+  description = "What a function with support_actions may do with the support bucket's key."
+  type        = list(string)
 }

@@ -62,10 +62,10 @@ publish_service = "publish"
 service_roles = {
   # ------------------------------------------------------------------ storage
   storage = {
-    description = "Creates and configures the site bucket, the bucket received mail is kept in and the bucket the rules are published to and the repositories container images are kept in, and empties them when the site is destroyed. It cannot read a file or fetch an image."
+    description = "Creates and configures the site bucket, the bucket received mail is kept in, the bucket the rules are published to, the bucket requests for help are kept in and the repositories container images are kept in, and empties them when the site is destroyed. It cannot read a file or fetch an image."
     statements = {
       web_bucket = {
-        resources = ["web_bucket", "mail_bucket", "rules_bucket"]
+        resources = ["web_bucket", "mail_bucket", "rules_bucket", "support_bucket"]
         # The provider reads every one of these on each refresh of
         # aws_s3_bucket and its configuration resources, whether or not this
         # stack sets them.
@@ -108,7 +108,7 @@ service_roles = {
       # Terraform does itself when web_bucket_force_destroy is set. It cannot
       # read or write a site file: that is the publish role's work.
       web_bucket_objects = {
-        resources    = ["web_bucket_objects", "mail_bucket_objects", "rules_bucket_objects"]
+        resources    = ["web_bucket_objects", "mail_bucket_objects", "rules_bucket_objects", "support_bucket_objects"]
         read_actions = []
         write_actions = [
           "s3:DeleteObject",
@@ -145,7 +145,7 @@ service_roles = {
 
   # --------------------------------------------------------------------- keys
   keys = {
-    description = "Creates the sign-up component's KMS key and its alias."
+    description = "Creates the KMS keys and their aliases: the sign-up component's, each customer's, the one for received mail and the one for requests for help."
     statements = {
       # Every key in the account and Region: the sign-up component's and every
       # customer's. A key id is generated, so no key can be named, and each
@@ -177,7 +177,7 @@ service_roles = {
       # The sign-up component's alias and every customer's. An alias can be
       # named, so it is, and the same three calls serve both.
       aliases = {
-        resources     = ["account_alias", "customer_alias", "mail_alias"]
+        resources     = ["account_alias", "customer_alias", "mail_alias", "support_alias"]
         read_actions  = []
         write_actions = ["kms:CreateAlias", "kms:DeleteAlias", "kms:UpdateAlias"]
       }
@@ -479,7 +479,7 @@ service_roles = {
 
   # ----------------------------------------------------------------- identity
   identity = {
-    description = "Creates the Cognito user pool and the browser's app client."
+    description = "Creates the Cognito user pool and the browser's app client, the operators group and the sign-in of each operator."
     statements = {
       user_pools = {
         resources = ["user_pools"]
@@ -500,6 +500,27 @@ service_roles = {
           "cognito-idp:AddCustomAttributes",
           "cognito-idp:UpdateUserPool",
           "cognito-idp:UpdateUserPoolClient",
+        ]
+      }
+      # The operators group and who is in it: the people who run the product,
+      # who read and answer every firm's requests for help. Nobody can put
+      # themselves in it: a sign-in is made an operator here and nowhere else.
+      operators = {
+        resources = ["user_pools"]
+        read_actions = [
+          "cognito-idp:AdminGetUser",
+          "cognito-idp:AdminListGroupsForUser",
+          "cognito-idp:GetGroup",
+        ]
+        write_actions = [
+          "cognito-idp:AdminAddUserToGroup",
+          "cognito-idp:AdminCreateUser",
+          "cognito-idp:AdminDeleteUser",
+          "cognito-idp:AdminRemoveUserFromGroup",
+          "cognito-idp:AdminUpdateUserAttributes",
+          "cognito-idp:CreateGroup",
+          "cognito-idp:DeleteGroup",
+          "cognito-idp:UpdateGroup",
         ]
       }
       # CreateUserPool takes no resource: the pool's id does not exist yet and
@@ -910,13 +931,16 @@ function_boundary = {
     "logs:CreateLogStream",
     "logs:PutLogEvents",
   ]
-  # Adding a member, removing one, ending a removed member's sessions, and
-  # reading and setting which customer a person belongs to. Nothing that lists
-  # the directory or changes the pool's own settings.
+  # Adding a member, removing one, ending a removed member's sessions, reading
+  # and setting which customer a person belongs to, and reading which groups
+  # one person is in, which is how an operator is told from a customer. Nothing
+  # that lists the directory, changes a group or changes the pool's own
+  # settings.
   cognito_actions = [
     "cognito-idp:AdminCreateUser",
     "cognito-idp:AdminDeleteUser",
     "cognito-idp:AdminGetUser",
+    "cognito-idp:AdminListGroupsForUser",
     "cognito-idp:AdminUpdateUserAttributes",
     "cognito-idp:AdminUserGlobalSignOut",
   ]
@@ -932,4 +956,8 @@ function_boundary = {
     "ssm:PutParameter",
   ]
   ssm_path_actions = ["ssm:GetParametersByPath"]
+  # Requests for help: read one, write a reply, list them. Not deleting: what
+  # was said is kept.
+  support_object_actions = ["s3:GetObject", "s3:PutObject"]
+  support_bucket_actions = ["s3:ListBucket"]
 }

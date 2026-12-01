@@ -117,3 +117,8 @@ output "image_approved_tag" {
   description = "The tag the workflow moves to an image once it has passed its scans."
   value       = var.image_approved_tag
 }
+
+output "support_bucket_name" {
+  description = "The bucket requests for help and the replies to them are kept in. Every customer's portal is told this name."
+  value       = module.support.bucket_name
+}

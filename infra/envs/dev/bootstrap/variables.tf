@@ -132,6 +132,10 @@ variable "function_boundary" {
     sts_actions      = list(string)
     ssm_actions      = list(string)
     ssm_path_actions = list(string)
+    # What the one function that reads and answers requests for help may do
+    # with a request or a reply, and on the bucket they are kept in.
+    support_object_actions = list(string)
+    support_bucket_actions = list(string)
   })
 }
 

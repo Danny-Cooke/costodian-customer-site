@@ -106,6 +106,14 @@ module "images_naming" {
   types     = {}
 }
 
+module "support_naming" {
+  source = "../../../modules/naming"
+
+  platform  = local.platform
+  component = var.components.support
+  types     = {}
+}
+
 locals {
   tags = { Component = var.components.ci }
 
@@ -144,6 +152,7 @@ locals {
   mail_prefix     = module.mail_naming.base
   rules_prefix    = module.rules_naming.base
   images_prefix   = module.images_naming.base
+  support_prefix  = module.support_naming.base
 
   arn         = "arn:${local.platform.partition}"
   account_id  = local.platform.account_id
@@ -171,6 +180,13 @@ locals {
     # bucket's name is the rules component's prefix and the account id.
     rules_bucket         = ["${local.arn}:s3:::${local.rules_prefix}-*"]
     rules_bucket_objects = ["${local.arn}:s3:::${local.rules_prefix}-*/*"]
+
+    # Where what firms ask of the people who run the product is kept, and the
+    # alias of the key it is encrypted with. The bucket's name is the support
+    # component's prefix and the account id.
+    support_bucket         = ["${local.arn}:s3:::${local.support_prefix}-*"]
+    support_bucket_objects = ["${local.arn}:s3:::${local.support_prefix}-*/*"]
+    support_alias          = ["${local.arn}:kms:${local.region}:${local.account_id}:alias/${local.support_prefix}-*"]
 
     # Where the container images every customer's portal runs are kept.
     images_repositories = ["${local.arn}:ecr:${local.region}:${local.account_id}:repository/${local.images_prefix}-*"]
@@ -577,6 +593,23 @@ data "aws_iam_policy_document" "boundary" {
     effect    = "Allow"
     actions   = var.function_boundary.ssm_path_actions
     resources = local.resource_arns.customer_label_path
+  }
+
+  # What firms ask of the people who run the product, and what they are
+  # answered: reading a request, writing a reply. Listing is a call on the
+  # bucket, so it is a statement of its own.
+  statement {
+    sid       = "RequestsForHelpAndNothingElse"
+    effect    = "Allow"
+    actions   = var.function_boundary.support_object_actions
+    resources = local.resource_arns.support_bucket_objects
+  }
+
+  statement {
+    sid       = "ListingRequestsForHelpAndNothingElse"
+    effect    = "Allow"
+    actions   = var.function_boundary.support_bucket_actions
+    resources = local.resource_arns.support_bucket
   }
 }
 
