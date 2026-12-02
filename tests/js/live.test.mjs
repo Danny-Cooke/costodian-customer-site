@@ -420,7 +420,8 @@ test("only an owner is offered the agreement to accept", async () => {
 test("an invited person signs in with the temporary password and chooses their own", async () => {
   const storage = memoryStorage();
   const net = network({
-    InitiateAuth: () => ({ body: { ChallengeName: "NEW_PASSWORD_REQUIRED", Session: "session-1" } }),
+    // The service names the person by its own id for them, not by the address they signed in with.
+    InitiateAuth: () => ({ body: { ChallengeName: "NEW_PASSWORD_REQUIRED", Session: "session-1", ChallengeParameters: { USER_ID_FOR_SRP: "the-services-own-id" } } }),
     RespondToAuthChallenge: () => ({ body: TOKENS }),
   });
   const page = await openLive("signin", storage, net);
@@ -439,7 +440,7 @@ test("an invited person signs in with the temporary password and chooses their o
   await settle();
   const answer = net.requests.at(-1);
   assert.equal(answer.target, "RespondToAuthChallenge");
-  assert.deepEqual(answer.body.ChallengeResponses, { USERNAME: ADMIN.email, NEW_PASSWORD: PASSWORD });
+  assert.deepEqual(answer.body.ChallengeResponses, { USERNAME: "the-services-own-id", NEW_PASSWORD: PASSWORD }, "the challenge is answered as the id the service gave, not the email address");
   assert.equal(answer.body.Session, "session-1");
   assert.deepEqual(page.visited, [routes.portal]);
   assert.ok(!everythingStored(storage).includes(PASSWORD));
