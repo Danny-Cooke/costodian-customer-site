@@ -717,11 +717,34 @@ def test_an_owner_accepting_the_agreement_records_who_and_which_version(firm: An
     assert view(firm)["agreement"] == body["agreement"]
 
 
-def test_an_acceptance_cannot_be_written_twice(firm: Any) -> None:
+def test_an_acceptance_is_written_once_and_accepting_again_answers_with_the_one_on_record(firm: Any) -> None:
     first = answer(firm.accept(event({"values": ACCEPT})))[1]["agreement"]
+    changes = len(view(firm)["changes"])
     status, body = answer(firm.accept(event({"values": {**ACCEPT, "accept_name": "Someone Else"}})))
-    assert (status, body) == (409, {"error": "already_accepted"})
+    assert (status, body) == (200, {"agreement": first}), (
+        "the record is not rewritten, and the second press is not a failure"
+    )
     assert view(firm)["agreement"] == first
+    assert len(view(firm)["changes"]) == changes, "and it is not recorded as a second acceptance"
+
+
+def test_an_acceptance_recorded_before_the_label_was_brought_up_to_date_is_finished_by_accepting_again(
+    firm: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """What happened on 2 December 2026: the record was written, then bringing the label up to date failed."""
+    firm.write(event({"values": company_values(firm)}, section="company"))
+    described = firm.describe
+
+    def fails(*_: Any, **__: Any) -> None:
+        raise RuntimeError("the label could not be read")
+
+    monkeypatch.setattr(firm, "describe", fails)
+    with pytest.raises(RuntimeError):
+        firm.accept(event({"values": ACCEPT}))
+    assert firm.labels.label("0001")["status"] != firm.config()["customerStatuses"]["complete"]
+    monkeypatch.setattr(firm, "describe", described)
+    assert answer(firm.accept(event({"values": ACCEPT})))[0] == 200
+    assert firm.labels.label("0001")["status"] == firm.config()["customerStatuses"]["complete"]
 
 
 def test_the_agreement_is_not_accepted_without_the_tick(firm: Any) -> None:
