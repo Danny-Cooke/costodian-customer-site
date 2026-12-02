@@ -15,6 +15,7 @@ const asProblems = (messages) => messages.map((message) => ({ message }));
 let credentials = null;
 let resetEmail = "";
 let challenge = "";
+let challenged = "";
 
 function show(name, moveFocus = true) {
   for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
@@ -38,6 +39,7 @@ function wire(name, fields, action) {
     } catch (error) {
       if (error.newPasswordNeeded && credentials) {
         challenge = error.session;
+        challenged = error.user ?? credentials.email;
         show("new-password");
         return;
       }
@@ -76,7 +78,7 @@ if (!account.live) {
 
   const [newPasswordField] = data.newPasswordFields;
   wire("new-password", data.newPasswordFields, async (entered) => {
-    await account.auth.newPassword(credentials.email, entered[newPasswordField.id], challenge);
+    await account.auth.newPassword(challenged || credentials.email, entered[newPasswordField.id], challenge);
     credentials = null;
     challenge = "";
     window.location.assign(data.routes.portal);

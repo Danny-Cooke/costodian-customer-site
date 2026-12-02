@@ -126,6 +126,10 @@ export function createAuth(data, { fetcher = globalThis.fetch, storage, clock = 
         const error = new AuthError(NEW_PASSWORD_CHALLENGE, "auth_new_password");
         error.newPasswordNeeded = true;
         error.session = answer.Session;
+        // Who the service says is answering. Where people sign in with an
+        // email address this is the service's own name for them, not the
+        // address, and the answer to the challenge has to give it back.
+        error.user = answer.ChallengeParameters?.USER_ID_FOR_SRP ?? email;
         throw error;
       }
       if (!answer.AuthenticationResult) throw new AuthError("ChallengeNotSupported", FALLBACK_KEY);
