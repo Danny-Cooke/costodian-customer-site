@@ -385,6 +385,10 @@ variable "functions" {
     pool_actions      = list(string)
     registry_actions  = list(string)
     versions_actions  = optional(list(string), [])
+    # Declared here as well as in the account module: an attribute this type
+    # does not name is dropped without a word, which left the support
+    # function without its bucket or leave to reach it (2 December 2026).
+    support_actions = optional(list(string), [])
   }))
 }
 
