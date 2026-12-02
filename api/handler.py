@@ -1114,9 +1114,13 @@ def accept(event: Event) -> dict[str, Any]:
         "acceptedAt": now(),
     }
     # Written once: an acceptance is a record, and a record is not rewritten.
-    if not put_once(membership.table, names()["firm_partition"], agreement_key(), data):
-        raise Refused(409, {"error": "already_accepted"})
-    record(membership.table, person, "agreement")
+    # Accepting a version that is already accepted changes nothing and is
+    # answered with the acceptance on record, so that a second press, or a
+    # first that failed after the record was written, ends the same way.
+    if put_once(membership.table, names()["firm_partition"], agreement_key(), data):
+        record(membership.table, person, "agreement")
+    else:
+        data = one(membership.table, names()["firm_partition"], agreement_key())
     describe(membership.number, membership.table)
     return {"agreement": data}
 

@@ -325,6 +325,10 @@ functions = {
     registry_actions  = []
     versions_actions  = ["ssm:GetParameter"]
   }
+  # It reads the version catalogue because accepting brings the customer's
+  # label up to date, and the label says which version the firm runs. Without
+  # it an acceptance was recorded and then answered as a failure (2 December
+  # 2026).
   accept = {
     handler           = "handler.accept"
     routes            = ["POST /api/account/agreement"]
@@ -332,7 +336,7 @@ functions = {
     parameter_actions = ["ssm:GetParameter", "ssm:PutParameter"]
     pool_actions      = []
     registry_actions  = []
-    versions_actions  = []
+    versions_actions  = ["ssm:GetParameter"]
   }
   # The only function that may create, remove or sign out a member. It cannot
   # change the pool itself, and it cannot read or write a customer's label.
