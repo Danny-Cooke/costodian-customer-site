@@ -230,8 +230,9 @@
   "agreement": {
     "id": "dpa",
     "title": "Data Processing Agreement",
-    "version": "draft-0.1",
-    "draft": true
+    "version": "draft-0.2",
+    "draft": true,
+    "made_with_ai": "What {{ site.product.name }} makes from your firm's case files (transcripts, English copies, evidence packs, draft bills and answers to questions) is produced with the help of AI, and AI can make mistakes. Each is a draft. A qualified person at your firm must check it against the case's papers and takes responsibility for its accuracy before it is relied on, sent or submitted."
   },
   "labels": {
     "yes": "Yes",
