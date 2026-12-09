@@ -116,6 +116,171 @@
         "in_effect_from": "1 December 2023",
         "sha256": "68b368e70ca1d0ce66a2c85cb7b854c3c074f7e0c34fa9ef0767a8a34371b152"
       }
+    },
+    {
+      "source": "Children Act 1989, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1989/41/data.htm",
+      "path": "ukpga/1989/41",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-11-25",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Adoption and Children Act 2002, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/38/data.htm",
+      "path": "ukpga/2002/38",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-11-09",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Children and Families Act 2014, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2014/6/data.htm",
+      "path": "ukpga/2014/6",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-10-29",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Social Services and Well-being (Wales) Act 2014, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/anaw/2014/4/data.htm",
+      "path": "anaw/2014/4",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-04-01",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Family Law Act 1996, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/27/data.htm",
+      "path": "ukpga/1996/27",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-11-25",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Domestic Abuse Act 2021, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2021/17/data.htm",
+      "path": "ukpga/2021/17",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-11-25",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Matrimonial Causes Act 1973, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1973/18/data.htm",
+      "path": "ukpga/1973/18",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2024-08-02",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Civil Partnership Act 2004, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2004/33/data.htm",
+      "path": "ukpga/2004/33",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-07-01",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Matrimonial and Family Proceedings Act 1984, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1984/42/data.htm",
+      "path": "ukpga/1984/42",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-10-01",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Legal Aid, Sentencing and Punishment of Offenders Act 2012, Schedule 1, Part 1, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2012/10/schedule/1/part/1/data.htm",
+      "path": "ukpga/2012/10/schedule/1/part/1",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-10-26",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Family Law Act 1986, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1986/55/data.htm",
+      "path": "ukpga/1986/55",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2022-04-06",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Domestic Proceedings and Magistrates' Courts Act 1978, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1978/22/data.htm",
+      "path": "ukpga/1978/22",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2014-04-22",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Child Support Act 1991, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/1991/48/data.htm",
+      "path": "ukpga/1991/48",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2022-03-10",
+        "nothing_outstanding": false
+      }
+    },
+    {
+      "source": "Female Genital Mutilation Act 2003, as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/ukpga/2003/31/data.htm",
+      "path": "ukpga/2003/31",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2023-02-07",
+        "nothing_outstanding": true
+      }
+    },
+    {
+      "source": "The Family Procedure Rules 2010 (SI 2010/2955), as revised",
+      "kind": "legislation",
+      "url": "https://www.legislation.gov.uk/uksi/2010/2955/data.htm",
+      "path": "uksi/2010/2955",
+      "nothing_outstanding_words": "There are currently no known outstanding effects",
+      "was": {
+        "latest_version": "2026-10-01",
+        "nothing_outstanding": false
+      }
     }
   ]
 }

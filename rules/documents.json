@@ -142,6 +142,171 @@
       "version": "As made",
       "as_at": "2026-11-14",
       "file": "legal-aid/remuneration-2014-586.json"
+    },
+    {
+      "id": "children-act-1989",
+      "subject": "family-law",
+      "title": "Children Act 1989, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1989/41",
+      "kind": "law",
+      "version": "Revised to 2026-11-25; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/children-act-1989.json"
+    },
+    {
+      "id": "adoption-and-children-act-2002",
+      "subject": "family-law",
+      "title": "Adoption and Children Act 2002, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/38",
+      "kind": "law",
+      "version": "Revised to 2026-11-09; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/adoption-and-children-act-2002.json"
+    },
+    {
+      "id": "children-and-families-act-2014",
+      "subject": "family-law",
+      "title": "Children and Families Act 2014, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2014/6",
+      "kind": "law",
+      "version": "Revised to 2026-10-29; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/children-and-families-act-2014.json"
+    },
+    {
+      "id": "social-services-wales-act-2014",
+      "subject": "family-law",
+      "title": "Social Services and Well-being (Wales) Act 2014, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/anaw/2014/4",
+      "kind": "law",
+      "version": "Revised to 2026-04-01; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/social-services-wales-act-2014.json"
+    },
+    {
+      "id": "family-law-act-1996",
+      "subject": "family-law",
+      "title": "Family Law Act 1996, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1996/27",
+      "kind": "law",
+      "version": "Revised to 2026-11-25; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/family-law-act-1996.json"
+    },
+    {
+      "id": "domestic-abuse-act-2021",
+      "subject": "family-law",
+      "title": "Domestic Abuse Act 2021, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2021/17",
+      "kind": "law",
+      "version": "Revised to 2026-11-25; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/domestic-abuse-act-2021.json"
+    },
+    {
+      "id": "matrimonial-causes-act-1973",
+      "subject": "family-law",
+      "title": "Matrimonial Causes Act 1973, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1973/18",
+      "kind": "law",
+      "version": "Revised to 2024-08-02; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/matrimonial-causes-act-1973.json"
+    },
+    {
+      "id": "civil-partnership-act-2004",
+      "subject": "family-law",
+      "title": "Civil Partnership Act 2004, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2004/33",
+      "kind": "law",
+      "version": "Revised to 2026-07-01; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/civil-partnership-act-2004.json"
+    },
+    {
+      "id": "matrimonial-and-family-proceedings-act-1984",
+      "subject": "family-law",
+      "title": "Matrimonial and Family Proceedings Act 1984, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1984/42",
+      "kind": "law",
+      "version": "Revised to 2026-10-01; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/matrimonial-and-family-proceedings-act-1984.json"
+    },
+    {
+      "id": "laspo-2012-schedule-1-part-1",
+      "subject": "family-law",
+      "title": "Legal Aid, Sentencing and Punishment of Offenders Act 2012, Schedule 1, Part 1, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2012/10/schedule/1/part/1",
+      "kind": "law",
+      "version": "Revised to 2026-10-26; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/laspo-2012-schedule-1-part-1.json"
+    },
+    {
+      "id": "family-law-act-1986",
+      "subject": "family-law",
+      "title": "Family Law Act 1986, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1986/55",
+      "kind": "law",
+      "version": "Revised to 2022-04-06; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/family-law-act-1986.json"
+    },
+    {
+      "id": "domestic-proceedings-act-1978",
+      "subject": "family-law",
+      "title": "Domestic Proceedings and Magistrates' Courts Act 1978, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1978/22",
+      "kind": "law",
+      "version": "Revised to 2014-04-22; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/domestic-proceedings-act-1978.json"
+    },
+    {
+      "id": "child-support-act-1991",
+      "subject": "family-law",
+      "title": "Child Support Act 1991, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/1991/48",
+      "kind": "law",
+      "version": "Revised to 2022-03-10; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/child-support-act-1991.json"
+    },
+    {
+      "id": "female-genital-mutilation-act-2003",
+      "subject": "family-law",
+      "title": "Female Genital Mutilation Act 2003, as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2003/31",
+      "kind": "law",
+      "version": "Revised to 2023-02-07",
+      "as_at": "2026-12-09",
+      "file": "family-law/female-genital-mutilation-act-2003.json"
+    },
+    {
+      "id": "family-procedure-rules-2010",
+      "subject": "family-law",
+      "title": "The Family Procedure Rules 2010 (SI 2010/2955), as revised",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/uksi/2010/2955",
+      "kind": "law",
+      "version": "Revised to 2026-10-01; legislation.gov.uk lists changes not yet applied to this text",
+      "as_at": "2026-12-09",
+      "file": "family-law/family-procedure-rules-2010.json"
     }
   ],
   "checked_current": "2026-11-30"
