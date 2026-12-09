@@ -40,7 +40,10 @@ def made(limit=1400):
 def test_each_provision_in_force_is_a_passage_labelled_as_the_act_numbers_it():
     passages = made()
     assert [one["label"] for one in passages] == ["section 1", "Schedule 1, paragraph 2"]
-    assert passages[0]["text"] == "Section 1: Welfare of the child\n(1) When a court decides—\n(a) the upbringing of a child,\nthe child's welfare is paramount."
+    assert (
+        passages[0]["text"]
+        == "Section 1: Welfare of the child\n(1) When a court decides—\n(a) the upbringing of a child,\nthe child's welfare is paramount."
+    )
     assert passages[1]["text"] == "Schedule 1, paragraph 2: Financial provision\nAn order for payments."
 
 

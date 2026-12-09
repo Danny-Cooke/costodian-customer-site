@@ -67,7 +67,9 @@ def words(element) -> str:
     """The words of an element and all inside it, on one line, the editorial notes left out."""
     if tag(element) in LEFT_OUT or not current(element):
         return (element.tail or "") if tag(element) in LEFT_OUT else ""
-    inner = (element.text or "") + "".join(words(child) + (child.tail or "") if tag(child) not in LEFT_OUT else (child.tail or "") for child in element)
+    inner = (element.text or "") + "".join(
+        words(child) + (child.tail or "") if tag(child) not in LEFT_OUT else (child.tail or "") for child in element
+    )
     return inner
 
 
@@ -124,7 +126,14 @@ def provisions(tree) -> list:
                 said = [line for line in out if not DOTS.match(line)]
                 if said:
                     number = child.find(f"{NS}Pnumber")
-                    made.append({"label": label(child.get("DocumentURI")), "number": " ".join(words(number).split()) if number is not None else "", "heading": heading, "lines": said})
+                    made.append(
+                        {
+                            "label": label(child.get("DocumentURI")),
+                            "number": " ".join(words(number).split()) if number is not None else "",
+                            "heading": heading,
+                            "lines": said,
+                        }
+                    )
             elif name == "Schedule":
                 title = child.find(f"{NS}TitleBlock/{NS}Title")
                 walk(child, " ".join(words(title).split()) if title is not None else heading)
@@ -169,7 +178,9 @@ def main(document: str, saved: str = "") -> None:
     if saved:
         data = pathlib.Path(saved).read_bytes()
     else:
-        with urllib.request.urlopen(urllib.request.Request(f"{address}/data.xml", headers={"User-Agent": USER_AGENT}), timeout=120) as response:
+        with urllib.request.urlopen(
+            urllib.request.Request(f"{address}/data.xml", headers={"User-Agent": USER_AGENT}), timeout=120
+        ) as response:
             data = response.read()
     tree = ET.fromstring(data)
     made = passages(tree, release["passage_characters"])
