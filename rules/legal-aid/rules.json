@@ -9,8 +9,8 @@
     },
     {
       "rule": "rounding",
-      "kind": "costodian-decides",
-      "says": "No text held says which way a part of a unit is rounded. Costodian rounds it up, to the next whole unit, so that no work done goes unpaid. A firm may choose another way for all its cases in Bill settings, and for one case in that case's own bill settings.",
+      "kind": "the-portal-decides",
+      "says": "No text held says which way a part of a unit is rounded. The portal rounds it up, to the next whole unit, so that no work done goes unpaid. A firm may choose another way for all its cases in Bill settings, and for one case in that case's own bill settings.",
       "value": "up",
       "cited": [{"document": "scc-specification", "paragraph": "definitions", "words": "payment on the basis of time reasonably spent on a case"}]
     },
