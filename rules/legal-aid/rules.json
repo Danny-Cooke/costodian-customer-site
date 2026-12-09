@@ -4,13 +4,21 @@
       "rule": "unit-of-time",
       "kind": "fixed",
       "says": "Time is recorded in units of six minutes of the time spent.",
+      "value": 6,
       "cited": [{"document": "cag", "paragraph": "1.18", "words": "generally recorded in units of 6 minutes per time spent, payable according to the appropriate hourly rate"}]
     },
     {
       "rule": "rounding",
-      "kind": "not-stated",
-      "says": "No text held says which way a part of a unit is rounded, and none lets a firm choose. It is for the firm's overall administrator to decide, in Bill settings (Dan, 30 November 2026).",
+      "kind": "costodian-decides",
+      "says": "No text held says which way a part of a unit is rounded. Costodian rounds it up, to the next whole unit, so that no work done goes unpaid. A firm may choose another way for all its cases in Bill settings, and for one case in that case's own bill settings.",
+      "value": "up",
       "cited": [{"document": "scc-specification", "paragraph": "definitions", "words": "payment on the basis of time reasonably spent on a case"}]
+    },
+    {
+      "rule": "work-for-a-hearing",
+      "kind": "fixed",
+      "says": "Preparation, attendances, travelling and waiting for a hearing paid by the Family Advocacy Scheme are inside its fee and are not claimed as time beside it.",
+      "cited": [{"document": "scc-family", "paragraph": "7.105", "words": "Preparation, attendances, travelling and waiting time related to any of the above activities is also within the scope of the FAS"}]
     },
     {
       "rule": "london-or-not",
