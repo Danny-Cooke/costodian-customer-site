@@ -30,7 +30,16 @@
       <p>All data is held in {{ site.hosting.country }}, in an environment created for your firm alone, and encrypted with keys dedicated to your firm. We do not move case files outside {{ site.hosting.country }}.</p>
 
       <h2>5. Who else handles the data</h2>
-      <p>We use a small number of sub-processors, for hosting and for taking payment. All of your firm's case data stays within {{ site.hosting.country }}. The current list is given to your firm on request, and we give you notice before adding or replacing one, so that you may object.</p>
+      <p>We use a small number of sub-processors. All of your firm's case data stays within {{ site.hosting.country }}. We give you notice before adding or replacing one, so that you may object. They are:</p>
+      <table class="subprocessors">
+        <thead><tr><th>Sub-processor</th><th>What it does</th><th>Where</th></tr></thead>
+        <tbody>
+          {% for one in site.agreement.subprocessors %}
+          <tr><td>{{ one.name }}</td><td>{{ one.does }}</td><td>{{ one.where }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p>A sub-processor for taking payment will be added before payment is taken through {{ site.product.name }}; it receives no case data.</p>
 
       <h2>6. Security</h2>
       <p>We keep the data encrypted at rest and in transit, require two-step sign-in for every user, grant access by role on least privilege, and keep a record of each step taken on a case. The AI models that read case files are hosted within {{ site.hosting.country }}, do not learn from the data and do not store it. Case files are not used to train models.</p>

@@ -232,6 +232,23 @@
     "title": "Data Processing Agreement",
     "version": "draft-0.2",
     "draft": true,
+    "subprocessors": [
+      {
+        "name": "Amazon Web Services EMEA SARL",
+        "does": "Hosts the service and holds your firm's data, in an AWS account for your firm alone.",
+        "where": "London (eu-west-2)"
+      },
+      {
+        "name": "Amazon Web Services EMEA SARL, through Amazon Bedrock",
+        "does": "Runs the AI models that read case files and answer questions about them: Anthropic's Claude and Amazon's Nova. The models run in the London Region, and what they are given is not kept or used to train them.",
+        "where": "London (eu-west-2)"
+      },
+      {
+        "name": "Amazon Web Services EMEA SARL, through Amazon Textract, Amazon Translate and Amazon Transcribe",
+        "does": "Reads text from scans and photographs, translates papers into English, and turns recordings into text.",
+        "where": "London (eu-west-2)"
+      }
+    ],
     "made_with_ai": "What {{ site.product.name }} makes from your firm's case files (transcripts, English copies, evidence packs, draft bills and answers to questions) is produced with the help of AI, and AI can make mistakes. Each is a draft. A qualified person at your firm must check it against the case's papers and takes responsibility for its accuracy before it is relied on, sent or submitted."
   },
   "labels": {
